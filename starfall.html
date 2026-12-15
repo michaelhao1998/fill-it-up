@@ -142,19 +142,99 @@ main.pending #next{visibility:hidden}
 @keyframes veil{from{opacity:0}}
 @keyframes reveal{from{transform:scale(.84) translateY(5cqw);opacity:0}}
 @media(prefers-reduced-motion:reduce){#card,#result,.medalStar{animation:none}}
+[hidden]{display:none!important}
+#ghost{position:absolute;inset:0;pointer-events:none;z-index:1}
+#pad button{touch-action:none;-webkit-touch-callout:none}
+#pad button:disabled{cursor:default;scale:1}
+#pad button small{position:absolute;left:6%;top:4%;background:#121840e8;border-radius:5px;padding:.1em .28em;color:#eff9ff;font:800 min(3.25cqw,calc(16cqw / var(--n))) Arial;z-index:2;line-height:1.15}
+#pad .mark-gold,#pad .mark-blue,#pad .mark-at,#pad .mark-wrong{box-shadow:inset 0 0 0 .8cqw var(--edge),inset 0 0 0 1.11cqw #10133688;z-index:1}
+#pad .mark-blue{--edge:#81eaff;background:#6adeff28}
+#pad .mark-gold{--edge:#ffdc64;background:#fddb5726}
+#pad .mark-wrong{--edge:#ff637a;background:#ff384f41}
+#pad .mark-at{--edge:#fff9a2;background:#fff47542;z-index:2}
+#pad .mark-at:after{content:"";position:absolute;inset:20%;box-shadow:0 0 0 .65cqw #ffffe0;border-radius:50%;animation:ripple 1.45s ease-out infinite}
+#pad .mark-red:after,#pad .mark-red:before{content:"";height:8%;width:59%;border-radius:30px;background:#ff4a66;box-shadow:0 0 0 .37cqw #fff1db;position:absolute;transform:rotate(45deg)}
+#pad .mark-red:after{transform:rotate(-45deg)}
+#pad .mark-red small{color:#ffb6c5}
+#pad .mark-gold small,#pad .mark-at small{color:#ffed88}
+.finger{position:absolute;left:44%;top:43%;width:54%;max-width:12cqw;transform:rotate(-19deg);filter:drop-shadow(1px 3px 2px #1b17478c);animation:pointerTap 1.45s ease-in-out infinite;pointer-events:none}
+.previewing .finger,.previewing #pad .mark-at:after{display:none}
+@keyframes pointerTap{0%,100%{translate:6% 14%}38%,56%{translate:0 -3%}}
+@keyframes ripple{from{opacity:1;scale:.45}to{opacity:0;scale:1.45}}
+#coach{position:absolute;top:calc(100% + 3.2cqh);left:0;width:100%;padding:3.4cqw 4cqw 3.7cqw;border-radius:5cqw;color:white;background:linear-gradient(145deg,#343875f7,#1b204dfc);border:1.5px solid #c8d4ff91;box-shadow:0 1.25cqw #14144395,0 2cqw 5cqw #05062a33;z-index:4}
+#coachLine{display:flex;align-items:center;gap:1.7cqw}
+#coachLine>svg{width:6.5cqw;height:6.5cqw}
+#coachLabel{font-size:3.55cqw;color:#ffde85;flex:1}
+#coachText{margin:2.1cqw 0 0;font-size:4cqw;line-height:1.46;font-weight:600}
+#continue,#dismiss{font-size:3.55cqw;padding:1.7cqw 2.8cqw;white-space:nowrap;border-radius:5cqw}
+#continue{background:linear-gradient(#fff6aa,#ffbf4c);color:#58290d;box-shadow:0 .6cqw #d07130}
+#dismiss{color:#e0e2ff;background:#aba9fa25}
+.lesson #caption,.withClue #caption,.beginner:not(.won) #actions,.lesson:not(.toolsLesson) #actions{display:none}
+.toolsLesson #actions,.withClue #actions{bottom:max(3.8cqh,env(safe-area-inset-bottom))}
+.toolsLesson #coach,.withClue #coach{top:calc(100% + 2.1cqh);padding:2.6cqw 3.35cqw}
+.toolsLesson #coachText,.withClue #coachText{font-size:3.66cqw;line-height:1.34;margin-top:1.65cqw}
+.toolsLesson .action:not(.callout){opacity:.55}
+.callout{outline:.75cqw solid #fff3a0;outline-offset:.9cqw;animation:beacon 1.25s ease-in-out infinite}
+@keyframes beacon{50%{outline-color:#ffd26180;outline-offset:1.5cqw}}
+#actions .action strong{white-space:nowrap}
+.toolsLesson #hint strong,.withClue #hint strong{font-size:3cqw!important;padding:0 1.25cqw!important}
+#modes{position:absolute;right:4.5cqw;top:14.5cqh;display:flex;justify-content:flex-end;gap:.7cqw}
+#modes button{width:7.65cqw;height:7.65cqw;filter:drop-shadow(0 1px 2px #09133f66)}
+#modes.firstRule:before{content:attr(data-new);position:absolute;bottom:100%;font-size:2.7cqw;color:#ffe390;letter-spacing:.15cqw}
+#learn{position:absolute;inset:0;z-index:8;display:grid;place-items:center;background:#09113996;backdrop-filter:blur(4px)}
+#lessonCard{background:radial-gradient(ellipse at 50% 0%,var(--btn),transparent 70%),linear-gradient(#282b60,#181d46);width:81cqw;border-radius:6.7cqw;text-align:center;padding:6cqw 6.4cqw 4cqw;box-shadow:inset 0 0 0 1.5px #afccff96,0 1.6cqw #070f377d,0 6cqw 12cqw #19143d60;animation:reveal .3s both}
+#lessonPic{width:21cqw;height:21cqw;margin:0 auto;filter:drop-shadow(0 2cqw 3cqw #16124466)}
+#lessonPic.gift{background:linear-gradient(#fff8af,#ffc451);border-radius:50%;padding:3.8cqw}
+#lessonName{font-size:6.1cqw;margin:4.2cqw 0 2.4cqw;color:#fff3bd}
+#lessonText{font-size:4.1cqw;line-height:1.55;margin:0 0 5cqw;font-weight:500}
+#startLesson{width:100%;height:12cqw}
+#skipCard{margin:4cqw auto 0;color:#d8dfff;font-size:3.75cqw;padding:2cqw}
+#relearn{margin-top:3cqw;padding:2cqw;font-size:3.6cqw;color:#d1e9ff;width:100%;border:1px solid #fff3;border-radius:5cqw}
+@container (aspect-ratio > 49/100){
+ .toolsLesson #board,.withClue #board{top:46%;width:min(90cqw,46cqh)}
+ .toolsLesson #actions,.withClue #actions{bottom:2.4cqh}
+ .toolsLesson #tray,.withClue #tray{bottom:calc(100% + 1.6cqh)}
+ .toolsLesson #coach,.withClue #coach{padding:1.9cqw 3cqw;top:calc(100% + 1.45cqh)}
+ .toolsLesson #coachText,.withClue #coachText{font-size:3.45cqw}
+ #coach{top:calc(100% + 2.25cqh)}
+}
+@container (aspect-ratio > 54/100){
+ .toolsLesson #board,.withClue #board{width:43cqh;top:45.3%}
+ .toolsLesson #coach,.withClue #coach{left:50%;translate:-50%;width:92cqw}
+ .toolsLesson #coachText,.withClue #coachText{font-size:3.35cqw}
+ #coachText{font-size:3.72cqw}
+ #coach{padding:2.5cqw 3cqw}
+ #modes{top:13.8cqh}
+}
+
+#modes{top:12.7cqh;right:3.6cqw;z-index:3}
+#modes button{width:7.3cqw;height:7.3cqw}
+#modes.firstRule:before{padding:.2cqw .9cqw;border-radius:2cqw;color:#ffe69c;background:#161038c7}
+@container (aspect-ratio > 49/100){
+ #modes{top:11.5cqh;right:3.2cqw}
+ #modes button{width:6.85cqw;height:6.85cqw}
+ .lesson #board{top:46%;width:min(90cqw,46cqh)}
+ .lesson #tray{bottom:calc(100% + 1.6cqh)}
+ .lesson #coach{left:50%;translate:-50%;width:92cqw}
+}
+@container (aspect-ratio > 54/100){.lesson #board{width:43cqh;top:45.3%}}
+@media(prefers-reduced-motion:reduce){.callout,.finger,#pad .mark-at:after,#lessonCard{animation:none}}
 </style>
 <main>
 <div id="sky"></div>
 <div id="play"><div id="head"><button id="menu" class="round" aria-label="Select level"></button><button id="pick"></button><button id="reset" class="round" aria-label="Restart"></button></div>
-<button id="world"></button><div id="pips"></div><div id="board"><div id="tray"></div><div id="pad"></div><div id="caption" aria-live="polite"></div></div>
+<button id="world"></button><div id="pips"></div><div id="modes"></div><div id="board"><div id="tray"></div><div id="pad"></div><div id="ghost"></div>
+<div id="coach" hidden><div id="coachLine"><svg viewBox="0 0 100 100"><use href="#source"/></svg><strong id="coachLabel"></strong><button id="dismiss"></button><button id="continue"></button></div><p id="coachText" aria-live="polite"></p></div>
+<div id="caption" aria-live="polite"></div></div>
 <div id="actions"><button id="undo" class="action"></button><button id="hint" class="action gold"></button><button id="next" class="action gold"></button></div>
 <div id="burst"></div></div>
+<section id="learn" role="dialog" aria-modal="true" aria-labelledby="lessonName" hidden><div id="lessonCard"><div id="lessonPic"></div><h2 id="lessonName"></h2><p id="lessonText"></p><button id="startLesson" class="action gold"></button><button id="skipCard"></button></div></section>
 <section id="result" role="dialog" aria-modal="true" aria-labelledby="victory" hidden>
 <div id="card"><div id="medal"></div><div id="closing"></div><h1 id="victory"></h1>
 <div id="score"><div id="countLine"><span id="countText"></span><b id="countValue"></b></div><div id="lights"></div></div>
 <div id="bonus"></div><button id="go" class="action gold"></button>
 <div id="under"><button id="again"></button><b></b><button id="look"></button></div></div></section>
-<div id="modal" hidden><div id="panel" role="dialog" aria-modal="true" aria-labelledby="panelTitle"><header><strong id="panelTitle"></strong><small id="total"></small><button id="close" class="round" aria-label="关闭">×</button></header><div id="journey"><div id="chapters"></div><div id="levels"></div><button id="resume"></button><div id="dev" hidden></div><footer><button id="rules"></button><button id="lang"></button><button id="sound"></button></footer></div><div id="guide" hidden></div></div></div></main>
+<div id="modal" hidden><div id="panel" role="dialog" aria-modal="true" aria-labelledby="panelTitle"><header><strong id="panelTitle"></strong><small id="total"></small><button id="close" class="round" aria-label="关闭">×</button></header><div id="journey"><div id="chapters"></div><div id="levels"></div><button id="resume"></button><button id="relearn" hidden></button><div id="dev" hidden></div><footer><button id="rules"></button><button id="lang"></button><button id="sound"></button></footer></div><div id="guide" hidden></div></div></div></main>
 <script>
 const levels=[{"rows":["###.",".##.","....","...#"],"k":2,"sol":[11,12]},{"rows":[".#..",".#.#","..#.","#..."],"k":3,"sol":[2,8,15]},{"rows":[".#...","....#","##.#.","..##.",".##.."],"k":4,"sol":[2,5,15,24]},{"rows":[".#...","...#.","#...#","..#..","...#."],"k":5,"sol":[4,5,11,19,20]},{"rows":[".#...","..#..","#....",".#.#.","..#.."],"k":5,"sol":[3,5,12,20,24]},{"rows":["#.....","#..###","..###.","#.....",".#.##.","...#.."],"k":5,"sol":[2,13,20,30,35]},{"rows":["#....#","..#.#.","...#..",".#.###","..#...","#..#.#"],"k":6,"sol":[3,6,14,17,28,31]},{"rows":["#..###.","..#....","....###",".##....",".#..##.",".#.#.#.",".....#."],"k":6,"sol":[1,13,14,27,30,46]},{"rows":["..#....",".#.##.#","......#","#..#.##","...#.#.",".##.#..","#.....#"],"k":7,"sol":[0,5,18,23,28,41,45]},{"rows":["#....###",".#.##.##","..#.#...","......#.",".###...#","#.#.#.##","..#...#.","#......."],"k":8,"sol":[2,16,23,27,37,49,51,63]},{"rows":[".N.#",".##.",".##.","##N."],"k":2,"sol":[0,15]},{"rows":["#.N..","N.#.#","#...#","...N.","##..#"],"k":3,"sol":[3,6,17]},{"rows":["...#N","#.#..","N#.##","...N#","##..#"],"k":4,"sol":[1,9,15,22]},{"rows":["..#N#.",".N....","...##.","#...N.","....#.",".###.."],"k":5,"sol":[9,12,19,24,35]},{"rows":["###...#","...#.#N","N......","##.#N.#",".#.N...","..#.#.#","#......"],"k":6,"sol":[4,9,20,33,35,45]},{"rows":["#..#","#.##","....","P..."],"k":3,"sol":[1,10,11]},{"rows":["#....",".....",".##P.","#..#.","P..#."],"k":4,"sol":[4,5,16,17]},{"rows":["..N..#","#N....","..P#..",".#..#.","...N..","###..."],"k":5,"sol":[1,10,21,24,35]},{"rows":["#....#","..#...",".#P...",".#..##","......","..P..."],"k":7,"sol":[4,6,11,21,25,28,29]},{"rows":["..##.N","..N...","P.....","#..#.#","#..#..","#....."],"k":5,"sol":[1,9,11,28,32]},{"rows":[".#..#.","......",".##.#.","#..#..","##..##","#....#"],"k":5,"sol":[3,6,20,23,33]},{"rows":["#.\\#","...#","##..","...."],"k":2,"sol":[6,15]},{"rows":["..#...","....##","/..\\..","..#...","#..#.#","###..#"],"k":5,"sol":[3,6,21,25,34]},{"rows":["#.P#.#","#.#..#","P.P..#","...#..","#...##","./#\\.."],"k":4,"sol":[9,19,22,27]},{"rows":["...#...",".#.##..","...#..#",".\\...##",".......","###..#.","###.P#."],"k":6,"sol":[0,6,19,23,34,38]},{"rows":["#.##N","..#..","##..#","##...","#./.."],"k":4,"sol":[6,9,17,23]},{"rows":["....#N",".#.#..","#....\\","...#..","##....","....#."],"k":5,"sol":[0,11,16,20,33]},{"rows":["....#..","#.#....","#....#.",".......","...##..","#.....#","#./..P#"],"k":7,"sol":[1,12,16,21,34,38,39]},{"rows":["#####.P","#####..",".#.#..\\","...#...","#......","###....","##..#.."],"k":5,"sol":[12,18,21,30,45]},{"rows":[".####..","...#..\\",".##....",".##....",".......","#..N#..","#.P.#.#"],"k":5,"sol":[5,7,11,31,36]},{"rows":[".....#.",".#..#..","##...#.","...#.#.",".......","....#..",".#..#.."],"k":7,"sol":[0,9,13,18,21,33,38]},{"rows":["##..","...#",".#D#","#..."],"k":3,"sol":[2,4,14]},{"rows":["#.#D.",".....","D...#","....#","D#..."],"k":5,"sol":[4,5,11,15,23]},{"rows":["#D.##","...##",".....","./.#.",".###D"],"k":4,"sol":[2,14,15,19]},{"rows":["..##..",".D###.","...###","..##..",".\\.##D","#....."],"k":5,"sol":[5,6,13,23,35]},{"rows":[".....","#..#P","....#","#.#D.","...#."],"k":4,"sol":[2,13,19,21]},{"rows":[".#D.##",".....#","..#.#.",".N..#.","..D...","##..##"],"k":5,"sol":[3,8,12,20,29]},{"rows":["..D...","#..P#.","#.....","P..##.","..#...","#.P#.."],"k":4,"sol":[5,14,25,28]},{"rows":["###P.P","......","#NN#N#",".###..","....#P","..#.##"],"k":5,"sol":[7,8,22,27,30]},{"rows":["..#####","...#...","#...#..","......N","....P..",".##..##","..#..##"],"k":7,"sol":[1,9,13,26,38,42,45]},{"rows":["..##..","#.....","....#.","..##..",".#.##.","#....."],"k":5,"sol":[1,10,12,23,32]},{"rows":[".#.D.#","...##.","..#...",".N...#","...D.#",".#...."],"k":6,"sol":[2,4,17,18,25,33]},{"rows":[".D.####",".#/.#..","#..#.#.","##...D.","##.....","....#..","......#"],"k":7,"sol":[0,2,13,16,25,38,47]},{"rows":["####..","###/..","#.....","..##P.","...##.","#....."],"k":4,"sol":[5,15,24,31]},{"rows":[".#..#...","....#.#.",".D#...#.","##\\.....","....#.#.",".#.N..##","#.#.#...","..D##..#"],"k":10,"sol":[3,7,9,16,28,32,45,54,56,57]},{"rows":["...#.","..#..","#..##","...#.",".##.."],"k":5,"sol":[0,9,11,15,24]},{"rows":[".#....","D#./#.",".....#","##.#D#",".#....","\\...D."],"k":6,"sol":[0,5,12,16,28,32]},{"rows":["......","###.#.","#P#.##","....##","..N..#","#..#.P"],"k":4,"sol":[5,21,28,32]},{"rows":["#......","#.###..","###D#..",".......","......#","..#...D",".P#.#.#"],"k":6,"sol":[1,27,31,35,38,40]},{"rows":[".#...#.D","..#.##..",".#....#.",".##..D..","...\\##..","..#.#P..","###.#..#","########"],"k":7,"sol":[3,6,8,21,31,33,54]}],$=x=>document.getElementById(x),main=document.querySelector('main');
 const svg=(s,v='0 0 100 100',a='')=>'<svg viewBox="'+v+'" '+a+'>'+s+'</svg>';
@@ -355,7 +435,7 @@ tones.forEach((freq,i)=>{let o=ac.createOscillator(),g=ac.createGain(),t=time+i*
 function message(t,err=false){$('caption').innerHTML=t;$('caption').className=err?'err':''}
 function notice(t,e=false){clearTimeout(temp);message(t,e);temp=setTimeout(()=>message(tip(),!!res.bad.length),2300)}
 function draw(last=-1,hilite=-1){
-activeHint=hilite;clearTimeout(temp);clearTimeout(delay);
+clue=null;activeHint=hilite;clearTimeout(temp);clearTimeout(delay);
 let before=res;res=trace(l,src);
 $('pick').textContent=T('Level '+(idx+1),'第 '+(idx+1)+' 关');$('tray').style.setProperty('--k',l.k);
 $('tray').innerHTML=Array.from({length:l.k},(_,i)=>svg(i<l.k-src.length?use('source'):path(starD,'#111953','stroke="#647cbe" stroke-width="5"'))).join('');
@@ -382,7 +462,7 @@ fg+=group(x+72,y+24,res.win?1.38:.94,'<g class="gleam" style="animation-delay:'+
 }
 if(src.includes(i))fg+=group(x,y,1,'<g '+(last===i?'class="fresh"':'')+'>'+circ(50,49,63,'url(#bloom)')+group(6,3,.88,use('source'))+'</g>');
 if(i===hilite)fg+=group(x,y,1,box(4,2,92,92,16,'#fff0914d','stroke="#fff4a2" stroke-width="7" style="animation:pulse .68s infinite"')+(src.includes(i)?'':group(23,21,.54,use('source'),'opacity=".57"')));
-if(t==='D'||t==='P')fg+=group(x,y,1,t==='D'?pair(q):moon(q));if(res.bad.includes(i))fg+=group(x,y,1,box(4,3,92,92,16,'none','stroke="#ffd1bc" stroke-width="5" style="animation:pulse 1s infinite"'));
+if(t==='D'||t==='P')fg+=group(x,y,1,t==='D'?pair(q)+'<text x="50" y="88" text-anchor="middle" fill="#fff" stroke="#1c234f" stroke-width="3" paint-order="stroke" font-size="20" font-weight="bold">'+Math.min(2,q)+'/2</text>':moon(q));if(res.bad.includes(i))fg+=group(x,y,1,box(4,3,92,92,16,'none','stroke="#ffd1bc" stroke-width="5" style="animation:pulse 1s infinite"'));
 buttons+='<button aria-label="'+(src.includes(i)?'Star':({'.':'Tile','P':'Moon','D':'Twin','N':'Crystal'}[t]||'Mirror'))+' '+(Math.floor(i/n)+1)+'-'+(i%n+1)+'" style="width:'+100/n+'%;height:'+100/n+'%;left:'+x/n+'%;top:'+y/n+'%" data-i="'+i+'"></button>'
 }
 for(let r of res.rays){
@@ -403,18 +483,21 @@ if(bend||bad)for(let i of r.slice(1))if('/\\'.includes(f[i]))wires+=group(X(i)+5
 }
 }
 $('pad').innerHTML=svg(g+wires+fg,'0 0 '+(100*n)+' '+(100*n))+buttons;
-$('pad').querySelectorAll('button').forEach(b=>b.onclick=()=>b.hasAttribute('data-cloud')?notice(T('Clouds block starlight.','云朵会挡住星光，这里不需要点亮')):tap(+b.dataset.i));
+
+ $('pad').style.setProperty('--n',n);hookBoard();
 progress();message(tip(),res.bad.length);
 main.classList.toggle('won',res.win);
+ if(res.win&&stages.length){taught[idx]='done';step=-1;stages=[];keep()}
+ renderLesson();
 if(res.win&&last>=0){winAfter(lag);delay=setTimeout(()=>{notes([523,659,784,1047,1318]);$('board').animate([{scale:'1'},{scale:'1.033'},{scale:'1'}],{duration:520})},lag+140)}
 else if(last>=0)notes(res.bad.length?[330,247]:[523,659,784,988,1175,1318].slice(0,Math.max(1,Math.min(6,res.todo.length+2,before.todo.length-res.todo.length+1))));
 }
 function tap(i){
 if(res.win)return;
 if(f[i]!=='.'){notice(describe(f[i]));return}
-if(src.includes(i)){if(!useUndo())return;hist.push(src.slice());src=src.filter(x=>x!==i);notes([587,392]);draw();return}
+if(src.includes(i)){if(!useUndo())return;freeKey='';hist.push(src.slice());src=src.filter(x=>x!==i);notes([587,392]);draw();return}
 if(src.length>=l.k){$('tray').animate([{marginLeft:'0'},{marginLeft:'-5px'},{marginLeft:'5px'},{marginLeft:'0'}],{duration:245});notice(canUndo()?T('Tap a star to take it back.','点一下星星就能收回'):T('Restart at the top right.','请从右上角重新开始'));return}
-hist.push(src.slice());src.push(i);draw(i)
+freeKey='';hist.push(src.slice());src.push(i);draw(i)
 }
 function load(i,pre=[],past){
 idx=i;l=levels[i];f=l.rows.join('');n=l.rows.length;src=pre.slice();hist=past?past.slice():src.map((_,k)=>src.slice(0,k));res=null;
@@ -422,11 +505,298 @@ $('modal').hidden=true;$('pad').className='';void $('pad').offsetWidth;$('pad').
 }
 
 $('hint').onclick=()=>hint();
-$('undo').onclick=()=>{if(!res.win&&hist.length&&useUndo()){src=hist.pop();draw();notes([587,392])}};
-$('reset').onclick=()=>{travel(idx,true);notes([523,392])};
+$('undo').onclick=()=>{if(!res.win&&hist.length&&useUndo()){freeKey='';src=hist.pop();draw();notes([587,392])}};
+$('reset').onclick=()=>{if(stepNow())finishLesson();travel(idx,true);notes([523,392])};
+
+// Script coordinates use the live board, numbered from A1 in the upper left.
+function lessonFor(j){
+ const s=(act,cn,en,mark={})=>({act,text:T(en,cn),...mark});
+ const put=(at,cn,en,mark={})=>s('tap',cn,en,{at,...mark});
+ const hold=(at,cn,en,mark={})=>s('press',cn,en,{at,...mark});
+ const intro=(id)=>({act:'card',id});
+ const p=(cn,en,mark)=>s('next',cn,en,mark),end=(cn,en,mark)=>s('free',cn,en,mark);
+ switch(j+1){
+ case 1:return [
+ p('用 2 颗星星点亮全部 10 格。想想看，放在哪儿能一次照亮更多格子？','Light all 10 tiles with just 2 stars. Where can one star reach the most tiles?',{hud:'tray'}),
+ p('星光沿横竖传播，遇云停止。右上角 D1 只能从这一列的 3 格照亮。','Starlight travels in rows and columns. Clouds block it. Only these 3 tiles can light D1.',{gold:'D1',blue:'D1 D2 D3'}),
+ hold('D3','按住 D3 预览光路，松开不会放下星星。','Hold D3 to preview its light. Release without placing a star.'),
+ put('D3','D3 能同时照亮这排和这列。轻点一下，把第一颗星星放在这里。','D3 lights both the row and the column. Tap it to place your first star.'),
+ end('还差 4 格。试着在左边这一列找个位置，一次全部点亮。','Four tiles left. Find a spot in the left column that lights them all.',{blue:'A2 A3 A4'})
+ ];
+ case 2:return [
+ {act:'gift'},
+ p('每局有 5 次撤回。点下方按钮退一步，或直接点星星收回，都会用掉 1 次。','You have 5 undos per try. Tap Undo or tap a placed star to take it back. Both cost one undo.',{hud:'undo'}),
+ s('hint','点一下「提示」，先看推理，再找落点。这次免费。','Tap Hint for a clue, then see where to place a star. This one is free.',{hud:'hint'}),
+ p('A1 右边有云，只能从左列照亮。放在 A3 还能顺带照亮 B3。','A cloud blocks the right of A1. Only the left column reaches it. A3 also lights B3.',{gold:'A1',blue:'A1 A2 A3'}),
+ put('A3','点 A3 放下星星，看看刚才的推理。','Tap A3 to see how that works.',{gold:'A1'}),
+ end('剩下两颗交给你了。下次卡住时，再点一次提示就能看落点，第二次免费。','Two stars left. When you need a hint, tap again for the exact spot at no extra cost.')
+ ];
+ case 11:return [intro('N'),
+ p('C4 的左边和上方都没有通路。晶石自己不能放星星，只有 D4 能照亮它。','C4 has no path above or to the left. The crystal cannot hold a star, so only D4 can light it.',{gold:'C4',blue:'D4'}),
+ put('D4','轻点 D4，把第一颗晶石点亮。','Tap D4 to light the first crystal.',{gold:'C4'}),
+ end('还有 B1。星光能穿过晶石，试试把剩下的格子一起照亮。','Light passes through B1. Find one spot that lights it and every remaining tile.',{gold:'B1'})
+ ];
+ case 16:return [intro('P'),
+ p('先看 A4 的月亮。放在红叉位置，星光都会照到它。','Look at the moon on A4. A star on any red cross would wake it up.',{gold:'A4',red:'A3 B4 C4 D4'}),
+ p('底行都不能放。C4 只剩 C3 能照到，D4 也只剩 D3。','The bottom row is out. Only C3 can light C4, and only D3 can light D4.',{gold:'C4 D4',blue:'C3 D3'}),
+ put('C3','点 C3，让光从上面照到 C4。','Tap C3 to light C4 from above.',{gold:'C4'}),
+ put('D3','再点 D3，照亮 D4。两颗星星可以相邻。','Now tap D3 to light D4. Stars can sit side by side.',{gold:'D4'}),
+ end('最后一颗放在哪里，能照亮剩下的格子，又不吵醒月亮？','Where can the last star light the rest without waking the moon?')
+ ];
+ case 22:return [intro('/'),
+ p('看左边的 A2 和上方的 B1。把星星放在 C2，光会沿这一排前进，也会向上射到斜镜。','Look at A2 and B1. From C2, one ray crosses the row and another reaches the mirror above.',{gold:'B1 A2',blue:'C2'}),
+ hold('C2','按住 C2。看向上的光怎样在 C1 转向左边，照到 B1。','Hold C2. Watch the upward ray turn left at C1 and reach B1.',{gold:'B1'}),
+ put('C2','轻点 C2。直线会淡去，转弯的光路会留下。','Tap C2. Straight rays fade, while reflected paths stay visible.',{gold:'B1'}),
+ end('还剩 1 颗星星。找一个能同时照亮底排和右侧的位置。','One star left. Find a spot that lights both the bottom row and the right side.')
+ ];
+ case 32:return [intro('D'),
+ p('C3 只能从这一列照亮。选 C1 和 C4，能顺带照亮最上排和最下排。','Only this column reaches C3. C1 and C4 also cover the top and bottom rows.',{gold:'C3',blue:'C1 C2 C4'}),
+ put('C4','点 C4，先点亮一个星槽。','Tap C4 to fill the first slot.',{gold:'C3'}),
+ put('C1','现在是 1/2。再点 C1，让另一颗星星照到 C3。','One of two. Tap C1 to light C3 from a different star.',{gold:'C3'}),
+ end('两个星槽都亮了！还有 1 颗星星，试着把左边的格子一起点亮。','Both slots are full! Use your last star to finish the left side.',{gold:'C3'})
+ ];
+ default:return []
+ }
+}
+const tutorials=[1,2,11,16,22,32];
+const tags={N:['Crystal','禁放格 · 晶石'],P:['Sleeping moon','禁照格 · 月亮'],'/':['Mirror','反射格 · 斜镜'],D:['Twin tile','双照格 · 双星']};
+function ruleBody(c){return {
+ N:T('A crystal needs light but cannot hold a star. Light passes right through it.','晶石上不能放星星，但必须点亮它。星光会穿过晶石，继续向前。'),
+ P:T('Keep the moon asleep. Light travels through its tile, but even one ray will wake it.','月亮不能被照到。星光会穿过它，只要有一束光经过，就会把它吵醒。'),
+ '/':T('A mirror turns a ray by 90°. It cannot hold a star and does not need to be lit.','星光碰到斜镜会转 90°。镜面上不能放星星，也不需要点亮。'),
+ D:T('Fill both slots with two different stars. A reflected ray from the same star still counts once. You cannot place a star here.','双星格上不能放星星。它需要两颗不同的星星照亮，同一颗星反射回来也只算一次。')
+}[c]}
+
+
+
+const tourLevel=Number(new URLSearchParams(location.search).get('guide'));
+const isolated=tutorials.includes(tourLevel);
+let taught={},stages=[],step=-1,opened='',pointer=null,clue=null,freeKey='';
+const stepNow=()=>stages[step];
+const locked=()=>!!stepNow()&&stepNow().act!=='free';
+const sq=i=>String.fromCharCode(65+i%n)+(Math.floor(i/n)+1);
+const toIdx=s=>s.charCodeAt(0)-65+(Number(s.slice(1))-1)*n;
+const list=str=>str?str.split(' ').map(toIdx):[];
+const spot=i=>$('pad').querySelector('[data-i="'+i+'"]');
+function placeLabel(i,c){
+ let b=spot(i);if(!b)return;
+ b.classList.add(c);
+ if(!b.querySelector('small'))b.insertAdjacentHTML('beforeend','<small>'+sq(i)+'</small>')
+}
+function showMarks(o){
+ for(let x of ['blue','gold','red'])for(let i of list(o[x]))placeLabel(i,'mark-'+x);
+ if(o.at){
+ let i=toIdx(o.at),b=spot(i);
+ placeLabel(i,'mark-at');
+ if(b)b.insertAdjacentHTML('beforeend','<span class="finger">'+svg(path('M29 48V19C29 7 45 7 45 19V41C45 33 58 32 61 42C66 37 75 40 76 48Q88 47 88 60V72Q87 81 79 92H42L15 64C7 54 19 44 29 55Z','#fff8df','stroke="#573959" stroke-width="5" stroke-linejoin="round"')+line('M45 39V50 M61 42V51 M76 48V55','#ccb59f',3))+'</span>');
+ }
+}
+function cleanup(){
+ for(let b of $('pad').querySelectorAll('button')){b.className='';b.disabled=false;b.replaceChildren()}
+ for(let id of ['undo','tray','hint'])$(id).classList.remove('callout');
+ $('ghost').innerHTML='';$('coach').hidden=true;$('learn').hidden=true;
+ main.classList.remove('lesson','toolsLesson','withClue','study');
+ $('hint').classList.remove('second');
+ $('hint').removeAttribute('data-cost');
+ counter();
+}
+function drawTags(){
+ let types=['N','P','/','D'].filter(t=>f.includes(t)||(t==='/'&&f.includes('\\')));
+ $('modes').innerHTML=types.map(t=>'<button data-type="'+t+'" aria-label="'+T(...tags[t])+'">'+svg(faces(t,0))+'</button>').join('');
+ for(let b of $('modes').children)b.onclick=()=>{opened=b.dataset.type;renderLesson()};
+ let newOne=stepNow()&&stages[0]?.act==='card';
+ $('modes').classList.toggle('firstRule',!!newOne);
+ $('modes').dataset.new=T('NEW','新');
+ $('modes').hidden=!types.length;
+}
+function panel(top,body,btn,handler,close){
+ $('coach').hidden=false;
+ $('coachLabel').textContent=top;$('coachText').textContent=body;
+ $('continue').hidden=!btn;$('continue').textContent=btn||'';$('continue').onclick=handler;
+ $('dismiss').textContent=close?T('Close','关闭'):T('Skip','跳过引导');
+ $('dismiss').onclick=close||finishLesson;
+}
+function card(type,review=false){
+ let gift=type==='gift';
+ $('learn').hidden=false;
+ $('lessonPic').innerHTML=gift?hintI:svg(faces(type,0));
+ $('lessonPic').className=gift?'gift':'';
+ $('lessonName').textContent=gift?T('3 starter hints','初始提示 ×3'):T(...tags[type]);
+ $('lessonText').textContent=gift?T('A hint explains where to look, then shows a move. Your balance carries over. Let’s try one for free.','提示先讲思路，再告诉你放在哪儿。剩余次数可以带到下一关。先免费试一次吧。'):ruleBody(type);
+ $('startLesson').textContent=review?T('Got it','知道了'):gift?T('Try it','试一试'):T('Start','开始');
+ $('skipCard').hidden=review;$('skipCard').textContent=T('Skip tutorial','跳过引导');
+ $('skipCard').onclick=finishLesson;
+ $('startLesson').onclick=()=>{if(review){opened='';renderLesson()}else{
+ let start=$('lessonPic').getBoundingClientRect();nextStep();
+ if(gift){
+ let end=$('hint').getBoundingClientRect();
+ for(let i=0;i<3;i++){
+ let token=document.createElement('div');token.innerHTML=hintI;
+ token.style.cssText='position:fixed;z-index:18;pointer-events:none;width:29px;height:29px;background:#ffdc69;border-radius:50%;padding:4px;left:'+(start.x+start.width/2-14)+'px;top:'+(start.y+start.height/2-14)+'px';
+ document.body.append(token);
+ let x=end.x+end.width/2-start.x-start.width/2,y=end.y+end.height/2-start.y-start.height/2;
+ token.animate([{opacity:0,transform:'scale(.5)'},{opacity:1,transform:'translate('+((i-1)*38)+'px, 12px)'},{opacity:1,transform:'translate('+x+'px,'+y+'px) scale(.75)'}],{delay:i*80,duration:515,easing:'ease-in',fill:'both'}).onfinish=()=>token.remove()
+ }
+ $('hint').animate([{scale:1},{scale:1.13},{scale:1}],{delay:410,duration:400})
+ }
+}};
+}
+function renderLesson(){
+ cleanup();drawTags();main.classList.toggle('beginner',idx===0);
+ if(res.win)return;
+ if(stages.length)stages=lessonFor(idx);
+ let s=stepNow();
+ if(opened){card(opened,true);return}
+ if(!s){if(clue){const layer=clue.layer;clue={...findClue(),layer};renderClue()}return}
+ if(s.act==='card'||s.act==='gift'){card(s.id||'gift');return}
+ main.classList.add('lesson');
+ if(s.hud&&s.hud!=='tray')main.classList.add('toolsLesson');
+ if(s.hud)$(s.hud).classList.add('callout');
+ $('hint').disabled=s.act!=='hint';$('undo').disabled=true;
+ if(s.act==='hint')$('hint').querySelector('strong').textContent=T('Free','免费');
+ let free=s.act==='free',btn=s.act==='next'?T('Next','下一步'):free?T('Got it','我来试试'):'';
+ panel(T('Step ','第 ')+(step+1)+' / '+stages.length+T('',' 步'),s.text,btn,free?finishLesson:nextStep);
+ if(free)$('dismiss').textContent=T('Close','收起');
+ let x=s.at?toIdx(s.at):-1;
+ for(let b of $('pad').querySelectorAll('button'))b.disabled=!free&&Number(b.dataset.i)!==x;
+ showMarks(s);
+}
+function nextStep(){
+ if(!stepNow())return;
+ step++;if(!stepNow())return finishLesson();
+ taught[idx]=step;keep();renderLesson()
+}
+function finishLesson(){
+ if(stages.length)taught[idx]='done';
+ step=-1;stages=[];opened='';keep();renderLesson()
+}
+function setupLesson(force=false){
+ stages=lessonFor(idx);step=-1;opened='';clue=null;freeKey='';
+ if(stages.length&&!res.win){
+ let prior=taught[idx];
+ if(force)step=0;
+ else if(Number.isInteger(prior)&&stages[prior])step=prior;
+ else if(prior!=='done'&&!cleared.has(idx)&&!src.length)step=0;
+ }
+ if(step===0&&idx===1&&hints!==3)step=1;
+ if(step>=0){taught[idx]=step;keep()}
+ renderLesson()
+}
+function clickCell(i){
+ if(res.win||opened)return;
+ let s=stepNow();
+ if(s?.act==='free'){finishLesson();tap(i);return}
+ if(!s)return tap(i);
+ if(i!==toIdx(s.at||'A1'))return;
+ if(s.act==='press'){
+ let b=spot(i);b?.animate([{scale:1},{scale:.88},{scale:1}],{duration:300});
+ $('coachText').textContent=T('Keep holding the tile for a moment, then release.','请按住这格片刻，看到虚线光路后再松手。');return
+ }
+ if(s.act==='tap'){tap(i);if(!res.win)nextStep()}
+}
+function ghostRay(i,explain=false){
+ const q=trace(l,[i]),bad=q.bad.length>0,html=[];
+ let c=bad?'#ff4760':'#fffacd',color=bad?'#ff3c56':'#ffef8b';
+ const pt=k=>(k%n*100+50)+' '+(Math.floor(k/n)*100+48);
+ q.hit.forEach((hit,j)=>{
+ if(!hit||f[j]==='#')return;
+ let fresh=res.todo.includes(j),wrong=f[j]==='P';
+ if(fresh||wrong)html.push(group((j%n)*100,Math.floor(j/n)*100,1,box(4,3,92,91,16,wrong?'#ff263baf':color+'69',round(wrong?'#ff2839':c,4))));
+ });
+ for(let r of q.rays){
+ let d='M'+r.map(pt).join('L');
+ html.push(line(d,'#16124794',10),line(d,c,6,'stroke-dasharray="10 11"'));
+ }
+ html.push(group(i%n*100+19,Math.floor(i/n)*100+15,.62,use('source'),'opacity=".87"'));
+ $('ghost').innerHTML=svg(html.join(''),'0 0 '+n*100+' '+n*100);
+ if(!explain){
+ let txt=bad?T('This would wake the moon!','这里的光会吵醒月亮！'):T('Release to cancel. Tap to place.','松开取消预览，轻点放下星星。');
+ if(stepNow()||clue)$('coachText').textContent=txt;else message(txt,bad)
+ }
+}
+function releasePreview(ok){
+ let h=pointer;if(!h)return;
+ clearTimeout(h.timer);pointer=null;
+ if(h.shown){
+ $('ghost').replaceChildren();main.classList.remove('previewing');
+ if(ok&&stepNow()?.act==='press')nextStep();
+ else if(stepNow()||clue)renderLesson();else message(tip(),!!res.bad.length)
+ }
+}
+function hookBoard(){
+ for(let b of $('pad').querySelectorAll('button')){
+ let i=Number(b.dataset.i),ignore=false;
+ b.onclick=e=>{
+ if(ignore&&e.detail!==0)return;
+ if(Number.isNaN(i)){if(!locked())notice(T('Clouds block starlight.','云朵会挡住星光，这里不需要点亮'));return}
+ clickCell(i)
+ };
+ if(f[i]!=='.'||src.includes(i))continue;
+ b.oncontextmenu=e=>e.preventDefault();
+ b.onpointerdown=e=>{
+ if(e.button!==0||!e.isPrimary||b.disabled||res.win||opened)return;
+ releasePreview(false);ignore=false;
+ const h=pointer={id:e.pointerId,x:e.clientX,y:e.clientY,shown:false};
+ b.setPointerCapture?.(e.pointerId);
+ h.timer=setTimeout(()=>{if(pointer!==h)return;ignore=h.shown=true;main.classList.add('previewing');ghostRay(i)},300);
+ };
+ b.onpointermove=e=>{if(pointer?.id===e.pointerId&&Math.hypot(e.clientX-pointer.x,e.clientY-pointer.y)>24){ignore=true;releasePreview(false)}};
+ b.onpointerup=e=>{if(pointer?.id===e.pointerId)releasePreview(true)};
+ b.onlostpointercapture=b.onpointercancel=e=>{if(pointer?.id===e.pointerId){ignore=true;releasePreview(false)}};
+ b.onkeydown=e=>{if(e.key===' '&&!e.repeat&&stepNow()?.act==='press'){e.preventDefault();ghostRay(i);b.onkeyup=u=>{if(u.key===' '){u.preventDefault();b.onkeyup=null;nextStep()}}}}
+ }
+}
+window.addEventListener('blur',()=>releasePreview(false));
+function findClue(){
+ const wrong=src.find(i=>!l.sol.includes(i));
+ if(wrong!==undefined)return {wrong,first:T('One star is out of place. Find it before adding another.','有一颗星星位置不对。先找出它，再继续放。'),second:T('Take back the star on '+sq(wrong)+'. This uses one undo.','收回 '+sq(wrong)+' 的星星，会消耗 1 次撤回。')};
+ let trials=Array.from(f,(t,i)=>t==='.'&&!src.includes(i)?{i,q:trace(l,[i])}:null).filter(Boolean);
+ let rows=res.todo.map(j=>{
+ let possible=trials.filter(z=>z.q.hit[j]),valid=possible.filter(z=>!z.q.bad.length);
+ let need=(f[j]==='D'?2:1)-res.hit[j];
+ return {j,valid,need,reject:possible.filter(z=>z.q.bad.length&&z.i!==j)}
+ }).sort((a,b)=>a.valid.length-b.valid.length||a.j-b.j);
+ let row=rows.find(r=>r.valid.some(z=>l.sol.includes(z.i)));if(!row)return null;
+ const {j,valid,need,reject}=row;
+ const pick=valid.filter(z=>l.sol.includes(z.i)).sort((a,b)=>res.todo.filter(m=>b.q.hit[m]).length-res.todo.filter(m=>a.q.hit[m]).length)[0];
+ const loc=sq(j),pos=sq(pick.i),nspots=valid.length;
+ const reflected=pick.q.rays.some(ray=>ray.includes(j)&&ray.slice(0,ray.indexOf(j)).some(i=>'/\\'.includes(f[i])));
+ let first=reject.length?T('Red crosses wake the moon. Only '+nspots+' safe spot(s) reach '+loc+'.','红叉位置会吵醒月亮。排除它们后，能照到 '+loc+' 的只剩 '+nspots+' 处。'):
+ f[j]==='D'?T(loc+' needs '+need+' more distinct star(s). Look along its paths.',loc+' 还差 '+need+' 颗不同的星星，沿光路找落点。'):
+ f[j]==='N'?T('You cannot place a star on '+loc+'. Shine through it from a marked tile.',loc+' 是晶石，上面不能放星星。从蓝框位置把它照亮。'):
+ src.length===l.k-1?T('One star left. Find the spot that lights '+loc+' and all remaining tiles.','只剩一颗星星了。找一个能同时照到 '+loc+' 和其他未亮格的位置。'):
+ nspots===1?T('Only one spot can reach '+loc+'. Check the edges and clouds.','观察 '+loc+' 周围的云和边界，只有一个位置能照到它。'):
+ T(nspots+' spots reach '+loc+'. Look for one that also lights another row or column.',loc+' 有 '+nspots+' 个候选位置，看看哪处能兼顾其他格子。');
+ if(reflected)first+=T(' Trace the mirror.','留意斜镜。');
+ return {first,second:T('Place a star on '+pos+'.','在 '+pos+' 放一颗星星。'),gold:loc,blue:valid.map(z=>sq(z.i)).join(' '),red:reject.map(z=>sq(z.i)).join(' '),at:pos,reflected};
+}
+function renderClue(){
+ main.classList.add('withClue');
+ let two=clue.layer===2;
+ panel(T('Hint ','提示 ')+clue.layer+'/2',two?clue.second:clue.first,two?T('Got it','知道了'):T('Show move · Free','看落点 · 免费'),two?dropClue:hint,dropClue);
+ $('hint').disabled=false;$('hint').querySelector('strong').textContent=T('Free','免费');
+ if(!two)showMarks({...clue,at:null});
+ else if(clue.wrong!==undefined)placeLabel(clue.wrong,'mark-wrong');
+ else{if(clue.reflected)ghostRay(toIdx(clue.at),true);showMarks({at:clue.at})}
+}
+function dropClue(){clue=null;renderLesson()}
+function hint(){
+ if(res.win||opened)return;
+ if(stepNow()?.act==='hint'){nextStep();return}
+ if(locked())return;
+ if(stepNow())finishLesson();
+ if(!clue){
+ let id=idx+':'+src.join(',');
+ if(freeKey!==id&&!uh&&!hints)return;
+ clue=findClue();if(!clue)return;
+ if(freeKey!==id&&!uh)hints--;freeKey=id;clue.layer=1;keep();
+ }else clue.layer=2;
+ renderLesson();notes([660,880])
+}
+
 
 const testing=new URLSearchParams(location.search).get('dev')==='1';
-const key=testing?'starfall.dev.1':'starfall.journey.1';
+const key=isolated?'starfall.preview.'+tourLevel:testing?'starfall.dev.1':'starfall.journey.1';
 const cloudBody='M23 77C3 77 0 50 21 46C22 33 31 27 41 30C51 11 78 20 78 43C101 43 101 77 80 77Z';
 function layerCloud(k){
  let [a,b,c]=[['afc0ff','8097d7','526cae'],['b6e7ff','7bb6e1','4c83ba'],['95d3c4','64afa5','3c807d'],['ccbcfb','9680c4','66569e'],['f7d9fa','c2a2dd','a67ec9']][k];
@@ -446,7 +816,7 @@ function mist(i){
 document.querySelector('#source').parentNode.insertAdjacentHTML('beforeend',many(5,k=>'<g id="puff'+k+'">'+layerCloud(k)+'</g>'));
 let uu=false,uh=false,hints=3,spent={},stacks={},activeHint=-1,winReward=false,finalWin=false;
 const remaining=()=>5-(spent[idx]||0);
-const canUndo=()=>uu||remaining()>0;
+const canUndo=()=>idx===0||uu||remaining()>0;
 function resumeResources(){
  uu=testing&&saved.uu===true;uh=testing&&saved.uh===true;
  const budget=3+Math.floor(cleared.size/10);
@@ -463,27 +833,19 @@ function counter(){
  $('undo').innerHTML=undoI+T('Undo','撤回')+'<strong>'+u+'</strong>';
  $('hint').innerHTML=hintI+T('Hint','提示')+'<strong>'+h+'</strong>';
  $('undo').disabled=res.win||!hist.length||!canUndo();
- $('hint').disabled=res.win||(!uh&&hints===0)||(!canUndo()&&src.some(i=>!l.sol.includes(i)));
+ $('hint').disabled=res.win||(!uh&&hints===0&&freeKey!==idx+':'+src.join(','))||(!canUndo()&&src.some(i=>!l.sol.includes(i)));
  $('undo').setAttribute('aria-label',T('Undos left ','剩余撤回次数 ')+u);
  $('hint').setAttribute('aria-label',T('Hints left ','剩余提示次数 ')+h);
  $('undo').title=T('5 per attempt. Taking back a star also costs one.','每局 5 次，点星星收回也扣 1 次');
  $('hint').title=T('Start with 3. Earn 1 every 10 new levels.','初始 3 次，每通关 10 个不同关卡加 1 次');
 }
 function useUndo(){
+ if(idx===0)return true;
  if(!canUndo()){notice(T('No undos left. Restart to try again.','撤回已用完，可从右上角重新开始'));return false}
  if(!uu)spent[idx]=(spent[idx]||0)+1;
  return true
 }
-function hint(){
- if(res.win||(!uh&&!hints))return;
- let i=src.find(x=>!l.sol.includes(x)),remove=i!==undefined;
- if(remove&&!canUndo()){notice(T('Restart to try again.','请重新开局再试'));return}
- if(!remove)i=l.sol.find(x=>!src.includes(x));
- if(i==null)return;
- if(!uh&&activeHint!==i)hints--;
- draw(-1,i);
- notice(remove?T('Take back the glowing star.','试试收回这颗星'):T('Try the highlighted tile.','试试把星星放在这里'));notes([660,880]);
-}
+
 function devPanel(){
  if(!testing)return;
  $('dev').hidden=false;
@@ -535,14 +897,14 @@ $('go').onclick=()=>{hideEnd();if(finalWin||idx===49)menu();else travel(idx+1)};
 
 
 let current={},saved={},lastFocus,selection=0,wonTimer=0;
-try{saved=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{}
+try{if(!isolated)saved=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{}
 const legalIndex=i=>Number.isInteger(i)&&i>=0&&i<50;
 if(Array.isArray(saved.done))cleared=new Set(saved.done.filter(legalIndex));
-resumeResources();ch=testing?saved.devLocale==="zh":saved.zh!==false;mute=!!saved.muted;
+taught=saved.taught||{};resumeResources();ch=testing?saved.devLocale==="zh":saved.zh!==false;mute=!!saved.muted;
 function keep(){
- if(idx==null)return;
+ if(idx==null||isolated)return;
  current[idx]=[...src];stacks[idx]=hist.slice(-48);
- try{localStorage.setItem(key,JSON.stringify({done:[...cleared],boards:current,hints,spent,stacks,uu,uh,at:idx,zh:ch,devLocale:testing?(ch?"zh":"en"):undefined,muted:mute}))}catch{}
+ try{localStorage.setItem(key,JSON.stringify({done:[...cleared],boards:current,taught,hints,spent,stacks,uu,uh,at:idx,zh:ch,devLocale:testing?(ch?"zh":"en"):undefined,muted:mute}))}catch{}
 }
 function readBoard(i){
  let board=saved.boards?.[i],lv=levels[i];
@@ -586,17 +948,24 @@ function progress(){
  $('burst').innerHTML=many(24,i=>'<b style="--x:'+(Math.cos(i*2.4)*(21+i%4*9))+'cqw;--y:'+(Math.sin(i*2.4)*(26+i%6*8))+'cqw;animation-delay:'+(i%6*.063+.24)+'s">'+svg(shine,'-10 -14 20 28')+'</b>')}
  keep()
 }
-function travel(i,replay=false){
+function travel(i,replay=false,force=false){
  if(!legalIndex(i))return;
+ releasePreview(false);
+ if(stepNow()&&idx===i&&replay){taught[i]='done';keep()}
+ stages=[];step=-1;clue=null;opened='';freeKey='';
  hideEnd();let prev=chapter;setupWorld(Math.floor(i/10));
  let board=replay?[]:current[i];
  if(i!==idx&&replay===false&&cleared.has(i)&&trace(levels[i],board).win)board=[];
  if(replay||(board.length===0&&current[i].length>0)){spent[i]=0;stacks[i]=[]}
- load(i,board,stacks[i]);selection=chapter;
+ if(force){taught[i]=0;board=[];stacks[i]=[];spent[i]=0}
+ load(i,board,stacks[i]);selection=chapter;setupLesson(force);
  if(prev>=0&&prev!==chapter){$('sky').animate([{opacity:.12},{opacity:1}],{duration:730});$('world').animate([{opacity:0,translate:'0 6px'},{opacity:1,translate:'0 0'}],{duration:520})}
 }
 function showMap(){
  devPanel();let k=selection;
+ $('relearn').hidden=!tutorials.includes(idx+1);
+ $('relearn').textContent=T('Restart with tutorial','重开本关并重看引导');
+ $('relearn').onclick=()=>travel(idx,true,true);
  $('panelTitle').textContent=testing?T('Star map · DEV','星图 · 开发版'):T('Star map','星图');$('total').textContent=cleared.size+' / 50';
  $('chapters').innerHTML=worlds.map((a,i)=>'<button data-c="'+i+'" style="--sw:'+a[3]+';--night:'+a[9]+'" class="'+(i===k?'chosen':'')+'"><strong>0'+(i+1)+'</strong><span>'+chapterName(i)+'</span><small>'+[...cleared].filter(j=>Math.floor(j/10)===i).length+' / 10</small></button>').join('');
  $('chapters').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{selection=i;showMap()});
@@ -621,9 +990,9 @@ $('modal').onclick=e=>{if(e.target===$('modal'))closeMap()};
 $('lang').onclick=()=>{ch=!ch;updateLanguage();draw();showMap()};
 $('sound').onclick=()=>{mute=!mute;keep();notes([660]);showMap()};
 $('resume').onclick=()=>{if(cleared.size===50)travel(0,true);else if(!res.win)closeMap();else travel(levels.findIndex((_,i)=>!cleared.has(i)))};
-document.onkeydown=e=>{if(e.key==='Escape'){if(!$('result').hidden)$('look').click();else if(!$('modal').hidden)closeMap()}};
+document.onkeydown=e=>{if(e.key==='Escape'){if(!$('learn').hidden){if(opened){opened='';renderLesson()}else finishLesson()}else if(!$('result').hidden)$('look').click();else if(!$('modal').hidden)closeMap()}};
 const route=Number(new URLSearchParams(location.search).get('l'))-1;
-let start=legalIndex(route)?route:legalIndex(saved.at)?saved.at:0;
+let start=isolated?tourLevel-1:legalIndex(route)?route:legalIndex(saved.at)?saved.at:0;
 if(!legalIndex(route)&&cleared.has(start)&&trace(levels[start],current[start]).win&&start<49)start++;
 function updateLanguage(){
  document.documentElement.lang=ch?'zh-CN':'en';
