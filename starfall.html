@@ -538,11 +538,11 @@ let current={},saved={},lastFocus,selection=0,wonTimer=0;
 try{saved=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{}
 const legalIndex=i=>Number.isInteger(i)&&i>=0&&i<50;
 if(Array.isArray(saved.done))cleared=new Set(saved.done.filter(legalIndex));
-resumeResources();ch=saved.zh!==false;mute=!!saved.muted;
+resumeResources();ch=testing?saved.devLocale==="zh":saved.zh!==false;mute=!!saved.muted;
 function keep(){
  if(idx==null)return;
  current[idx]=[...src];stacks[idx]=hist.slice(-48);
- try{localStorage.setItem(key,JSON.stringify({done:[...cleared],boards:current,hints,spent,stacks,uu,uh,at:idx,zh:ch,muted:mute}))}catch{}
+ try{localStorage.setItem(key,JSON.stringify({done:[...cleared],boards:current,hints,spent,stacks,uu,uh,at:idx,zh:ch,devLocale:testing?(ch?"zh":"en"):undefined,muted:mute}))}catch{}
 }
 function readBoard(i){
  let board=saved.boards?.[i],lv=levels[i];
@@ -618,14 +618,19 @@ $('next').onclick=()=>idx<49?travel(idx+1):menu();
 $('menu').onclick=$('pick').onclick=$('world').onclick=menu;
 $('close').onclick=closeMap;$('rules').onclick=guide;
 $('modal').onclick=e=>{if(e.target===$('modal'))closeMap()};
-$('lang').onclick=()=>{ch=!ch;document.documentElement.lang=ch?'zh-CN':'en';draw();showMap()};
+$('lang').onclick=()=>{ch=!ch;updateLanguage();draw();showMap()};
 $('sound').onclick=()=>{mute=!mute;keep();notes([660]);showMap()};
 $('resume').onclick=()=>{if(cleared.size===50)travel(0,true);else if(!res.win)closeMap();else travel(levels.findIndex((_,i)=>!cleared.has(i)))};
 document.onkeydown=e=>{if(e.key==='Escape'){if(!$('result').hidden)$('look').click();else if(!$('modal').hidden)closeMap()}};
 const route=Number(new URLSearchParams(location.search).get('l'))-1;
 let start=legalIndex(route)?route:legalIndex(saved.at)?saved.at:0;
 if(!legalIndex(route)&&cleared.has(start)&&trace(levels[start],current[start]).win&&start<49)start++;
-document.documentElement.lang=ch?'zh-CN':'en';
+function updateLanguage(){
+ document.documentElement.lang=ch?'zh-CN':'en';
+ $('close').setAttribute('aria-label',T('Close','关闭'));
+ if(testing)document.title=T('Starfall · Developer Edition','Starfall · 开发者版');
+}
+updateLanguage();
 travel(start);
 
 
