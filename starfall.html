@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
-<title>Starfall · 点亮星海</title><meta name="description" content="五章星空，五十道光影谜题。找到交点，点亮星海。">
+<title>Starfall · Developer Edition</title><meta name="description" content="Place stars to light up the night sky across 50 puzzles in five chapters.">
 <style>
 *{box-sizing:border-box;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none}
 body{background:#0d1030;display:grid;place-items:center;height:100dvh;margin:0;font-family:'Trebuchet MS',Arial,sans-serif;font-weight:700;color:#fff}
@@ -789,8 +789,6 @@ function hint(){
 }
 
 
-const testing=new URLSearchParams(location.search).get('dev')==='1';
-const key=isolated?'starfall.preview.'+tourLevel:testing?'starfall.dev.1':'starfall.journey.1';
 const cloudBody='M23 77C3 77 0 50 21 46C22 33 31 27 41 30C51 11 78 20 78 43C101 43 101 77 80 77Z';
 function layerCloud(k){
  let [a,b,c]=[['afc0ff','8097d7','526cae'],['b6e7ff','7bb6e1','4c83ba'],['95d3c4','64afa5','3c807d'],['ccbcfb','9680c4','66569e'],['f7d9fa','c2a2dd','a67ec9']][k];
@@ -812,7 +810,7 @@ let uu=false,uh=false,hints=3,spent={},stacks={},activeHint=-1,winReward=false,f
 const remaining=()=>5-(spent[idx]||0);
 const canUndo=()=>idx===0||uu||remaining()>0;
 function resumeResources(){
- uu=testing&&saved.uu===true;uh=testing&&saved.uh===true;
+ uu=saved.uu===true;uh=saved.uh===true;
  const budget=3+Math.floor(cleared.size/10);
  hints=Number.isInteger(saved.hints)?Math.max(0,Math.min(saved.hints,budget)):budget;
  for(let i=0;i<50;i++){
@@ -841,7 +839,6 @@ function useUndo(){
 }
 
 function devPanel(){
- if(!testing)return;
  $('dev').hidden=false;
  $('dev').innerHTML='<div><b>'+T('Playtest','开发者设置')+'</b><button id="allDev">'+(uu&&uh?T('Restore limits','恢复限制'):T('Both unlimited','全部无限'))+'</button></div>'+['uu','uh'].map((id,i)=>'<button id="'+id+'" role="switch" aria-checked="'+(i?uh:uu)+'">'+(i?T('Unlimited hints','无限提示'):T('Unlimited undos','无限撤回'))+'<i></i></button>').join('');
  let toggle=(a,b)=>{uu=a;uh=b;keep();counter();message(tip(),!!res.bad.length);devPanel()};
@@ -890,15 +887,31 @@ $('go').onclick=()=>{hideEnd();if(finalWin||idx===49)menu();else travel(idx+1)};
 
 
 
+const key='starfall.play.1';
+function readProgress(){
+ function read(k){
+  try{
+   const data=JSON.parse(localStorage.getItem(k));
+   return data&&Number.isInteger(data.at)&&data.at>=0&&data.at<levels.length?data:null;
+  }catch{return null}
+ }
+ const currentSave=read(key);
+ if(currentSave)return currentSave;
+ // Keep both original saves intact. Prefer progress from the main link over testing.
+ const journey=read('starfall.journey.1'),dev=read('starfall.dev.1');
+ const played=s=>s&&(s.at>0||s.done?.length||s.boards?.[0]?.length||s.taught?.[0]);
+ const old=played(journey)?journey:dev||journey;
+ return {...old,zh:false,uu:false,uh:false};
+}
 let current={},saved={},lastFocus,selection=0,wonTimer=0;
-try{if(!isolated)saved=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{}
+if(!isolated)saved=readProgress();
 const legalIndex=i=>Number.isInteger(i)&&i>=0&&i<50;
 if(Array.isArray(saved.done))cleared=new Set(saved.done.filter(legalIndex));
-taught=saved.taught||{};resumeResources();ch=testing?saved.devLocale==="zh":saved.zh!==false;mute=!!saved.muted;
+taught=saved.taught||{};resumeResources();ch=saved.zh===true;mute=!!saved.muted;
 function keep(){
  if(idx==null||isolated)return;
  current[idx]=[...src];stacks[idx]=hist.slice(-48);
- try{localStorage.setItem(key,JSON.stringify({done:[...cleared],boards:current,taught,hints,spent,stacks,uu,uh,at:idx,zh:ch,devLocale:testing?(ch?"zh":"en"):undefined,muted:mute}))}catch{}
+ try{localStorage.setItem(key,JSON.stringify({done:[...cleared],boards:current,taught,hints,spent,stacks,uu,uh,at:idx,zh:ch,muted:mute}))}catch{}
 }
 function readBoard(i){
  let board=saved.boards?.[i],lv=levels[i];
@@ -960,7 +973,7 @@ function showMap(){
  $('relearn').hidden=!tutorials.includes(idx+1);
  $('relearn').textContent=T('Restart with tutorial','重开本关并重看引导');
  $('relearn').onclick=()=>travel(idx,true,true);
- $('panelTitle').textContent=testing?T('Star map · DEV','星图 · 开发版'):T('Star map','星图');$('total').textContent=cleared.size+' / 50';
+ $('panelTitle').textContent=T('Star map · DEV','星图 · 开发版');$('total').textContent=cleared.size+' / 50';
  $('chapters').innerHTML=worlds.map((a,i)=>'<button data-c="'+i+'" style="--sw:'+a[3]+';--night:'+a[9]+'" class="'+(i===k?'chosen':'')+'"><strong>0'+(i+1)+'</strong><span>'+chapterName(i)+'</span><small>'+[...cleared].filter(j=>Math.floor(j/10)===i).length+' / 10</small></button>').join('');
  $('chapters').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{selection=i;showMap()});
  $('levels').innerHTML=many(10,i=>{let j=k*10+i;return '<button data-level="'+(j+1)+'" class="'+(cleared.has(j)?'clear ':'')+(j===idx?'sel':'')+'">'+(j+1)+'</button>'});
@@ -991,7 +1004,7 @@ if(!legalIndex(route)&&cleared.has(start)&&trace(levels[start],current[start]).w
 function updateLanguage(){
  document.documentElement.lang=ch?'zh-CN':'en';
  $('close').setAttribute('aria-label',T('Close','关闭'));
- if(testing)document.title=T('Starfall · Developer Edition','Starfall · 开发者版');
+ document.title=T('Starfall · Developer Edition','Starfall · 开发者版');
 }
 updateLanguage();
 travel(start);
