@@ -222,12 +222,36 @@ main.pending #next{visibility:hidden}
  .toolsLesson .action,.withClue .action{min-height:0}
 }
 @media(prefers-reduced-motion:reduce){.callout,.finger,#pad .mark-at:after,#lessonCard{animation:none}}
+/* Compact tutorials. The shield takes the complete click before the board becomes interactive. */
+#veil{position:absolute;inset:0;width:100%;height:100%;z-index:3;background:transparent;touch-action:manipulation;transition:none;scale:1}
+#veil:before{content:"";position:absolute;inset:-110vmax;background:rgba(10,12,20,.56)}
+#veil.spotlight:before{background:radial-gradient(circle at calc(50% + var(--dx) * var(--cell)) calc(50% + var(--dy) * var(--cell)),transparent 0,transparent calc(.43 * var(--cell)),rgba(10,12,20,.56) calc(.74 * var(--cell)))}
+.reading #board{z-index:7}
+.reading #coach{display:flex;flex-direction:column;gap:1.5cqw;padding:3.4cqw 4.8cqw 3.6cqw;background:linear-gradient(150deg,#3a407e,#212651 85%);border:2px solid #fff1a7;border-radius:5cqw;box-shadow:0 0 0 .7cqw #ffd56439,0 0 5.8cqw #ffcd6259,inset 0 2px 1px #fff2,0 1.25cqw #151636;pointer-events:none;cursor:pointer}
+.reading #coachLine{display:contents}
+.reading #coachLine>svg{position:absolute;left:4.5cqw;top:3.3cqw;width:7cqw;height:7cqw}
+.reading #coachLabel{font-size:4.8cqw;line-height:7cqw;letter-spacing:.015em;margin-left:8.7cqw;margin-right:17cqw;color:#ffe986}
+.reading #coachText{order:2;font-size:4.02cqw;line-height:1.4;color:#fff;margin:0}
+.reading #dismiss{pointer-events:auto;position:absolute;top:1.6cqw;right:2.4cqw;min-height:10cqw;color:#e1e4ff;background:none;font-size:3.55cqw}
+.reading #continue{order:3;pointer-events:auto;align-self:center;gap:1.4cqw;padding:.7cqw 1cqw;color:#ffe789;background:none;box-shadow:none;font-size:3.6cqw}
+.reading #continue:after{content:"›";font:900 5cqw/1 Arial}
+.practice #coach{display:flex;align-items:center;padding:1.2cqw 1.5cqw 1.2cqw 3cqw;border-radius:5cqw;box-shadow:0 .7cqw #11173d65;background:#141939bf;border:1px solid #ffffff45;gap:1cqw}
+.practice #coachLine{display:contents}
+.practice #coachLine>svg,.practice #coachLabel{display:none}
+.practice #coachText{flex:1;margin:0;line-height:1.35;font-size:3.7cqw}
+.practice #dismiss{order:2;min-height:8.5cqw;min-width:8.5cqw;font-size:5cqw;line-height:1;padding:0}
+.practice #pad .mark-at{pointer-events:auto}
+@container (aspect-ratio > 49/100){.reading #coach{top:calc(100% + 1.85cqh);gap:.9cqw;padding:2.6cqw 4cqw}.reading #coachLine>svg{top:2.5cqw;left:4cqw}.reading #coachText{font-size:3.79cqw}.reading #coachLabel{font-size:4.4cqw}.reading #continue{padding:0}.reading #dismiss{top:1cqw}}
+
+
+@container (aspect-ratio > 55/100){#veil{--boardW:89cqw}}
+
 </style>
 <main>
 <div id="sky"></div>
 <div id="play"><div id="head"><button id="menu" class="round" aria-label="Select level"></button><button id="pick"></button><button id="reset" class="round" aria-label="Restart"></button></div>
 <button id="world"></button><div id="pips"></div><div id="modes"></div><div id="board"><div id="tray"></div><div id="pad"></div><div id="ghost"></div>
-<div id="coach" hidden><div id="coachLine"><svg viewBox="0 0 100 100"><use href="#source"/></svg><strong id="coachLabel"></strong><button id="dismiss"></button><button id="continue"></button></div><p id="coachText" aria-live="polite"></p></div>
+<button id="veil" hidden></button><div id="coach" hidden><div id="coachLine"><svg viewBox="0 0 100 100"><use href="#source"/></svg><strong id="coachLabel"></strong><button id="dismiss"></button><button id="continue"></button></div><p id="coachText" aria-live="polite"></p></div>
 <div id="caption" aria-live="polite"></div></div>
 <div id="actions"><button id="undo" class="action"></button><button id="hint" class="action gold"></button><button id="next" class="action gold"></button></div>
 <div id="burst"></div></div>
@@ -514,54 +538,21 @@ $('reset').onclick=()=>{if(stepNow())finishLesson();travel(idx,true);notes([523,
 
 // Script coordinates use the live board, numbered from A1 in the upper left.
 function lessonFor(j){
- const s=(act,cn,en,mark={})=>({act,text:T(en,cn),...mark});
- const put=(at,cn,en,mark={})=>s('tap',cn,en,{at,...mark});
- const hold=(at,cn,en,mark={})=>s('press',cn,en,{at,...mark});
- const intro=(id)=>({act:'card',id});
- const p=(cn,en,mark)=>s('next',cn,en,mark),end=(cn,en,mark)=>s('free',cn,en,mark);
+ const quick=(title,enTitle,cn,en,at,tryCn,tryEn,focus='',rule='')=>[
+  {act:'next',title:T(enTitle,title),text:T(en,cn),focus,rule},
+  {act:'free',at,text:T(tryEn,tryCn),...(j===1?{hud:'hint'}:{})}
+ ];
  switch(j+1){
- case 1:return [
- p('用 2 颗星星点亮全部 10 格。想想看，放在哪儿能一次照亮更多格子？','Light all 10 tiles with just 2 stars. Where can one star reach the most tiles?',{hud:'tray'}),
- p('星光沿横竖传播，遇云停止。右上角 D1 只能从这一列的 3 格照亮。','Starlight travels in rows and columns. Clouds block it. Only these 3 tiles can light D1.',{gold:'D1',blue:'D1 D2 D3'}),
- hold('D3','按住 D3 预览光路，松开不会放下星星。','Hold D3 to preview its light. Release without placing a star.'),
- put('D3','D3 能同时照亮这排和这列。轻点一下，把第一颗星星放在这里。','D3 lights both the row and the column. Tap it to place your first star.'),
- end('还差 4 格。试着在左边这一列找个位置，一次全部点亮。','Four tiles left. Find a spot in the left column that lights them all.',{blue:'A2 A3 A4'})
- ];
- case 2:return [
- {act:'gift'},
- p('每局有 5 次撤回。点下方按钮退一步，或直接点星星收回，都会用掉 1 次。','You have 5 undos per try. Tap Undo or tap a placed star to take it back. Both cost one undo.',{hud:'undo'}),
- s('hint','点一下「提示」，先看推理，再找落点。这次免费。','Tap Hint for a clue, then see where to place a star. This one is free.',{hud:'hint'}),
- p('A1 右边有云，只能从左列照亮。放在 A3 还能顺带照亮 B3。','A cloud blocks the right of A1. Only the left column reaches it. A3 also lights B3.',{gold:'A1',blue:'A1 A2 A3'}),
- put('A3','点 A3 放下星星，看看刚才的推理。','Tap A3 to see how that works.',{gold:'A1'}),
- end('剩下两颗交给你了。下次卡住时，再点一次提示就能看落点，第二次免费。','Two stars left. When you need a hint, tap again for the exact spot at no extra cost.')
- ];
- case 11:return [intro('N'),
- p('C4 的左边和上方都没有通路。晶石自己不能放星星，只有 D4 能照亮它。','C4 has no path above or to the left. The crystal cannot hold a star, so only D4 can light it.',{gold:'C4',blue:'D4'}),
- put('D4','轻点 D4，把第一颗晶石点亮。','Tap D4 to light the first crystal.',{gold:'C4'}),
- end('还有 B1。星光能穿过晶石，试试把剩下的格子一起照亮。','Light passes through B1. Find one spot that lights it and every remaining tile.',{gold:'B1'})
- ];
- case 16:return [intro('P'),
- p('先看 A4 的月亮。放在红叉位置，星光都会照到它。','Look at the moon on A4. A star on any red cross would wake it up.',{gold:'A4',red:'A3 B4 C4 D4'}),
- p('底行都不能放。C4 只剩 C3 能照到，D4 也只剩 D3。','The bottom row is out. Only C3 can light C4, and only D3 can light D4.',{gold:'C4 D4',blue:'C3 D3'}),
- put('C3','点 C3，让光从上面照到 C4。','Tap C3 to light C4 from above.',{gold:'C4'}),
- put('D3','再点 D3，照亮 D4。两颗星星可以相邻。','Now tap D3 to light D4. Stars can sit side by side.',{gold:'D4'}),
- end('最后一颗放在哪里，能照亮剩下的格子，又不吵醒月亮？','Where can the last star light the rest without waking the moon?')
- ];
- case 22:return [intro('/'),
- p('看左边的 A2 和上方的 B1。把星星放在 C2，光会沿这一排前进，也会向上射到斜镜。','Look at A2 and B1. From C2, one ray crosses the row and another reaches the mirror above.',{gold:'B1 A2',blue:'C2'}),
- hold('C2','按住 C2。看向上的光怎样在 C1 转向左边，照到 B1。','Hold C2. Watch the upward ray turn left at C1 and reach B1.',{gold:'B1'}),
- put('C2','轻点 C2。直线会淡去，转弯的光路会留下。','Tap C2. Straight rays fade, while reflected paths stay visible.',{gold:'B1'}),
- end('还剩 1 颗星星。找一个能同时照亮底排和右侧的位置。','One star left. Find a spot that lights both the bottom row and the right side.')
- ];
- case 32:return [intro('D'),
- p('C3 只能从这一列照亮。选 C1 和 C4，能顺带照亮最上排和最下排。','Only this column reaches C3. C1 and C4 also cover the top and bottom rows.',{gold:'C3',blue:'C1 C2 C4'}),
- put('C4','点 C4，先点亮一个星槽。','Tap C4 to fill the first slot.',{gold:'C3'}),
- put('C1','现在是 1/2。再点 C1，让另一颗星星照到 C3。','One of two. Tap C1 to light C3 from a different star.',{gold:'C3'}),
- end('两个星槽都亮了！还有 1 颗星星，试着把左边的格子一起点亮。','Both slots are full! Use your last star to finish the left side.',{gold:'C3'})
- ];
+ case 1:return quick('点亮星海','Light up the sky','用两颗星点亮全盘，星光遇云就停。','Light every tile with two stars. Clouds block light.','D3','轻点放星，按住可预览光路。','Tap to place a star. Hold to preview.');
+ case 2:return quick('卡住了？','Need a hand?','每局可撤回 5 次。卡住了就点提示。','You get 5 undos per try. Tap Hint for a clue, then tap again for the move.','A3','这次提示免费，也可以直接放星。','Try a free hint or place a star.');
+ case 11:return quick('晶石','Crystals','晶石上不能放星。让星光从旁边穿过它。','A crystal needs light but cannot hold a star. Shine through it from another tile.','D4','试试从旁边点亮晶石。','Light the crystal from a nearby tile.','C4','N');
+ case 16:return quick('别吵醒月亮','Let the moon sleep','星光会吵醒月亮。放星时避开它。','Keep the moon in the dark. A single ray will wake it up.','C3','按住预览，红色光路会吵醒月亮。','Hold to preview. Red rays wake the moon.','A4','P');
+ case 22:return quick('星光会拐弯','Bend the light','让镜子把星光转向另一排。','Mirrors turn light around corners. One ray can reach a whole new row.','C2','按住看光路，或轻点直接放星。','Hold to see the turn, or tap to place.','C1','/');
+ case 32:return quick('双星格','Twin tiles','用两颗不同的星照亮它，填满两个星槽。','Shine two different stars on this tile to fill both slots.','C4','先点亮一槽，再找另一颗星的位置。','Fill one slot, then find a second star.','C3','D');
  default:return []
  }
 }
+
 const tutorials=[1,2,11,16,22,32];
 const tags={N:['Crystal','禁放格 · 晶石'],P:['Sleeping moon','禁照格 · 月亮'],'/':['Mirror','反射格 · 斜镜'],D:['Twin tile','双照格 · 双星']};
 function ruleBody(c){return {
@@ -596,10 +587,11 @@ function showMarks(o){
  }
 }
 function cleanup(){
+ $('coachLine').firstElementChild.innerHTML=use('source');$('dismiss').removeAttribute('aria-label');
  for(let b of $('pad').querySelectorAll('button')){b.className='';b.disabled=false;b.replaceChildren()}
  for(let id of ['undo','tray','hint'])$(id).classList.remove('callout');
  $('ghost').innerHTML='';$('coach').hidden=true;$('learn').hidden=true;
- main.classList.remove('lesson','toolsLesson','withClue','study');
+ main.classList.remove('lesson','toolsLesson','withClue','study','reading','practice');$('veil').hidden=true;for(const k of ['head','world','modes','pad','actions'])$(k).inert=false;
  $('hint').classList.remove('second');
  $('hint').removeAttribute('data-cost');
  counter();
@@ -608,7 +600,7 @@ function drawTags(){
  let types=['N','P','/','D'].filter(t=>f.includes(t)||(t==='/'&&f.includes('\\')));
  $('modes').innerHTML=types.map(t=>'<button data-type="'+t+'" aria-label="'+T(...tags[t])+'">'+svg(faces(t,0))+'</button>').join('');
  for(let b of $('modes').children)b.onclick=()=>{opened=b.dataset.type;renderLesson()};
- let newOne=stepNow()&&stages[0]?.act==='card';
+ let newOne=!!stepNow()&&!!stages[0]?.focus;
  $('modes').classList.toggle('firstRule',!!newOne);
  $('modes').dataset.new=T('NEW','新');
  $('modes').hidden=!types.length;
@@ -621,50 +613,48 @@ function panel(top,body,btn,handler,close){
  $('dismiss').onclick=close||finishLesson;
 }
 function card(type,review=false){
- let gift=type==='gift';
- $('learn').hidden=false;
- $('lessonPic').innerHTML=gift?hintI:svg(faces(type,0));
- $('lessonPic').className=gift?'gift':'';
- $('lessonName').textContent=gift?T('3 starter hints','初始提示 ×3'):T(...tags[type]);
- $('lessonText').textContent=gift?T('A hint explains where to look, then shows a move. Your balance carries over. Let’s try one for free.','提示先讲思路，再告诉你放在哪儿。剩余次数可以带到下一关。先免费试一次吧。'):ruleBody(type);
- $('startLesson').textContent=review?T('Got it','知道了'):gift?T('Try it','试一试'):T('Start','开始');
- $('skipCard').hidden=review;$('skipCard').textContent=T('Skip tutorial','跳过引导');
- $('skipCard').onclick=finishLesson;
- $('startLesson').onclick=()=>{if(review){opened='';renderLesson()}else{
- let start=$('lessonPic').getBoundingClientRect();nextStep();
- if(gift){
- let end=$('hint').getBoundingClientRect();
- for(let i=0;i<3;i++){
- let token=document.createElement('div');token.innerHTML=hintI;
- token.style.cssText='position:fixed;z-index:18;pointer-events:none;width:29px;height:29px;background:#ffdc69;border-radius:50%;padding:4px;left:'+(start.x+start.width/2-14)+'px;top:'+(start.y+start.height/2-14)+'px';
- document.body.append(token);
- let x=end.x+end.width/2-start.x-start.width/2,y=end.y+end.height/2-start.y-start.height/2;
- token.animate([{opacity:0,transform:'scale(.5)'},{opacity:1,transform:'translate('+((i-1)*38)+'px, 12px)'},{opacity:1,transform:'translate('+x+'px,'+y+'px) scale(.75)'}],{delay:i*80,duration:515,easing:'ease-in',fill:'both'}).onfinish=()=>token.remove()
- }
- $('hint').animate([{scale:1},{scale:1.13},{scale:1}],{delay:410,duration:400})
- }
-}};
+ $('learn').hidden=false;$('lessonPic').innerHTML=svg(faces(type,0));
+ $('lessonName').textContent=T(...tags[type]);$('lessonText').textContent=ruleBody(type);
+ $('startLesson').textContent=T('Got it','知道了');$('skipCard').hidden=true;
+ $('startLesson').onclick=()=>{opened='';renderLesson()};
 }
+function advanceCover(){if(!$('veil').hidden&&stepNow()?.act==='next')nextStep()}
+$('veil').onclick=advanceCover;
+document.addEventListener('click',e=>{if(!main.contains(e.target)&&!$('veil').hidden){e.preventDefault();e.stopPropagation();advanceCover()}},true);
+document.addEventListener('keydown',e=>{if(!$('veil').hidden&&e.target!==$('dismiss')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();if(!e.repeat)advanceCover()}});
 function renderLesson(){
  cleanup();drawTags();main.classList.toggle('beginner',idx===0);
  if(res.win)return;
  if(stages.length)stages=lessonFor(idx);
- let s=stepNow();
+ const s=stepNow();
  if(opened){card(opened,true);return}
  if(!s){if(clue){const layer=clue.layer;clue={...findClue(),layer};renderClue()}return}
- if(s.act==='card'||s.act==='gift'){card(s.id||'gift');return}
  main.classList.add('lesson');
- if(s.hud&&s.hud!=='tray')main.classList.add('toolsLesson');
- if(s.hud)$(s.hud).classList.add('callout');
- $('hint').disabled=s.act!=='hint';$('undo').disabled=true;
- if(s.act==='hint')$('hint').querySelector('strong').textContent=T('Free','免费');
- let free=s.act==='free',btn=s.act==='next'?T('Next','下一步'):free?T('Got it','我来试试'):'';
- panel(T('Step ','第 ')+(step+1)+' / '+stages.length+T('',' 步'),s.text,btn,free?finishLesson:nextStep);
- if(free)$('dismiss').textContent=T('Close','收起');
- let x=s.at?toIdx(s.at):-1;
- for(let b of $('pad').querySelectorAll('button'))b.disabled=!free&&Number(b.dataset.i)!==x;
- showMarks(s);
+ if(s.act==='next'){
+  main.classList.add('reading');
+  for(const k of ['head','world','modes','pad','actions'])$(k).inert=true;
+  const v=$('veil');v.hidden=false;v.setAttribute('aria-label',T('Tap anywhere to continue','轻点任意位置继续'));
+  v.setAttribute('aria-describedby','coachText');
+  v.classList.toggle('spotlight',!!s.focus);
+  if(s.focus){
+   const j=toIdx(s.focus);v.style.setProperty('--dx',j%n+.5-n/2);v.style.setProperty('--dy',Math.floor(j/n)+.5-n/2);
+   v.style.setProperty('--cell','calc(var(--boardW,91cqw) / '+n+')');
+  }
+  panel(s.title,s.text,T('Tap anywhere to continue','轻点任意位置继续'),advanceCover);
+  $('dismiss').textContent=T('Skip','跳过');
+  $('coachLine').firstElementChild.innerHTML=s.rule?faces(s.rule,0):idx===1?hintI.replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,''):use('source');
+  return
+ }
+ main.classList.add('practice');
+ if(idx===1){main.classList.add('toolsLesson');$('hint').disabled=false;$('hint').classList.add('callout');$('hint').querySelector('strong').textContent=T('Free','免费')}
+ panel('',s.text,'',null,finishLesson);
+ $('dismiss').setAttribute('aria-label',T('Dismiss','收起'));
+ $('dismiss').textContent='×';
+ showMarks({at:s.at});
+ const label=spot(toIdx(s.at))?.querySelector('small');if(label)label.remove()
 }
+
+
 function nextStep(){
  if(!stepNow())return;
  step++;if(!stepNow())return finishLesson();
@@ -682,21 +672,15 @@ function setupLesson(force=false){
  else if(Number.isInteger(prior)&&stages[prior])step=prior;
  else if(prior!=='done'&&!cleared.has(idx)&&!src.length)step=0;
  }
- if(step===0&&idx===1&&hints!==3)step=1;
+
  if(step>=0){taught[idx]=step;keep()}
  renderLesson()
 }
 function clickCell(i){
  if(res.win||opened)return;
  let s=stepNow();
- if(s?.act==='free'){finishLesson();tap(i);return}
- if(!s)return tap(i);
- if(i!==toIdx(s.at||'A1'))return;
- if(s.act==='press'){
- let b=spot(i);b?.animate([{scale:1},{scale:.88},{scale:1}],{duration:300});
- $('coachText').textContent=T('Keep holding the tile for a moment, then release.','请按住这格片刻，看到虚线光路后再松手。');return
- }
- if(s.act==='tap'){tap(i);if(!res.win)nextStep()}
+ if(s?.act==='free'){if(f[i]==='.')finishLesson();tap(i);return}
+ if(!s)tap(i)
 }
 function ghostRay(i,explain=false){
  const q=trace(l,[i]),bad=q.bad.length>0,html=[];
@@ -723,8 +707,7 @@ function releasePreview(ok){
  clearTimeout(h.timer);pointer=null;
  if(h.shown){
  $('ghost').replaceChildren();main.classList.remove('previewing');
- if(ok&&stepNow()?.act==='press')nextStep();
- else if(stepNow()||clue)renderLesson();else message(tip(),!!res.bad.length)
+ if(stepNow()||clue)renderLesson();else message(tip(),!!res.bad.length)
  }
 }
 function hookBoard(){
@@ -747,7 +730,6 @@ function hookBoard(){
  b.onpointermove=e=>{if(pointer?.id===e.pointerId&&Math.hypot(e.clientX-pointer.x,e.clientY-pointer.y)>24){ignore=true;releasePreview(false)}};
  b.onpointerup=e=>{if(pointer?.id===e.pointerId)releasePreview(true)};
  b.onlostpointercapture=b.onpointercancel=e=>{if(pointer?.id===e.pointerId){ignore=true;releasePreview(false)}};
- b.onkeydown=e=>{if(e.key===' '&&!e.repeat&&stepNow()?.act==='press'){e.preventDefault();ghostRay(i);b.onkeyup=u=>{if(u.key===' '){u.preventDefault();b.onkeyup=null;nextStep()}}}}
  }
 }
 window.addEventListener('blur',()=>releasePreview(false));
@@ -786,14 +768,15 @@ function renderClue(){
 function dropClue(){clue=null;renderLesson()}
 function hint(){
  if(res.win||opened)return;
- if(stepNow()?.act==='hint'){nextStep();return}
+
  if(locked())return;
+ const demo=idx===1&&stepNow()?.act==='free';
  if(stepNow())finishLesson();
  if(!clue){
  let id=idx+':'+src.join(',');
- if(freeKey!==id&&!uh&&!hints)return;
+ if(!demo&&freeKey!==id&&!uh&&!hints)return;
  clue=findClue();if(!clue)return;
- if(freeKey!==id&&!uh)hints--;freeKey=id;clue.layer=1;keep();
+ if(!demo&&freeKey!==id&&!uh)hints--;freeKey=id;clue.layer=1;keep();
  }else clue.layer=2;
  renderLesson();notes([660,880])
 }
@@ -946,11 +929,11 @@ let current={},saved={},lastFocus,selection=0,wonTimer=0;
 if(!isolated)saved=readProgress();
 const legalIndex=i=>Number.isInteger(i)&&i>=0&&i<50;
 if(Array.isArray(saved.done))cleared=new Set(saved.done.filter(legalIndex));
-taught=saved.taught||{};resumeResources();ch=saved.zh===true;mute=!!saved.muted;
+taught=saved.taught||{};if(saved.lessonVersion!==4){for(const j of Object.keys(taught))if(taught[j]!=='done')taught[j]=readBoard(+j).length?'done':0}resumeResources();ch=saved.zh===true;mute=!!saved.muted;
 function keep(){
  if(idx==null||isolated)return;
  current[idx]=[...src];stacks[idx]=hist.slice(-48);
- try{localStorage.setItem(key,JSON.stringify({done:[...cleared],boards:current,taught,hints,spent,stacks,uu,uh,at:idx,zh:ch,muted:mute}))}catch{}
+ try{localStorage.setItem(key,JSON.stringify({done:[...cleared],boards:current,lessonVersion:4,taught,hints,spent,stacks,uu,uh,at:idx,zh:ch,muted:mute}))}catch{}
 }
 function readBoard(i){
  let board=saved.boards?.[i],lv=levels[i];
@@ -1039,7 +1022,7 @@ $('modal').onclick=e=>{if(e.target===$('modal'))closeMap()};
 $('lang').onclick=()=>{ch=!ch;updateLanguage();draw();showMap()};
 $('sound').onclick=()=>{mute=!mute;keep();notes([660]);showMap()};
 $('resume').onclick=()=>{if(cleared.size===50)travel(0,true);else if(!res.win)closeMap();else travel(levels.findIndex((_,i)=>!cleared.has(i)))};
-document.onkeydown=e=>{if(e.key==='Escape'){if(!$('learn').hidden){if(opened){opened='';renderLesson()}else finishLesson()}else if(!$('result').hidden)$('look').click();else if(!$('modal').hidden)closeMap()}};
+document.onkeydown=e=>{if(e.key==='Escape'){if(!$('veil').hidden){finishLesson();return}if(!$('learn').hidden){if(opened){opened='';renderLesson()}else finishLesson()}else if(!$('result').hidden)$('look').click();else if(!$('modal').hidden)closeMap()}};
 const route=Number(new URLSearchParams(location.search).get('l'))-1;
 let start=isolated?tourLevel-1:legalIndex(route)?route:legalIndex(saved.at)?saved.at:0;
 if(!legalIndex(route)&&cleared.has(start)&&trace(levels[start],current[start]).win&&start<49)start++;
