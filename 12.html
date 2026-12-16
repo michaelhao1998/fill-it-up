@@ -1,0 +1,480 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fill It Up · 试玩</title><style>:root{--bg:#f3f5f7;--ink:#1c2c39;--muted:#677785;--edge:#dfe5e9;--nav:#172c36;--mint:#087766;--faint:#e6f6f0;--navh:68px;--gap:17px;--side:clamp(346px,29.6vw,458px);--rail:205px;--mono:Consolas,monospace;font:14px/1.55 "Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+body,h1,h2,h3,p{margin:0}body{min-width:320px}button,input,select,textarea{font:inherit;color:inherit;border:1px solid var(--edge);border-radius:7px;background:white;min-width:0}
+input,select,textarea{padding:7px 9px;max-width:100%;outline:none}select{cursor:pointer;font-size:13px}input[type=checkbox]{accent-color:var(--mint);width:15px;height:15px;cursor:pointer;margin:0;vertical-align:middle}input:focus,textarea:focus,select:focus,button:focus-visible{outline:2px solid #63b7a9;outline-offset:1px}
+button{cursor:pointer;font-size:13px;font-weight:500;min-height:34px;padding:6px 12px;display:inline-flex;align-items:center;justify-content:center;gap:6px;line-height:1.4;white-space:nowrap;transition:background-color .13s,border-color .13s,color .13s}
+button:hover:enabled{background:#f1f8f6;border-color:#74b3a6;color:var(--mint)}button:disabled{opacity:.44;cursor:not-allowed}
+button.green{background:var(--mint);color:white;border-color:var(--mint);font-weight:600}button.green:hover:enabled{background:#075e51;color:white}button.sub{background:var(--faint);color:var(--mint);border-color:transparent}button.bare{border-color:transparent;background:transparent;padding:4px 6px;min-height:28px;color:var(--muted)}button.small{min-height:28px;padding:4px 8px;font-size:12px}button.selected{border-color:#87c6b7;color:#046756;background:var(--faint);font-weight:600}
+.icon{width:17px;height:17px;vertical-align:middle;flex-shrink:0}
+header{display:flex;align-items:center;gap:clamp(18px,3.8vw,60px);padding:0 2.2vw;height:var(--navh);background:var(--nav);color:white}
+.brand{display:flex;gap:10px;align-items:center;white-space:nowrap;font-size:21px;font-weight:700;line-height:1.1;letter-spacing:-.4px}.brand small{display:block;margin-top:5px;font-size:11px;letter-spacing:4.5px;color:#b8c8cb;font-weight:400}
+nav,#tools{display:flex;align-items:center;gap:6px;height:100%}nav button,header button{border:none;background:none;color:#c6d2d5}nav button{height:100%;border-radius:0;font-size:14px;padding:0 clamp(12px,1.35vw,24px);position:relative}nav button.on{background:#ffffff0d;color:white;font-weight:600}nav button.on:after{content:'';position:absolute;bottom:0;left:12px;right:12px;height:3px;background:#6be3bc;border-radius:2px}
+header button:hover:enabled{background:#ffffff14;color:#fff}#tools{margin-left:auto;gap:12px}#tools button{border:1px solid #ffffff44;color:white}#tools .ghost{border:none;padding:4px}#save{font-size:12px;color:#b6d2cb;white-space:nowrap}.light{display:inline-block;width:7px;height:7px;border-radius:50%;background:#64cfac;margin:0 6px 2px 0}
+main{padding:0 2.2vw 36px;max-width:1920px;margin:auto}h1{font-size:24px;letter-spacing:-.7px;font-weight:700}h2{font-size:17px}h3{font-size:14px}small,.muted,.hint{color:var(--muted);font-size:12px}.hint{line-height:1.75}.mono{font-family:var(--mono)}.ok{color:var(--mint)!important}.warn{color:#a25b0f!important}.danger{color:#bf443d!important}
+.flex,.between,.row{display:flex;align-items:center;gap:8px}.between{justify-content:space-between}.wrap{flex-wrap:wrap}.grow{flex:1;min-width:0}.end{margin-left:auto}.wide{width:100%}.mt{margin-top:12px}.mb{margin-bottom:12px}.divider{height:1px;background:var(--edge);margin:15px 0}
+.heading{display:flex;align-items:center;gap:18px;min-height:82px;padding:14px 0;flex-wrap:wrap}.heading .intro{font-size:13px;color:var(--muted)}.heading .intro b{color:var(--ink);font-weight:650;font-size:15px}.heading .intro span+span{margin-left:18px;padding-left:18px;border-left:1px solid #d3dbe0}
+.layout{display:grid;grid-template-columns:var(--rail) minmax(0,1fr) var(--side);align-items:start;gap:var(--gap)}.layout.duo{grid-template-columns:minmax(0,1fr) var(--side)}.panel,dialog{background:white;border:1px solid var(--edge);box-shadow:0 2px 4px #0c303704;border-radius:13px;min-width:0}.pad{padding:18px}.filters{padding:16px 15px}.filter{border-top:1px solid #e7ecee;padding:14px 0}.filter:last-child{padding-bottom:0}.filter:first-of-type{border:0}.filter h3,.label,.flabel{font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:4px;margin-bottom:9px}.filter h3 small{font-weight:400}
+.scope{display:flex;flex-direction:column;gap:2px;margin:8px -5px 15px}.scope button{justify-content:start;border:none;background:none;min-height:32px;padding:6px 9px}.scope button span{margin-left:auto;font-size:12px;color:var(--muted)}.scope button.selected{background:var(--faint)}.scope button.selected span{color:inherit}.scope button svg{width:15px}
+.opts{display:flex;gap:6px;flex-wrap:wrap}.opts button{flex:1;padding:5px 7px;min-height:31px;font-size:12px}.opts.sizes,.opts.mechs{display:grid;grid-template-columns:repeat(3,1fr)}.opts.mechs{grid-template-columns:repeat(2,1fr)}.opts.mechs button{justify-content:flex-start;padding-left:10px}.filters select,.filters input[type=number]{width:100%;padding:5px 6px;font-size:12px}.range{display:flex;align-items:center;gap:6px}.check{font-size:12px;display:flex;align-items:center;gap:7px;margin:10px 0;cursor:pointer}
+.ic{width:16px;height:16px;display:inline-flex;align-items:center;justify-content:center;font-family:Arial;font-size:14px;font-weight:700;line-height:1;color:#38535e;vertical-align:-1px}.ic.N{color:#207eca}.ic.P{color:#cf4a56}.ic.D{color:#9454c9}.ic.R{color:#028976}
+.bar{padding:14px 16px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}.bar+.bar{border-top:1px solid #edf0f2;padding:9px 16px}.search{position:relative;flex:1;min-width:125px}.search .icon{position:absolute;top:10px;left:10px;color:#8798a3}.search input{font-size:13px;width:100%;padding-left:35px;background:#fafbfc;height:37px}.toggle{display:flex;gap:1px;background:#f1f4f6;padding:3px;border-radius:8px}.toggle button{border:none;min-height:30px;background:none;color:var(--muted);padding:5px 9px}.toggle button.selected{color:var(--mint);background:white;box-shadow:0 1px 4px #132a3520}.quick{font-size:12px;min-height:28px;padding:5px 9px;border-color:#e4e9ed;color:#516471}.quick .icon{width:14px;height:14px}.listhead,.item{display:grid;grid-template-columns:18px minmax(109px,1.23fr) minmax(86px,.93fr) minmax(72px,.9fr) minmax(78px,.88fr) 24px;gap:9px;align-items:center;padding:0 16px}.listhead{background:#f6f8fa;min-height:37px;color:#687986;font-size:12px;border-block:1px solid #e7ecee}.item{min-height:81px;border-bottom:1px solid #edf0f2;cursor:pointer;position:relative;transition:background-color .13s}.item:hover,.card:hover{background:#f6f9f9}.item.active{background:#eaf7f3;box-shadow:inset 3px 0 var(--mint)}.item strong,.card strong{font-size:14px;font-weight:650}.item small,.card small{display:block;margin-top:4px}.item .l-id{display:flex;align-items:center;gap:10px}.mini{display:block;flex-shrink:0;width:50px;height:50px}.item .l-id .mini{border-radius:4px}.stamp,.tag{font-size:11px;font-weight:600;padding:3px 7px;line-height:1.4;border-radius:5px;display:inline-flex;gap:4px;align-items:center;white-space:nowrap}.stamp{color:#3b60ae;background:#eaf0ff}.tag{color:#566c7a;background:#eef2f6}.tag.t0{color:#007561;background:#def4eb}.tag.t1{color:#985307;background:#fff0d4}.tag.t2{color:#a33644;background:#ffe6ea}.tag.t3{color:#6755a9;background:#f0ecff}.tag svg{width:13px;height:13px}.star{color:#d59118!important}
+.spark{display:flex;align-items:end;gap:3px;height:16px;margin-top:6px}.spark b{width:6px;background:#52a797;border-radius:2px}.spark .tail{background:#e8a64a}.pagination{display:flex;justify-content:space-between;align-items:center;padding:14px;gap:8px;flex-wrap:wrap}.pagination input{width:49px;padding:4px;font-size:12px;text-align:center}
+.cards{display:grid;gap:12px;padding:12px;grid-template-columns:repeat(auto-fill,minmax(161px,1fr));border-top:1px solid var(--edge)}.card{padding:11px;border:1px solid var(--edge);border-radius:9px;cursor:pointer;display:flex;flex-direction:column;gap:8px;min-width:0}.card.active{outline:2px solid var(--mint);outline-offset:-2px;background:#f2faf7}.card .mini{width:min(95%,180px);height:auto;margin:4px auto}.card .between{gap:4px}.card .stamp{font-size:10px}.empty{padding:48px 18px;text-align:center;line-height:2;color:var(--muted)}.empty h3{color:var(--ink);font-size:16px;margin-bottom:6px}
+#inspect{position:sticky;top:12px;overflow:hidden;max-height:calc(100vh - 24px);overflow-y:auto;scrollbar-width:thin}.inhead{padding:16px 18px 12px}.inhead h2{font-size:20px}.inhead .tag,.inhead .stamp{font-size:12px}.tabs{display:flex;gap:16px;padding:0 18px;border-bottom:1px solid var(--edge)}.tabs button{flex:1;padding:9px 0;border:0;border-radius:0;color:var(--muted);background:none;border-bottom:2px solid transparent}.tabs button.on{color:var(--mint);font-weight:650;border-bottom-color:var(--mint)}.inside{padding:14px 18px 16px}.board{display:grid;gap:4px;grid-template-columns:17px repeat(var(--n),minmax(0,1fr));align-items:center;justify-items:center;margin:0 auto 13px;max-width:min(100%,370px,43vh);position:relative;isolation:isolate}.board.large{max-width:min(100%,500px,60vh)}.board .coord{font:12px/1.2 var(--mono);color:#7f909b}.cell{aspect-ratio:1;width:100%;border:none;padding:0;min-height:0;border-radius:14%;font-size:clamp(13px,calc(235px / var(--n)),42px);font-family:Arial;line-height:1;font-weight:bold;background:#e4eaf0;color:#b6c3cf;position:relative}.cell:disabled{opacity:1;cursor:default}.cell.wall{background:#283f50}.cell.lit{background:#ffecb0;color:#e7b83a}.cell.lamp{background:#ffd058;color:#724509;box-shadow:inset 0 -3px #da991f55}.cell .ic{font-size:.73em}.cell .sun{width:70%;height:70%}.cell .dot{background:#829aaa50;border-radius:100%;width:10%;height:10%}.cell.bad{background:#ffdadd;color:#bd3c49}.cell.aim{box-shadow:inset 0 0 0 3px #11a48c}.cell.next{box-shadow:inset 0 0 0 3px #de8500}.cell.path{background:#a4e2d2}.cell.bump:after{content:'1';position:absolute;bottom:0;right:2px;font:700 11px Arial;color:#724087}.cell.mirror .ic{font-size:1.1em}.board button.cell:hover:enabled{background:#cae8df;color:#317266}.legend{display:flex;gap:10px;justify-content:center;font-size:12px;color:var(--muted);flex-wrap:wrap}.legend span{white-space:nowrap}
+.callout{padding:11px 13px;border-radius:8px;background:#f3f6f8;font-size:13px;line-height:1.65;color:#425765;overflow-wrap:anywhere}.callout.good{background:#eaf8f2;color:#116858}.callout.amber{background:#fff5e2;color:#845209}.callout.red{background:#fff0ef;color:#913732}.details{font-size:13px}.details p{margin-bottom:9px}.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.facts div{padding:10px 8px;border-radius:7px;background:#f4f7f9}.facts b{display:block;font-size:19px;line-height:1.25}.facts small{font-size:11px}.insfoot{padding:12px 16px;border-top:1px solid var(--edge);display:flex;align-items:center;gap:7px}.steps button{display:block;text-align:left;white-space:normal;width:100%;line-height:1.6;padding:10px 12px;margin-top:9px}.steps button small{display:block}.steps b{display:block;font-size:13px}.steps button.selected{font-weight:400}.focus{background:#f0f8f6!important}.note{width:100%;resize:vertical;font-size:13px}
+dialog{width:min(580px,95vw);max-height:88vh;color:inherit;padding:22px;box-shadow:0 20px 75px #172d3730}dialog::backdrop{background:#12283366;backdrop-filter:blur(3px)}dialog p{margin-top:10px;line-height:1.8;font-size:13px}dialog h3{margin-top:18px}.close{font-size:20px;padding:0 6px!important}#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);z-index:40;opacity:0;pointer-events:none;transition:.18s;color:white;background:#1a3541;padding:12px 20px;border-radius:10px;box-shadow:0 10px 32px #172d3730;max-width:90vw}#toast.show{opacity:1;transform:translate(-50%,0)}
+details{font-size:13px}summary{font-weight:600;cursor:pointer}.form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px 16px}.form label>span{font-size:13px;display:block;color:#526977;margin-bottom:5px}.form select,.form input:not([type=checkbox]){width:100%;height:37px}.form .check{margin:4px 0}.twocol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.form .full{grid-column:1/-1}.presets{display:flex;flex-wrap:wrap;gap:8px}.progress{background:#e5ebed;border-radius:6px;overflow:hidden;height:7px}.progress>i{background:#18a789;display:block;height:100%;transition:width .3s}.palette{display:flex;flex-wrap:wrap;gap:7px}.palette button{padding:7px 10px}.palette button.selected{outline:1px solid var(--mint)}.editgrid{display:grid;grid-template-columns:1.15fr 1fr;gap:26px}.editgrid .board{max-width:500px}.editgrid textarea{width:100%;font:16px/1.48 var(--mono);letter-spacing:3px;resize:vertical}.editgrid .cell{cursor:crosshair}
+.planinfo{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.planinfo input{max-width:300px;font-weight:bold}.timeline{padding:8px 0;display:flex;align-items:end;gap:2px;overflow:auto}.timeline button{position:relative;flex:1;min-width:5px;height:74px;min-height:0;padding:0;background:transparent;align-items:end;border:none}.timeline i{width:100%;border-radius:3px 3px 0 0;background:#6cb9a7;display:block}.timeline .b1{background:#edb457}.timeline .b2{background:#db7580}.timeline button.active{background:#092d3e18;border-bottom:3px solid var(--nav)}
+.planrow{display:grid;grid-template-columns:46px 45px minmax(100px,1fr) minmax(84px,1fr) minmax(90px,1fr) auto;gap:14px;align-items:center;padding:10px 17px;border-top:1px solid #edf0f3;cursor:pointer;font-size:13px}.planrow:hover{background:#f7fafa}.planrow.active{background:#eaf7f3;box-shadow:inset 3px 0 var(--mint)}.planrow small{display:block}.planrow .mini{width:44px;height:44px}.planrow .tools{gap:1px}.planrow.over{border-top:2px solid var(--mint)}.issue{display:block;width:100%;text-align:left;white-space:normal;margin-bottom:6px;font-size:13px}.statline{display:flex;gap:9px;align-items:center;margin-top:6px;font-size:13px}.statline>span{min-width:70px}.statline .progress{flex:1}.statline b{min-width:36px;text-align:right}
+@media(min-width:1570px){:root{--rail:230px;--gap:22px}.filters{padding:18px}.listhead,.item{grid-template-columns:22px 1.4fr 1fr 1fr 1fr 30px;padding:0 20px}.mini{width:55px;height:55px}.item{min-height:89px}.board{max-width:min(100%,396px,47vh)}}
+@media(max-width:1280px){:root{--rail:184px;--gap:12px;--side:326px}main{padding-inline:14px}header{padding-inline:16px;gap:22px}.filters{padding:13px 12px}.listhead,.item{gap:6px;padding-inline:10px;grid-template-columns:17px 1.2fr .9fr .85fr .88fr 21px}.item .l-id{gap:7px}.item .mini{width:42px;height:42px}.item .bare{padding:2px}.bar{padding-inline:10px}.bar+.bar{padding-inline:10px}.inside{padding:12px}.ic{width:14px}.item small{font-size:11px}.opts button{padding:4px}.inhead{padding:14px 12px}.heading{gap:13px}.heading .intro span+span{margin-left:10px;padding-left:10px}}
+@media(max-width:1120px){#save,.hide-m{display:none}.layout{grid-template-columns:minmax(0,1fr) var(--side)}.filters{display:none}.filters.open{display:block;position:fixed;left:0;top:0;bottom:0;width:242px;z-index:8;overflow:auto;border-radius:0;box-shadow:0 0 0 100vw #132e3c66}header{gap:12px}nav button{padding-inline:10px}.planrow{gap:7px}.planrow .tools .bare{padding:4px}.form{grid-template-columns:repeat(2,minmax(0,1fr))}.editgrid{grid-template-columns:1fr}.editgrid .board{max-width:390px}}
+@media(min-width:1121px){.show-m{display:none}}
+@media(max-width:900px){.layout,.layout.duo{grid-template-columns:1fr}.layout #inspect{position:static;max-height:none}.layout #inspect.mobile{position:fixed;inset:auto 0 0;z-index:10;max-height:94dvh;box-shadow:0 0 0 100vh #132e3c66;border-radius:15px 15px 0 0}.layout #inspect:not(.mobile){display:none}header{height:auto;flex-wrap:wrap;gap:2px;padding-top:9px}nav{order:3;width:100%;height:45px;justify-content:space-around}nav button{flex:1}#tools{gap:7px}.board{max-width:min(85vw,380px,45vh)}.heading{gap:8px;min-height:70px}.heading .intro{order:3;width:100%;font-size:12px}.heading .intro b{font-size:13px}.heading h1{font-size:20px}.editgrid{grid-template-columns:1fr 1fr}.insfoot{position:sticky;bottom:0;background:white}.inhead{position:sticky;top:0;background:white;z-index:3}}
+@media(min-width:901px){.show-s{display:none!important}}
+@media(max-width:610px){:root{--gap:9px}main{padding-inline:8px}.brand{font-size:18px}.brand small{letter-spacing:3px}.brand svg{width:29px}.hide-s,nav button .icon{display:none}nav button{font-size:13px;padding-inline:7px}header{padding-inline:9px}#tools button{font-size:12px;padding-inline:9px}.heading h1{font-size:19px}.heading button{font-size:12px;min-height:32px;padding:5px 8px}.heading .intro span+span{margin-left:6px;padding-left:6px}.heading .intro{font-size:11px}.bar{gap:6px;padding:9px}.bar select{max-width:106px;font-size:12px;padding:7px 3px}.search{min-width:90px}.search input{font-size:12px}.bar .toggle button{padding-inline:6px}.listhead,.item{grid-template-columns:16px minmax(96px,1.2fr) 1fr 1fr 20px;padding:0 7px}.item{min-height:72px}.item .l-id{gap:6px}.item .mini{width:37px;height:37px}.item strong{font-size:12px}.item .ic{width:13px}.item .style,.listhead .style{display:none}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:7px}.card{padding:9px}.pad{padding:13px}.card .stamp{font-size:10px;padding:2px 4px}.card strong{font-size:12px}.planrow{grid-template-columns:30px 36px 1fr 55px auto;gap:6px;padding:9px 6px;font-size:12px}.planrow .mini{width:36px;height:36px}.planrow .tools .bare{padding:2px}.planrow small{font-size:11px}.editgrid,.twocol{grid-template-columns:1fr}.form{gap:12px}.presets button{font-size:12px}.opts button{min-width:42px}.insfoot{flex-wrap:wrap}.palette button{padding:6px 8px}.bar .quick{padding:4px 7px}.planinfo{gap:8px}.tag,.stamp{font-size:10px}.facts b{font-size:17px}}
+
+.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.compare>div{background:#f5f7f8;border-radius:10px;padding:10px 12px}.compare .mini{width:100%;max-width:184px;height:auto;margin:8px auto 13px}.compare .hint{margin-top:4px}
+@media(max-width:480px){.compare>div{padding:6px}.compare h3{font-size:12px}.compare{font-size:12px}dialog{padding:16px}.heading .end{gap:4px}.heading button{padding-inline:6px}.heading .icon{width:14px}.heading .intro{line-height:1.6}}
+@media(min-width:901px){.insfoot{position:sticky;bottom:0;z-index:2;background:white}.tabs{background:white;position:sticky;top:0;z-index:3}.steps{padding-bottom:8px}.inhead{padding-block:12px}.details .divider{margin:12px 0}}
+@media(min-width:901px) and (max-height:820px){.inside{padding-block:10px}.inside .board{max-width:min(100%,40vh)}.inside .callout{padding:8px 10px}.inside .mt,.inhead .mt{margin-top:8px}.inside .divider{margin:11px 0}.insfoot{padding-block:9px}}
+
+
+body{padding:16px 10px}.player{max-width:525px;margin:0 auto}.player .board{max-width:min(100%,450px,52vh)}.player .cell{font-size:clamp(17px,calc(245px / var(--n)),50px)}.player .callout{min-height:60px}.player .flex button{padding-inline:10px}h2{overflow-wrap:anywhere}.votes{margin-top:5px;display:flex;align-items:center;gap:4px}.votes small{flex:1;text-align:center;white-space:nowrap}.votes button{width:clamp(26px,8vw,45px)}.votes button.selected{background:#087766;color:white}</style></head><body><div class="panel pad player"><div class="between"><h2 id="title"></h2><select id="choose" onchange="start(+this.value)"></select></div><div class="divider"></div><div id="play"></div><div class="between mt"><button id="prev" onclick="start(ix-1)">上一关</button><small id="pos"></small><button id="next" class="green" onclick="start(ix+1)">下一关</button></div><div class="between mt wrap" id="meter"></div></div>
+<script>/* Fill It Up Studio · E0 rules and audit. Shared by the browser, the worker and offline tests. */
+'use strict';
+const Engine=(()=>{
+const nums=n=>Array.from({length:n},(_,i)=>i),coord=(j,n)=>String.fromCharCode(65+j%n)+(1+Math.floor(j/n)),join=(arr,n)=>arr.map(i=>coord(i,n)).join('、')
+const rowsOf=(s,n)=>nums(n).map(i=>s.slice(i*n,(i+1)*n)),mm=['N','P','D','R'],names={N:'晶体',P:'禁照',D:'双照',R:'反射'}
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296}}
+function transforms(rows){
+ const flip=c=>c==='/'?'\\':c==='\\'?'/':c,n=rows.length,r=nums(n),out=[]
+ for(let k=0;k<4;k++){out.push(rows.join(''),rows.map(s=>[...s].reverse().map(flip).join('')).join(''));rows=r.map(i=>r.map(j=>flip(rows[n-1-j][i])).join(''))}
+ return out
+}
+const canon=r=>transforms(r).sort()[0]
+function format(rows){return Array.isArray(rows)&&rows.length>=4&&rows.length<=9&&rows.every(v=>typeof v==='string'&&v.length===rows.length&&/^[#.NPD/\\]+$/.test(v))}
+function board(rows){
+ if(!format(rows))throw Error('只支持 4 至 9 阶方盘，字符限制为 . # N P D / 和反斜杠')
+ let n=rows.length,f=rows.join(''),all=nums(n*n),targets=all.filter(i=>'.ND'.includes(f[i])),need=all.map(i=>f[i]==='D'?2:'.N'.includes(f[i])?1:0),src=all.map(()=>[]),bad=all.map(()=>[]),opts=[],rays={},cov={},ban={},geo=all.filter(i=>f[i]!=='#'),mir=geo.filter(i=>'/\\'.includes(f[i])),mechs=mm.filter(c=>c==='R'?mir.length:f.includes(c))
+ for(let i of targets)if(f[i]==='.'){
+  let a=new Set([i]),paths=[],blocked=[]
+  for(let [dx,dy] of [[0,-1],[0,1],[-1,0],[1,0]]){
+   let x=i%n,y=Math.floor(i/n),path=[i],seen=new Set()
+   for(;;){
+    x+=dx;y+=dy;let j=y*n+x,z=f[j];if(x<0||y<0||x>=n||y>=n||z==='#')break
+    if(z==='/'||z==='\\'){let st=10*j+3*dx+dy;if(seen.has(st))break;seen.add(st);[dx,dy]=z==='/'?[-dy,-dx]:[dy,dx]}
+    else if(z==='P')blocked.push(j);else a.add(j)
+    path.push(j)
+   }if(path.length>1)paths.push(path)
+  }
+  rays[i]=paths;cov[i]=[...a];if(!blocked.length)opts.push(i);else ban[i]=[...new Set(blocked)]
+  for(let t of a)(blocked.length?bad:src)[t].push(i)
+ }
+ return {n,f,rows,all,geo,targets,need,src,opts,rays,cov,ban,bad,mir,mechs}
+}
+function light(B,P){
+ let cnt=new Uint8Array(B.f.length),bad=[]
+ for(let i of new Set(P)){if(B.ban[i])bad.push(...B.ban[i]);for(let t of B.cov[i]||[])cnt[t]++}
+ let miss=B.targets.filter(t=>cnt[t]<B.need[t])
+ return {cnt,bad,miss,ok:!bad.length&&!miss.length}
+}
+function geometry(B,S=[]){
+ let {n,f,all,geo,src,cov,targets}=B
+ function groups(items,nb){
+  let rest=new Set(items),list=[]
+  while(rest.size){let a=[rest.values().next().value];rest.delete(a[0]);for(let v of a)for(let j of nb(v))if(rest.delete(j))a.push(j);list.push(a)}
+  return list
+ }
+ let pieces=groups(geo,j=>[j-n,j+n,j%n?j-1:-1,j%n<n-1?j+1:-1])
+ let zones=groups(targets,t=>{let a=[];for(let i of src[t])a.push(...cov[i]);return a})
+ let corner=[0,n-3,n*(n-3),n*(n-3)+n-3].map(o=>nums(9).filter(j=>f[o+(j%3)+n*Math.floor(j/3)]==='#').length)
+ let lines=[];for(let r=0;r<n;r++){if(B.rows[r]==='#'.repeat(n))lines.push('第'+(r+1)+'行');if(nums(n).every(j=>f[j*n+r]==='#'))lines.push(String.fromCharCode(65+r)+'列')}
+ return {corner:Math.max(...corner),walls:all.length-geo.length,lines,parts:zones.map(g=>S.filter(j=>g.includes(j)).length).sort((a,b)=>a-b),minArea:Math.min(...pieces.map(a=>a.length)),minZone:Math.min(...zones.map(a=>a.length))}
+}
+// Branch on one unsatisfied target. Siblings exclude earlier choices; permutations do not count.
+function solve(B,limit=700000){
+ let {n,targets,need,src,cov,opts}=B
+ if(!targets.length||targets.some(t=>src[t].length<need[t]))return {error:'存在无法满足的目标',nodes:0}
+ let q=targets.slice().sort((a,b)=>src[a].length-need[a]-src[b].length+need[b]),free=new Uint8Array(n*n),debt=Uint8Array.from(need),stack=[],res=[],nodes=0,open=q.reduce((s,t)=>s+need[t],0),mx=Math.max(...opts.map(i=>cov[i].length))
+ let sig=src.map(a=>{let g=[0,0,0];for(let i of a)g[i>>5]|=1<<(i&31);return g})
+ function dfs(left){
+  if(++nodes>limit)throw Error('搜索达到上限，唯一性未证实')
+  if(!open){res.push(stack.slice().sort((a,b)=>a-b));return}
+  if(!left||open>mx*left)return
+  let best=1e6,T=-1,lo=0,m0=0,m1=0,m2=0
+  for(let t of q)if(debt[t]){
+   let req=debt[t];if(req>left)return
+   let a=sig[t];if(!((a[0]&m0)|(a[1]&m1)|(a[2]&m2))){lo+=req;if(lo>left)return;m0|=a[0];m1|=a[1];m2|=a[2]}
+   let count=0;for(let i of src[t])count+=free[i]===0
+   if(count<req)return
+   if(count-req<best){best=count-req;T=t}
+  }
+  let tried=[]
+  for(let i of src[T])if(!free[i]){
+   tried.push(i);free[i]=1;stack.push(i)
+   let touched=[];for(let j of cov[i])if(debt[j]){debt[j]--;open--;touched.push(j)}
+   dfs(left-1)
+   for(let j of touched){debt[j]++;open++}stack.pop()
+   if(res.length>=2)break
+  }
+  for(let i of tried)free[i]=0
+ }
+ try{for(let k=Math.ceil(open/mx);k<=opts.length;k++){dfs(k);if(res.length)return {k,sol:res[0],alt:res[1],nodes}}}
+ catch(e){return {error:e.message,nodes}}
+ return {error:'无解',nodes}
+}
+function state(B,p){
+ const {cnt,miss}=light(B,p),mask=new Set(p),gain={}
+ let per=miss.map(t=>({t,l:B.src[t].filter(j=>!mask.has(j)),d:B.need[t]-cnt[t]})),forced=[],dom=[]
+ for(let i of B.opts)gain[i]=B.cov[i].reduce((v,t)=>v+(cnt[t]<B.need[t]),0)
+ for(let z of per)if(z.l.length===z.d){for(let i of z.l)forced.push({...z,i})}
+ for(let z of per)if(z.d===1&&z.l.length>1){
+  for(let i of z.l)if(z.l.every(j=>j===i||B.cov[j].every(t=>cnt[t]>=B.need[t]||B.cov[i].includes(t))))dom.push({...z,i})
+ }
+ dom.sort((a,b)=>a.l.length-b.l.length)
+ return {per,forced,dom,gain,miss,cnt}
+}
+function reason(B,S,prefer=[]){
+ let p=[],waves=[],steps=[],fork=0,n=B.n,c=i=>coord(i,n)
+ while(p.length<S.length){
+  let {forced,dom}=state(B,p),w=[...new Set(forced.concat(dom).map(z=>z.i))]
+  if(!w.length)break
+  if(w.some(i=>!S.includes(i)))throw Error('局部步骤与唯一解不一致')
+  waves.push(w);p.push(...w)
+ }
+ fork=S.length-p.length;p=[]
+ while(p.length<S.length){
+  let {per,forced,dom,gain,miss}=state(B,p),lft=S.length-p.length,choices=forced.length?forced:dom.length?dom:per.flatMap(z=>z.l.filter(i=>S.includes(i)).map(i=>({...z,i})))
+  let first=prefer[p.length]
+  choices.sort((a,b)=>(b.i===first)-(a.i===first)||a.l.length-b.l.length||(B.f[a.t]==='.')-(B.f[b.t]==='.')||gain[b.i]-gain[a.i]||a.i-b.i)
+  let {i,t,l,d}=choices[0],blocked=B.bad[t].slice()
+  let kind=lft===1?'T4':forced.length?B.bad[t].length||B.f[t]==='D'?'T3':Math.abs(t%n-i%n)+Math.abs(Math.floor(i/n)-Math.floor(t/n))<=1?'T1w':'T1m':dom.length?'D':'T5'
+  let path=i===t?[i]:B.rays[i].find(a=>a.includes(t));path=path.slice(0,path.indexOf(t)+1)
+  let useful=miss.filter(j=>B.cov[i].includes(j)&&j!==t).sort((a,b)=>B.src[a].filter(k=>l.includes(k)).length-B.src[b].filter(k=>l.includes(k)).length)
+  let second=useful[0],rays=[]
+  for(let a of B.rays[i]){let m=a.findIndex(j=>B.mir.includes(j));if(m!==-1){let last=a.findLastIndex(j=>miss.includes(j));if(last>m)rays.push(a.slice(0,last+1))}}
+  let reflect=rays.sort((a,b)=>b.length-a.length)[0]||[],tag=B.f[t]==='N'?'晶体 ':B.f[t]==='D'?'双照格 ':''
+  let notice=kind==='T4'?'只剩一盏，看看怎样补齐所有缺口。':forced.length?(d===2?'双照格 '+c(t)+' 恰有两个来源，两盏都要用。':tag+c(t)+' 只剩一个合法来源，沿光路反推。'):'看看'+tag+c(t)+' 的 '+l.length+' 个来源。'+(second!=null?'哪一个还能照到 '+c(second)+'？':'比较剩余缺口。')
+  let why=kind==='D'?'它兼顾了其他候选还能补到的目标。':kind==='T5'?'还剩 '+lft+' 盏，选择这里可补到 '+gain[i]+' 个未完成目标。':kind==='T4'?'剩余目标可以一起完成。':d===2?'先补上其中一束。':'其他位置无法提供这束光。'
+  if(kind==='D'){
+   let diff=useful.filter(a=>l.some(j=>!B.cov[j].includes(a))).slice(0,3)
+   if(diff.length){
+    let restrict=diff.filter(a=>l.filter(j=>B.cov[j].includes(a)).length===1)
+    let clue=restrict.length?restrict.slice(0,2):diff
+    notice='先看'+tag+c(t)+'，有 '+l.length+' 个合法灯位。哪个还能兼顾 '+join(clue,n)+'？'
+    why=c(i)+' 能补到其他候选能补的所有缺口，'+(restrict.length?'还独自兼顾了 '+join(clue,n)+'。':'这一步共补到 '+gain[i]+' 个目标。')
+   }else{notice='从'+tag+c(t)+' 的 '+l.length+' 个灯位里比较剩余覆盖。';why='放在 '+c(i)+' 不会漏掉其他候选能补的目标。'}
+  }else if(kind==='T5'){
+   let other=l.find(a=>!S.includes(a))
+   notice='还剩 '+lft+' 盏灯，先看'+tag+c(t)+'。比较候选放下后，余下的灯够用吗？'
+   why=(other!=null?'试放 '+c(other)+'，余下 '+(lft-1)+' 盏无法同时满足所有目标。':'')+'用 '+c(i)+' 可补到 '+gain[i]+' 个目标，并能在预算内收尾。'
+  }else if(kind==='T4'){
+   notice='只剩一盏。哪些位置能同时补到 '+join(miss.slice(0,3),n)+'？'
+   why='从 '+c(i)+' 发光，能一次补齐余下 '+miss.length+' 个目标。'
+  }else if(blocked.length){
+   notice='要照到'+tag+c(t)+'，先排除会触碰禁照格的灯位。'
+   why=join(blocked.slice(0,3),n)+(blocked.length>3?' 等位置':'')+' 会照到禁照格。'+(d===2?'余下两个来源都要用。':'只剩 '+c(i)+' 能补上。')
+  }
+  if(reflect.length)why+=' 光会经 '+join(reflect.filter(j=>B.mir.includes(j)),n)+' 转向 '+c(reflect.at(-1))+'。'
+  steps.push({i,t,l,d,blocked,kind,gain:gain[i],path,reflect,notice,why});p.push(i)
+ }
+ return {waves,steps,fork}
+}
+function mirrorTest(B,S){
+ return B.mir.map(i=>{
+  const m=board(rowsOf(B.f.slice(0,i)+'#'+B.f.slice(i+1),B.n)),loss=light(m,S).miss,via=S.filter(j=>B.rays[j].some(a=>a.includes(i)))
+  return {i,loss,via,uses:via.map(j=>[j,loss.filter(t=>B.cov[j].includes(t)&&!m.cov[j].includes(t))]).filter(a=>a[1].length)}
+ })
+}
+
+// v12 simulator. Same seeded target selection as gen50; deterministic decisions are memoized.
+function simulate(B,S,runs=600,seed=3){
+ let R=rng(seed),cache=new Map(),pick=a=>a[Math.floor(R()*a.length)],K=S.length,T={},undos=[],early=0,won=0,within=0,stuck=0
+ for(let run=0;run<runs;run++){
+  let p=[],tried=new Map(),choices=[],undo=0
+  for(let g=0;g<400;g++){
+   let key=p.slice().sort((a,b)=>a-b).join(','),z=cache.get(key)
+   if(!z){
+    let {per,forced,dom,gain}=state(B,p)
+    z={per,gain,dead:p.length>=K||per.some(t=>t.l.length<t.d),mv:(forced[0]||dom[0])?.i}
+    if(z.mv==null&&p.length===K-1){let res=B.opts.filter(j=>!p.includes(j)&&per.every(t=>t.l.includes(j)));if(res.length===1)z.mv=res[0]}
+    cache.set(key,z)
+   }
+   if(!z.per.length)break
+   if(!z.dead){
+    if(z.mv!=null){p.push(z.mv);continue}
+    let ban=tried.get(key),min=1000,opts=[]
+    for(let w of z.per){let a=ban?w.l.filter(i=>!ban.has(i)):w.l;if(!a.length||a.length>min)continue
+     if(a.length<min){min=a.length;opts=[]}opts.push(a)}
+    if(opts.length){
+     let v=pick(opts),m=Math.max(...v.map(i=>z.gain[i])),j=pick(v.filter(i=>z.gain[i]===m)),left=K-p.length
+     if(p.every(i=>S.includes(i))){let q=T[left]??={n:0,ok:0};q.n++;q.ok+=+S.includes(j);stuck++}
+     choices.push([key,p.length,j]);p.push(j);continue
+    }
+   }
+   if(!choices.length)break
+   let [k,len,j]=choices.pop();undo+=p.length-len;if(K-len>=5)early+=p.length-len;p.length=len;if(!tried.has(k))tried.set(k,new Set());tried.get(k).add(j)
+  }
+  if(p.length===K&&p.every(i=>S.includes(i))&&light(B,p).ok){won++;if(undo<=5)within++}
+  undos.push(undo)
+  if(run===0&&!stuck&&won)return {runs,won:runs,u:0,p90:0,w5:100,early:0,stuck:0,by:[],tier:'普通'}
+ }
+ let f=t=>+t.toFixed(2),u=f(undos.reduce((v,w)=>v+w,0)/runs),w5=Math.round(within/runs*100),by=Object.entries(T).map(([l,q])=>[+l,f(q.n/runs),Math.round(q.ok/q.n*100)]).reverse()
+ let p90=undos.sort((a,b)=>a-b)[Math.floor(.9*runs)];early=f(early/runs);stuck=f(stuck/runs)
+ let tier=won!==runs||early>.3?'超标':u<.3&&stuck<=1?'普通':u<1.5&&w5>=95?'挑战':u<=3&&w5>=90&&by.every(([l,num,rate])=>num<.1||rate>=90||l>=2&&l<=4)?'难题':'超标'
+ return {runs,won,u,w5,p90,early,stuck,by,tier}
+}
+function cheap(B,opt){
+ let p=[],wave=0
+ for(;;){
+  let {forced,dom,miss,per}=state(B,p)
+  if(!miss.length)break
+  let add=[...new Set([...forced,...dom].map(z=>z.i))]
+  if(!add.length){
+   if(p.length<2||p.length+1>opt.maxK||p.length+4<opt.minK)return false
+   let left=Math.min(4,opt.maxK-p.length),visits=0
+   let q=per.sort((a,b)=>a.l.length-b.l.length),cost=new Uint8Array(B.f.length)
+   for(let t of q)cost[t.t]=t.d
+   let used=new Set(p)
+   function possible(rem){
+    let t=q.find(z=>cost[z.t]>0)
+    if(!t)return true
+    if(!rem||++visits>700)return false
+    for(let j of t.l)if(!used.has(j)){
+     if(rem===1){if(q.every(z=>cost[z.t]===0||cost[z.t]===1&&B.cov[j].includes(z.t)))return true;continue}
+     let touched=[];for(let a of B.cov[j])if(cost[a]){cost[a]--;touched.push(a)}
+     used.add(j);let pass=possible(rem-1)
+     if(pass)return true
+     used.delete(j);for(let a of touched)cost[a]++
+    }
+    return false
+   }
+   return possible(left)
+  }
+  p.push(...add);wave++
+  if(p.length>opt.maxK)return false
+ }
+ if(p.length<opt.minK||wave<(opt.rounds||1))return false
+ if(B.mir.length&&B.mir.some(j=>!p.some(i=>B.rays[i].some(a=>a.includes(j)&&a.at(-1)!==j))))return false
+ let {cnt}=light(B,p)
+ for(let i of p){
+  let critical=B.cov[i].filter(t=>cnt[t]===B.need[t])
+  if(!critical.length||B.src[critical[0]].some(j=>j!==i&&!p.includes(j)&&critical.every(t=>B.cov[j].includes(t))))return false
+ }
+ return true
+}
+
+
+function audit(rows,opt={}){
+ let B=board(rows),{n,f,src,targets,mechs,opts,geo}=B,issues=[]
+ const issue=s=>issues.push(s),fail=()=>({rows,issues}),early=opt.fast
+ if(!targets.length||targets.some(t=>src[t].length<B.need[t])){issue('存在无法满足的目标');return fail()}
+ if(geo.length<n*n*.47)issue('可用面积不足 47%')
+ if(targets.length<2*n||opts.length<n)issue('有效格过少')
+ if(mechs.length>3)issue('机制超过三种')
+ if(targets.some(t=>src[t].length===1&&src[t][0]===t))issue('只能自照的孤格')
+ if(geo.some(j=>f[j]==='P'&&!Object.values(B.ban).some(v=>v.length===1&&v[0]===j)))issue('禁照未单独排除灯位')
+ if(early&&issues.length)return fail()
+ let G=geometry(B)
+ if(G.lines.length)issue('整行或整列封墙')
+ if(G.corner>=7)issue('角落至少七墙')
+ if(G.minArea<3||G.minZone<3)issue('不足三格的孤区')
+ if(G.parts.length>(opt.maxZones||2))issue('分区过碎')
+ if(early&&issues.length)return fail()
+ if(early&&(!cheap(B,opt)))return {issues:['开局、后段或可替换灯位']}
+ let proof=solve(B,opt.limit)
+ if(proof.error){issue(proof.error);return {...fail(),nodes:proof.nodes}}
+ let {k,sol,alt,nodes}=proof
+ if(alt){issue('最少灯数下有多解');return {...fail(),k,sol,alt,nodes}}
+ if(opt.k!=null&&opt.k!==k)issue('预算与最少灯数不符')
+ if(early&&(issues.length||k<opt.minK||k>opt.maxK))return {...fail(),k}
+ let M=mirrorTest(B,sol)
+ if(M.some(z=>!z.loss.length))issue('反射未补缺口')
+ if(early&&issues.length)return fail()
+ let r=reason(B,sol,opt.prefer),{waves,steps,fork}=r
+ if(k-fork<Math.min(2,k)||steps.slice(0,2).some(z=>z.kind==='T5'))issue('前两步缺少直接线索')
+ if(fork>4||steps.slice(0,Math.max(0,k-4)).some(z=>z.kind==='T5'))issue('过早需要试错')
+ if(k<2)issue('不足两盏灯')
+ if(early&&issues.length)return fail()
+ G=geometry(B,sol)
+ let sim=simulate(B,sol),tier=sim.tier
+ if(tier==='超标')issue('模拟超标')
+ if(sim.won<sim.runs)issue('模拟未全部完成')
+ let style=fork?'收尾比较':waves.length>=4?'连续发现':G.parts.length>1?'分段完成':waves[0]?.length>=k-1?'快速清盘':'局部推进'
+ let count=Object.fromEntries(mm.map(c=>[c,c==='R'?M.length:[...f].filter(a=>a===c).length]))
+ let keys=[...new Set(steps.map(z=>z.kind))],rating=Math.min(100,Math.round((40+keys.length*6+k*1.5+8*sim.stuck+(n-5)*2.5)*10)/10)
+ return {rows,n,k,sol:steps.map(z=>z.i),issues,nodes,parts:G.parts,corner:G.corner,walls:G.walls,area:Math.round(geo.length*100/n/n),legal:opts.length,targets:targets.length,mechs,count,mirrors:M,sim,tier,style,waves,fork,chain:steps.map(z=>z.kind),rating,steps}
+}
+function lite(x){let {steps,...r}=x;return r}
+function generate(cfg,known,send,progress){
+ let R=rng(cfg.seed),int=n=>Math.floor(R()*n),choice=a=>a[int(a.length)],n=cfg.n,seen=new Set(known),t0=Date.now(),done=0,tries=0,counts={},mix=['','N','D','P','R','R','NP','ND','PD','NR','RP','RD','NPD','NPR','NDR','PDR']
+ let near=known.filter(x=>x.length===n*n).flatMap(x=>transforms(rowsOf(x,n))),avoid=t=>{counts[t]=(counts[t]||0)+1}
+ for(tries=1;tries<=cfg.attempts;tries++){
+  if((tries%250===0||tries===1)&&progress)progress({tries,done,counts,ms:Date.now()-t0})
+  if(Date.now()-t0>cfg.time)break
+  let prob=(cfg.wMin+R()*(cfg.wMax-cfg.wMin))/100
+  let codes=cfg.combo==='*'?choice(mix):cfg.combo
+  let f=nums(n*n).map(()=>R()<prob?'#':'.')
+  if(R()<.60){let j=choice([0,n-1,n*n-1,n*(n-1)]),h=j%n?-1:1,v=j>=n?-n:n;if(R()<.5)[h,v]=[v,h];f[j]=f[j+h]='.';f[j+v]=f[j+2*h]='#';f[j+h+v]='.'}
+  for(let j=0;j<n*n;j++)if(f[j]==='.'&&!(j%n&&f[j-1]==='.'||j%n<n-1&&f[j+1]==='.'||f[j+n]==='.'||f[j-n]==='.'))f[j]='#'
+  let ok=true
+  for(let c of ['R','P','D','N'])if(codes.includes(c)){
+   let amount=cfg.combo==='*'?1+(R()<(c==='N'?.44:c==='D'?.36:c==='R'?.13:.18)?1:0):cfg.count[c]
+   for(let cnt=0;cnt<amount;cnt++){
+    let list=[]
+    for(let j=0;j<n*n;j++)if(f[j]==='.'){
+     let a=+(j%n>0&&f[j-1]==='.') + +(j%n<n-1&&f[j+1]==='.'),b=+(f[j+n]==='.') + +(f[j-n]==='.')
+     if(c==='R'&&(!a||!b)||c==='D'&&a+b<2||c==='P'&&!a&&!b)continue
+     list.push(j)
+     if(c==='R'&&a+b>=3||c==='N'&&a+b===1||c==='P'&&a+b===2)list.push(j,j)
+    }
+    if(!list.length){ok=false;break}
+    let j=choice(list),sym=c
+    if(c==='R'){
+     let slash=(j%n>0&&f[j-1]==='.'&&f[j+n]==='.')||(j%n<n-1&&f[j+1]==='.'&&f[j-n]==='.')
+     let back=(j%n>0&&f[j-1]==='.'&&f[j-n]==='.')||(j%n<n-1&&f[j+1]==='.'&&f[j+n]==='.')
+     sym=slash&&(!back||R()<.5)?'/':'\\'
+    }f[j]=sym
+   }
+  }
+  if(!ok){avoid('机制摆放');continue}
+  let pct=100*f.filter(c=>c==='#').length/(n*n)
+  if(pct<cfg.wMin||pct>cfg.wMax){avoid('墙占比');continue}
+  let rows=rowsOf(f.join(''),n),x=audit(rows,{fast:true,limit:cfg.limit||25000,minK:cfg.minK,maxK:cfg.maxK,maxZones:cfg.zones})
+  if(x.issues.length||!x.sol){avoid(x.issues[0]||'预算范围');continue}
+  if(cfg.serial&&x.waves.length!==x.k||cfg.tier&&x.tier!==cfg.tier||cfg.style&&cfg.style!==x.style||cfg.rounds>x.waves.length||cfg.zones<x.parts.length||cfg.twice&&!x.mirrors.some(m=>m.uses.length>=2)){avoid('与指定体验不符');continue}
+  let key=canon(rows)
+  if(seen.has(key)){avoid('重复');continue}
+  if(near.some(old=>{let d=0;for(let j=0;j<n*n&&d<Math.max(3,n-2);j++)d+=old[j]!==f[j];return d<Math.max(3,n-2)})){avoid('过于相似');continue}
+  seen.add(key);near.push(...transforms(rows));done++;send({...lite(x),seed:cfg.seed,attempt:tries})
+  if(done>=cfg.qty)break
+ }
+ return {tries:Math.min(cfg.attempts,tries),done,counts,ms:Date.now()-t0}
+}
+return {format,board,light,geometry,solve,state,reason,audit,mirrorTest,simulate,rowsOf,mm,names,coord,join,canon,transforms,rng,generate,lite}
+})()
+if(typeof module!=='undefined')module.exports=Engine
+
+
+
+const E=Engine,$=id=>document.getElementById(id),esc=x=>String(x??'').replace(/[&<>"']/g,z=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[z])),seq=(n,start=0)=>Array.from({length:n},(_,i)=>i+start),label=v=>'L'+String(v).padStart(2,'0'),count=a=>a.toLocaleString('en-US')
+const ic=c=>'<span class="ic '+c+'" title="'+(E.names[c]||'')+'">'+({N:'◆',P:'⊘',D:'Ⅱ',R:'╱'}[c]||'')+'</span>',symbol=c=>c==='/'||c==='\\'?'<span class="ic R">'+(c==='/'?'╱':'╲')+'</span>':ic(c)
+const sun='<svg class="sun" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="14" cy="14" r="5.5" fill="#fff5b7"/><path d="M14 2v3m0 18v3M2 14h3m18 0h3M5 5l2.6 2.6M20.4 20.4L23 23M5 23l2.6-2.6M20.4 7.6L23 5"/></svg>'
+function draw(B,p=[],opt={}){
+ let {n,f}=B,{cnt,bad}=E.light(B,p),s='<div class="board '+(opt.big?'large':'')+'" style="--n:'+n+'"><span></span>'+seq(n).map(j=>'<span class="coord">'+String.fromCharCode(65+j)+'</span>').join('')
+ for(let i of B.all){
+  if(i%n===0)s+='<span class="coord">'+(1+Math.floor(i/n))+'</span>'
+  let t=f[i],name=E.coord(i,n)+' '+({'.':'灯位','#':'墙',N:'晶体',P:'禁照',D:'双照','/':'反射','\\':'反射'}[t]),on=p.includes(i),cls=t==='#'?'wall':t==='/'||t==='\\'?'mirror':on?'lamp':bad.includes(i)?'bad':cnt[i]>=B.need[i]&&cnt[i]?'lit':t==='D'&&cnt[i]===1?'bump':''
+  let mark=opt.i===i?'next':opt.t===i?'aim':opt.path?.includes(i)?'path':''
+  s+='<button class="cell '+cls+' '+mark+'" title="'+name+'" aria-label="'+name+'" '+(opt.edit?'onclick="paint('+i+')"':t!=='.'||opt.lock?'disabled':'onclick="put('+i+')"')+'>'+(t==='#'?'':on?sun:t==='.'?'<i class="dot"></i>':symbol(t))+'</button>'
+ }return s+'</div>'
+}
+function legend(B){return '<div class="legend">'+B.mechs.map(c=>'<span>'+ic(c)+' '+({N:'点亮晶体',D:'两盏照亮',P:'禁止照亮',R:'转向 90°'}[c])+'</span>').join('')+'</div>'}
+let playing=null
+function resetPlay(x){playing={x,B:E.board(x.rows),p:[],phase:0,msg:''}}
+function put(i){
+ const {p,B,x}=playing;playing.msg='';playing.phase=0
+ if(p.includes(i))p.splice(p.indexOf(i),1)
+ else if(p.length<x.k)p.push(i)
+ else playing.msg='灯已用完，点已放的灯可以取回。'
+ renderPlay()
+}
+function move(a){
+ const q=playing,{x,p}=q;q.msg=''
+ if(a==='undo')p.pop()
+ if(a==='reset')q.p=[]
+ if(a==='solve')q.p=x.sol.slice()
+ q.phase=a==='hint'?q.phase%3+1:0;renderPlay()
+}
+function playMarkup(big=false){
+ const {x,B,p,phase,msg}=playing,{bad,miss,ok}=E.light(B,p),wrong=p.filter(i=>!x.sol.includes(i)),l=x.k-p.length,aa=i=>E.coord(i,B.n)
+ let marks={},txt=msg||'点空格放灯，再点一次取回。亮着的普通格也可以放灯。',tone=''
+ if(ok){tone='good';txt='全部点亮，'+x.k+' 盏灯恰好用完。'}
+ else if(bad.length){txt='照到了禁照格 '+E.join([...new Set(bad)],B.n)+'，请调整灯位。';tone='red'}
+ else if(!l){txt='还有 '+miss.length+' 个目标未完成，试着调整灯位。';tone='amber'}
+ if(!ok&&phase){
+  if(wrong.length){txt=phase===1?'当前灯位无法在预算内完成，先取回一盏再看。':'先取回 '+aa(wrong.at(-1))+' 的灯，再从缺口找线索。';marks.i=phase>=2?wrong.at(-1):-1;tone='amber'}
+  else{
+   let j=x.sol.findIndex(i=>!p.includes(i)),t=x.hints[j],prefix=p.length===j
+   let st=E.state(B,p),candidate=[...st.forced,...st.dom].find(w=>x.sol.includes(w.i)),i=prefix?t.place.index:(candidate?.i??x.sol[j]),target=prefix?t.target:(candidate?.t??st.miss.find(a=>B.cov[i].includes(a)))
+   marks={t:target,i:phase===3?i:-1};tone='good'
+   txt=prefix?t.notice:'还要补齐 '+aa(target)+'，看看它的 '+B.src[target].filter(k=>!p.includes(k)).length+' 个可用灯位。'
+   if(phase>=2)txt+=' '+(prefix?t.reason:'找一盏能同时补到 '+st.gain[i]+' 个缺口的灯。')
+   if(phase===3)txt+=' 放在 '+aa(i)+'。'
+  }
+ }
+ return '<div class="between mb"><b>剩余 '+l+' / '+x.k+' 盏</b><span class="muted">目标 '+(B.targets.length-miss.length)+' / '+B.targets.length+'</span></div>'+draw(B,p,{...marks,big})+legend(B)+'<div class="callout mt '+tone+'">'+txt+'</div><div class="flex mt wrap">'+[['undo','撤销'],['reset','重来'],['hint',phase===1?'再想想':phase===2?'揭示':'提示'],['solve','看答案']].map(([a,v])=>'<button class="grow '+(a==='hint'?'sub':'')+'" onclick="move(\''+a+'\')" '+((a==='undo'||a==='reset')&&!p.length||ok&&a==='hint'?'disabled':'')+'>'+v+'</button>').join('')+'</div>'
+}
+
+const plan={"planName":"FillItUp_新题体验12关","levels":[{"rows":["..#..","....#",".#...",".##..","....#"],"k":4,"sol":[3,14,20,6],"hints":[{"order":1,"tier":"D","target":4,"targetCoord":"E1","place":{"index":3,"coord":"D1","row":1,"col":4,"type":"A","dir":null},"candidates":2,"candidateIndices":[3,4],"need":1,"remaining":4,"excluded":[],"path":[3,4],"reflectionPath":[],"kind":"compare","notice":"先看E1，有 2 个合法灯位。哪个还能兼顾 D2、D3？","reason":"D1 能补到其他候选能补的所有缺口，还独自兼顾了 D2、D3。","reveal":"放在 D1。","gains":[6,2]},{"order":2,"tier":"D","target":19,"targetCoord":"E4","place":{"index":14,"coord":"E3","row":3,"col":5,"type":"A","dir":null},"candidates":3,"candidateIndices":[14,18,19],"need":1,"remaining":3,"excluded":[],"path":[14,19],"reflectionPath":[],"kind":"compare","notice":"先看E4，有 3 个合法灯位。哪个还能兼顾 C3？","reason":"E3 能补到其他候选能补的所有缺口，还独自兼顾了 C3。","reveal":"放在 E3。","gains":[3,1,2]},{"order":3,"tier":"D","target":21,"targetCoord":"B5","place":{"index":20,"coord":"A5","row":5,"col":1,"type":"A","dir":null},"candidates":4,"candidateIndices":[20,21,22,23],"need":1,"remaining":2,"excluded":[],"path":[20,21],"reflectionPath":[],"kind":"compare","notice":"先看B5，有 4 个合法灯位。哪个还能兼顾 A1、A2？","reason":"A5 能补到其他候选能补的所有缺口，还独自兼顾了 A1、A2。","reveal":"放在 A5。","gains":[7,3,3,3]},{"order":4,"tier":"T4","target":1,"targetCoord":"B1","place":{"index":6,"coord":"B2","row":2,"col":2,"type":"A","dir":null},"candidates":3,"candidateIndices":[0,1,6],"need":1,"remaining":1,"excluded":[],"path":[6,1],"reflectionPath":[],"kind":"compare","notice":"只剩一盏。哪些位置能同时补到 B1、B2、C2？","reason":"从 B2 发光，能一次补齐余下 3 个目标。","reveal":"放在 B2。","gains":[1,2,3]}]},{"rows":["#...#.","......","#.#.##","...#.#","N.....",".#...."],"k":5,"sol":[11,18,3,25,34],"hints":[{"order":1,"tier":"D","target":5,"targetCoord":"F1","place":{"index":11,"coord":"F2","row":2,"col":6,"type":"A","dir":null},"candidates":2,"candidateIndices":[5,11],"need":1,"remaining":5,"excluded":[],"path":[11,5],"reflectionPath":[],"kind":"compare","notice":"先看F1，有 2 个合法灯位。哪个还能兼顾 A2、B2？","reason":"F2 能补到其他候选能补的所有缺口，还独自兼顾了 A2、B2。","reveal":"放在 F2。","gains":[2,7]},{"order":2,"tier":"D","target":30,"targetCoord":"A6","place":{"index":18,"coord":"A4","row":4,"col":1,"type":"A","dir":null},"candidates":2,"candidateIndices":[18,30],"need":1,"remaining":4,"excluded":[],"path":[18,24,30],"reflectionPath":[],"kind":"compare","notice":"先看A6，有 2 个合法灯位。哪个还能兼顾 B4、C4？","reason":"A4 能补到其他候选能补的所有缺口，还独自兼顾了 B4、C4。","reveal":"放在 A4。","gains":[5,3]},{"order":3,"tier":"D","target":15,"targetCoord":"D3","place":{"index":3,"coord":"D1","row":1,"col":4,"type":"A","dir":null},"candidates":3,"candidateIndices":[3,9,15],"need":1,"remaining":3,"excluded":[],"path":[3,9,15],"reflectionPath":[],"kind":"compare","notice":"先看D3，有 3 个合法灯位。哪个还能兼顾 B1、C1？","reason":"D1 能补到其他候选能补的所有缺口，还独自兼顾了 B1、C1。","reveal":"放在 D1。","gains":[4,2,2]},{"order":4,"tier":"D","target":13,"targetCoord":"B3","place":{"index":25,"coord":"B5","row":5,"col":2,"type":"A","dir":null},"candidates":5,"candidateIndices":[1,7,13,19,25],"need":1,"remaining":2,"excluded":[],"path":[25,19,13],"reflectionPath":[],"kind":"compare","notice":"先看B3，有 5 个合法灯位。哪个还能兼顾 C5、D5？","reason":"B5 能补到其他候选能补的所有缺口，还独自兼顾了 C5、D5。","reveal":"放在 B5。","gains":[2,2,2,2,6]},{"order":5,"tier":"T4","target":22,"targetCoord":"E4","place":{"index":34,"coord":"E6","row":6,"col":5,"type":"A","dir":null},"candidates":3,"candidateIndices":[22,28,34],"need":1,"remaining":1,"excluded":[],"path":[34,28,22],"reflectionPath":[],"kind":"compare","notice":"只剩一盏。哪些位置能同时补到 E4、C6、D6？","reason":"从 E6 发光，能一次补齐余下 5 个目标。","reveal":"放在 E6。","gains":[2,2,5]}]},{"rows":["##.P..",".P.#..",".#.#..","......",".....#","#..#.."],"k":4,"sol":[34,23,24,32],"hints":[{"order":1,"tier":"D","target":35,"targetCoord":"F6","place":{"index":34,"coord":"E6","row":6,"col":5,"type":"A","dir":null},"candidates":2,"candidateIndices":[34,35],"need":1,"remaining":4,"excluded":[],"path":[34,35],"reflectionPath":[],"kind":"compare","notice":"先看F6，有 2 个合法灯位。哪个还能兼顾 E1、E2？","reason":"E6 能补到其他候选能补的所有缺口，还独自兼顾了 E1、E2。","reveal":"放在 E6。","gains":[7,2]},{"order":2,"tier":"D","target":5,"targetCoord":"F1","place":{"index":23,"coord":"F4","row":4,"col":6,"type":"A","dir":null},"candidates":3,"candidateIndices":[11,17,23],"need":1,"remaining":3,"excluded":[2,4,5],"path":[23,17,11,5],"reflectionPath":[],"kind":"compare","notice":"先看F1，有 3 个合法灯位。哪个还能兼顾 A4、B4？","reason":"F4 能补到其他候选能补的所有缺口，还独自兼顾了 A4、B4。","reveal":"放在 F4。","gains":[4,4,8]},{"order":3,"tier":"D","target":6,"targetCoord":"A2","place":{"index":24,"coord":"A5","row":5,"col":1,"type":"A","dir":null},"candidates":3,"candidateIndices":[12,18,24],"need":1,"remaining":2,"excluded":[6,8],"path":[24,18,12,6],"reflectionPath":[],"kind":"compare","notice":"先看A2，有 3 个合法灯位。哪个还能兼顾 B5、C5？","reason":"A5 能补到其他候选能补的所有缺口，还独自兼顾了 B5、C5。","reveal":"放在 A5。","gains":[3,3,6]},{"order":4,"tier":"T4","target":2,"targetCoord":"C1","place":{"index":32,"coord":"C6","row":6,"col":3,"type":"A","dir":null},"candidates":4,"candidateIndices":[14,20,26,32],"need":1,"remaining":1,"excluded":[2,4,5,8],"path":[32,26,20,14,8,2],"reflectionPath":[],"kind":"compare","notice":"只剩一盏。哪些位置能同时补到 C1、C2、C3？","reason":"从 C6 发光，能一次补齐余下 5 个目标。","reveal":"放在 C6。","gains":[4,4,4,5]}]},{"rows":["..#...","....#.",".#..#.","##....","#./..#","##.#.."],"k":5,"sol":[34,27,5,8,0],"hints":[{"order":1,"tier":"D","target":35,"targetCoord":"F6","place":{"index":34,"coord":"E6","row":6,"col":5,"type":"A","dir":null},"candidates":2,"candidateIndices":[34,35],"need":1,"remaining":5,"excluded":[],"path":[34,35],"reflectionPath":[],"kind":"compare","notice":"先看F6，有 2 个合法灯位。哪个还能兼顾 E4、E5？","reason":"E6 能补到其他候选能补的所有缺口，还独自兼顾了 E4、E5。","reveal":"放在 E6。","gains":[4,2]},{"order":2,"tier":"D","target":32,"targetCoord":"C6","place":{"index":27,"coord":"D5","row":5,"col":4,"type":"A","dir":null},"candidates":3,"candidateIndices":[27,28,32],"need":1,"remaining":4,"excluded":[],"path":[27,26,32],"reflectionPath":[27,26,32],"kind":"compare","notice":"先看C6，有 3 个合法灯位。哪个还能兼顾 D1、D2？","reason":"D5 能补到其他候选能补的所有缺口，还独自兼顾了 D1、D2。 光会经 C5 转向 C6。","reveal":"放在 D5。","gains":[6,2,2]},{"order":3,"tier":"D","target":4,"targetCoord":"E1","place":{"index":5,"coord":"F1","row":1,"col":6,"type":"A","dir":null},"candidates":3,"candidateIndices":[3,4,5],"need":1,"remaining":3,"excluded":[],"path":[5,4],"reflectionPath":[],"kind":"compare","notice":"先看E1，有 3 个合法灯位。哪个还能兼顾 F2、F3？","reason":"F1 能补到其他候选能补的所有缺口，还独自兼顾了 F2、F3。","reveal":"放在 F1。","gains":[2,2,5]},{"order":4,"tier":"D","target":25,"targetCoord":"B5","place":{"index":8,"coord":"C2","row":2,"col":3,"type":"A","dir":null},"candidates":4,"candidateIndices":[8,14,20,25],"need":1,"remaining":2,"excluded":[],"path":[8,14,20,26,25],"reflectionPath":[8,14,20,26,25],"kind":"compare","notice":"先看B5，有 4 个合法灯位。哪个还能兼顾 A2、B2？","reason":"C2 能补到其他候选能补的所有缺口，还独自兼顾了 A2、B2。 光会经 C5 转向 B5。","reveal":"放在 C2。","gains":[6,4,4,4]},{"order":5,"tier":"T4","target":1,"targetCoord":"B1","place":{"index":0,"coord":"A1","row":1,"col":1,"type":"A","dir":null},"candidates":3,"candidateIndices":[0,1,7],"need":1,"remaining":1,"excluded":[],"path":[0,1],"reflectionPath":[],"kind":"compare","notice":"只剩一盏。哪些位置能同时补到 A1、B1、A3？","reason":"从 A1 发光，能一次补齐余下 3 个目标。","reveal":"放在 A1。","gains":[3,2,1]}]},{"rows":["....D.","#..##.","..#...",".D.#..","#.....","..#..."],"k":6,"sol":[31,18,2,5,16,27],"hints":[{"order":1,"tier":"D","target":30,"targetCoord":"A6","place":{"index":31,"coord":"B6","row":6,"col":2,"type":"A","dir":null},"candidates":2,"candidateIndices":[30,31],"need":1,"remaining":6,"excluded":[],"path":[31,30],"reflectionPath":[],"kind":"compare","notice":"先看A6，有 2 个合法灯位。哪个还能兼顾 B1、B2？","reason":"B6 能补到其他候选能补的所有缺口，还独自兼顾了 B1、B2。","reveal":"放在 B6。","gains":[2,7]},{"order":2,"tier":"D","target":12,"targetCoord":"A3","place":{"index":18,"coord":"A4","row":4,"col":1,"type":"A","dir":null},"candidates":3,"candidateIndices":[12,13,18],"need":1,"remaining":5,"excluded":[],"path":[18,12],"reflectionPath":[],"kind":"compare","notice":"先看A3，有 3 个合法灯位。哪个还能兼顾 C4？","reason":"A4 能补到其他候选能补的所有缺口，还独自兼顾了 C4。","reveal":"放在 A4。","gains":[2,2,4]},{"order":3,"tier":"D","target":8,"targetCoord":"C2","place":{"index":2,"coord":"C1","row":1,"col":3,"type":"A","dir":null},"candidates":3,"candidateIndices":[2,7,8],"need":1,"remaining":4,"excluded":[],"path":[2,8],"reflectionPath":[],"kind":"compare","notice":"先看C2，有 3 个合法灯位。哪个还能兼顾 A1、D1？","reason":"C1 能补到其他候选能补的所有缺口，还独自兼顾了 A1、D1。","reveal":"放在 C1。","gains":[6,1,2]},{"order":4,"tier":"D","target":4,"targetCoord":"E1","place":{"index":5,"coord":"F1","row":1,"col":6,"type":"A","dir":null},"candidates":4,"candidateIndices":[0,1,3,5],"need":1,"remaining":3,"excluded":[],"path":[5,4],"reflectionPath":[],"kind":"compare","notice":"先看双照格 E1，有 4 个合法灯位。哪个还能兼顾 F2、F3？","reason":"F1 能补到其他候选能补的所有缺口，还独自兼顾了 F2、F3。","reveal":"放在 F1。","gains":[1,1,1,6]},{"order":5,"tier":"D","target":15,"targetCoord":"D3","place":{"index":16,"coord":"E3","row":3,"col":5,"type":"A","dir":null},"candidates":3,"candidateIndices":[15,16,17],"need":1,"remaining":2,"excluded":[],"path":[16,15],"reflectionPath":[],"kind":"compare","notice":"先看D3，有 3 个合法灯位。哪个还能兼顾 E4、E5？","reason":"E3 能补到其他候选能补的所有缺口，还独自兼顾了 E4、E5。","reveal":"放在 E3。","gains":[2,5,2]},{"order":6,"tier":"T4","target":33,"targetCoord":"D6","place":{"index":27,"coord":"D5","row":5,"col":4,"type":"A","dir":null},"candidates":4,"candidateIndices":[27,33,34,35],"need":1,"remaining":1,"excluded":[],"path":[27,33],"reflectionPath":[],"kind":"compare","notice":"只剩一盏。哪些位置能同时补到 C5、D5、D6？","reason":"从 D5 发光，能一次补齐余下 3 个目标。","reveal":"放在 D5。","gains":[3,2,1,1]}]},{"rows":["..#....",".\\..#..",".#.....",".......","#..#...","P.####.","....#.."],"k":6,"sol":[48,43,21,5,18,9],"hints":[{"order":1,"tier":"D","target":47,"targetCoord":"F7","place":{"index":48,"coord":"G7","row":7,"col":7,"type":"A","dir":null},"candidates":2,"candidateIndices":[47,48],"need":1,"remaining":6,"excluded":[],"path":[48,47],"reflectionPath":[],"kind":"compare","notice":"先看F7，有 2 个合法灯位。哪个还能兼顾 G1、G2？","reason":"G7 能补到其他候选能补的所有缺口，还独自兼顾了 G1、G2。","reveal":"放在 G7。","gains":[2,8]},{"order":2,"tier":"D","target":42,"targetCoord":"A7","place":{"index":43,"coord":"B7","row":7,"col":2,"type":"A","dir":null},"candidates":3,"candidateIndices":[43,44,45],"need":1,"remaining":5,"excluded":[42],"path":[43,42],"reflectionPath":[],"kind":"compare","notice":"先看A7，有 3 个合法灯位。哪个还能兼顾 B4、B5？","reason":"B7 能补到其他候选能补的所有缺口，还独自兼顾了 B4、B5。","reveal":"放在 B7。","gains":[7,4,4]},{"order":3,"tier":"T5","target":7,"targetCoord":"A2","place":{"index":21,"coord":"A4","row":4,"col":1,"type":"A","dir":null},"candidates":4,"candidateIndices":[0,7,14,21],"need":1,"remaining":4,"excluded":[],"path":[21,14,7],"reflectionPath":[],"kind":"compare","notice":"还剩 4 盏灯，先看A2。比较候选放下后，余下的灯够用吗？","reason":"试放 A1，余下 3 盏无法同时满足所有目标。用 A4 可补到 8 个目标，并能在预算内收尾。","reveal":"放在 A4。","gains":[5,4,4,8]},{"order":4,"tier":"T5","target":4,"targetCoord":"E1","place":{"index":5,"coord":"F1","row":1,"col":6,"type":"A","dir":null},"candidates":4,"candidateIndices":[3,4,5,6],"need":1,"remaining":3,"excluded":[],"path":[5,4],"reflectionPath":[],"kind":"compare","notice":"还剩 3 盏灯，先看E1。比较候选放下后，余下的灯够用吗？","reason":"试放 D1，余下 2 盏无法同时满足所有目标。用 F1 可补到 6 个目标，并能在预算内收尾。","reveal":"放在 F1。","gains":[5,3,6,3]},{"order":5,"tier":"D","target":32,"targetCoord":"E5","place":{"index":18,"coord":"E3","row":3,"col":5,"type":"A","dir":null},"candidates":5,"candidateIndices":[18,25,32,33,34],"need":1,"remaining":2,"excluded":[],"path":[18,25,32],"reflectionPath":[],"kind":"compare","notice":"先看E5，有 5 个合法灯位。哪个还能兼顾 C3、D3？","reason":"E3 能补到其他候选能补的所有缺口，还独自兼顾了 C3、D3。","reveal":"放在 E3。","gains":[4,2,2,1,1]},{"order":6,"tier":"T4","target":1,"targetCoord":"B1","place":{"index":9,"coord":"C2","row":2,"col":3,"type":"A","dir":null},"candidates":4,"candidateIndices":[0,1,9,10],"need":1,"remaining":1,"excluded":[],"path":[9,8,1],"reflectionPath":[9,8,1],"kind":"compare","notice":"只剩一盏。哪些位置能同时补到 B1、C2、D2？","reason":"从 C2 发光，能一次补齐余下 4 个目标。 光会经 B2 转向 B1。","reveal":"放在 C2。","gains":[1,3,4,3]}]},{"rows":["##...##","#.../..","##.\\...","####.##","##.....","...#...",".#.##.#"],"k":5,"sol":[35,30,40,18,9],"hints":[{"order":1,"tier":"D","target":42,"targetCoord":"A7","place":{"index":35,"coord":"A6","row":6,"col":1,"type":"A","dir":null},"candidates":2,"candidateIndices":[35,42],"need":1,"remaining":5,"excluded":[],"path":[35,42],"reflectionPath":[],"kind":"compare","notice":"先看A7，有 2 个合法灯位。哪个还能兼顾 B6、C6？","reason":"A6 能补到其他候选能补的所有缺口，还独自兼顾了 B6、C6。","reveal":"放在 A6。","gains":[4,2]},{"order":2,"tier":"D","target":44,"targetCoord":"C7","place":{"index":30,"coord":"C5","row":5,"col":3,"type":"A","dir":null},"candidates":3,"candidateIndices":[30,37,44],"need":1,"remaining":4,"excluded":[],"path":[30,37,44],"reflectionPath":[],"kind":"compare","notice":"先看C7，有 3 个合法灯位。哪个还能兼顾 D5、E5？","reason":"C5 能补到其他候选能补的所有缺口，还独自兼顾了 D5、E5。","reveal":"放在 C5。","gains":[6,2,2]},{"order":3,"tier":"D","target":47,"targetCoord":"F7","place":{"index":40,"coord":"F6","row":6,"col":6,"type":"A","dir":null},"candidates":3,"candidateIndices":[33,40,47],"need":1,"remaining":3,"excluded":[],"path":[40,47],"reflectionPath":[],"kind":"compare","notice":"先看F7，有 3 个合法灯位。哪个还能兼顾 E6、G6？","reason":"F6 能补到其他候选能补的所有缺口，还独自兼顾了 E6、G6。","reveal":"放在 F6。","gains":[2,4,2]},{"order":4,"tier":"D","target":25,"targetCoord":"E4","place":{"index":18,"coord":"E3","row":3,"col":5,"type":"A","dir":null},"candidates":6,"candidateIndices":[12,13,18,25,32,39],"need":1,"remaining":2,"excluded":[],"path":[18,25],"reflectionPath":[18,11,12,13],"kind":"compare","notice":"先看E4，有 6 个合法灯位。哪个还能兼顾 D1、D2？","reason":"E3 能补到其他候选能补的所有缺口，还独自兼顾了 D1、D2。 光会经 E2 转向 G2。","reveal":"放在 E3。","gains":[5,5,8,4,4,4]},{"order":5,"tier":"T4","target":16,"targetCoord":"C3","place":{"index":9,"coord":"C2","row":2,"col":3,"type":"A","dir":null},"candidates":3,"candidateIndices":[2,9,16],"need":1,"remaining":1,"excluded":[],"path":[9,16],"reflectionPath":[9,10,11,4],"kind":"compare","notice":"只剩一盏。哪些位置能同时补到 C1、E1、B2？","reason":"从 C2 发光，能一次补齐余下 5 个目标。 光会经 E2 转向 E1。","reveal":"放在 C2。","gains":[4,5,3]}]},{"rows":["###.#..","##..#D.","..#....",".......",".#..#.#","##...##","###...."],"k":6,"sol":[10,46,23,14,19,13],"hints":[{"order":1,"tier":"D","target":9,"targetCoord":"C2","place":{"index":10,"coord":"D2","row":2,"col":4,"type":"A","dir":null},"candidates":2,"candidateIndices":[9,10],"need":1,"remaining":6,"excluded":[],"path":[10,9],"reflectionPath":[],"kind":"compare","notice":"先看C2，有 2 个合法灯位。哪个还能兼顾 D1、D3？","reason":"D2 能补到其他候选能补的所有缺口，还独自兼顾了 D1、D3。","reveal":"放在 D2。","gains":[2,8]},{"order":2,"tier":"D","target":47,"targetCoord":"F7","place":{"index":46,"coord":"E7","row":7,"col":5,"type":"A","dir":null},"candidates":4,"candidateIndices":[45,46,47,48],"need":1,"remaining":5,"excluded":[],"path":[46,47],"reflectionPath":[],"kind":"compare","notice":"先看F7，有 4 个合法灯位。哪个还能兼顾 E6？","reason":"E7 能补到其他候选能补的所有缺口，还独自兼顾了 E6。","reveal":"放在 E7。","gains":[3,4,3,3]},{"order":3,"tier":"D","target":30,"targetCoord":"C5","place":{"index":23,"coord":"C4","row":4,"col":3,"type":"A","dir":null},"candidates":4,"candidateIndices":[23,30,31,37],"need":1,"remaining":4,"excluded":[],"path":[23,30],"reflectionPath":[],"kind":"compare","notice":"先看C5，有 4 个合法灯位。哪个还能兼顾 A4、B4？","reason":"C4 能补到其他候选能补的所有缺口，还独自兼顾了 A4、B4。","reveal":"放在 C4。","gains":[8,3,1,3]},{"order":4,"tier":"D","target":15,"targetCoord":"B3","place":{"index":14,"coord":"A3","row":3,"col":1,"type":"A","dir":null},"candidates":3,"candidateIndices":[14,15,22],"need":1,"remaining":3,"excluded":[],"path":[14,15],"reflectionPath":[],"kind":"compare","notice":"先看B3，有 3 个合法灯位。哪个还能兼顾 A5？","reason":"A3 能补到其他候选能补的所有缺口，还独自兼顾了 A5。","reveal":"放在 A3。","gains":[3,2,1]},{"order":5,"tier":"T5","target":33,"targetCoord":"F5","place":{"index":19,"coord":"F3","row":3,"col":6,"type":"A","dir":null},"candidates":4,"candidateIndices":[5,19,26,33],"need":1,"remaining":2,"excluded":[],"path":[19,26,33],"reflectionPath":[],"kind":"compare","notice":"还剩 2 盏灯，先看F5。比较候选放下后，余下的灯够用吗？","reason":"试放 F1，余下 1 盏无法同时满足所有目标。用 F3 可补到 6 个目标，并能在预算内收尾。","reveal":"放在 F3。","gains":[5,6,4,4]},{"order":6,"tier":"T4","target":12,"targetCoord":"F2","place":{"index":13,"coord":"G2","row":2,"col":7,"type":"A","dir":null},"candidates":4,"candidateIndices":[5,13,26,33],"need":1,"remaining":1,"excluded":[],"path":[13,12],"reflectionPath":[],"kind":"compare","notice":"只剩一盏。哪些位置能同时补到 G1、F2、G2？","reason":"从 G2 发光，能一次补齐余下 3 个目标。","reveal":"放在 G2。","gains":[2,3,1,1]}]},{"rows":["..#....#","#..##.##","...P#.##","........","..#.....",".#.#.#..",".#....#.","....\\.##"],"k":7,"sol":[1,26,5,56,50,36,47],"hints":[{"order":1,"tier":"D","target":0,"targetCoord":"A1","place":{"index":1,"coord":"B1","row":1,"col":2,"type":"A","dir":null},"candidates":2,"candidateIndices":[0,1],"need":1,"remaining":7,"excluded":[],"path":[1,0],"reflectionPath":[],"kind":"compare","notice":"先看A1，有 2 个合法灯位。哪个还能兼顾 B2、B3？","reason":"B1 能补到其他候选能补的所有缺口，还独自兼顾了 B2、B3。","reveal":"放在 B1。","gains":[2,6]},{"order":2,"tier":"D","target":18,"targetCoord":"C3","place":{"index":26,"coord":"C4","row":4,"col":3,"type":"A","dir":null},"candidates":2,"candidateIndices":[10,26],"need":1,"remaining":6,"excluded":[16,17,18],"path":[26,18],"reflectionPath":[],"kind":"compare","notice":"先看C3，有 2 个合法灯位。哪个还能兼顾 A4、D4？","reason":"C4 能补到其他候选能补的所有缺口，还独自兼顾了 A4、D4。","reveal":"放在 C4。","gains":[3,9]},{"order":3,"tier":"D","target":3,"targetCoord":"D1","place":{"index":5,"coord":"F1","row":1,"col":6,"type":"A","dir":null},"candidates":4,"candidateIndices":[3,4,5,6],"need":1,"remaining":5,"excluded":[],"path":[5,4,3],"reflectionPath":[],"kind":"compare","notice":"先看D1，有 4 个合法灯位。哪个还能兼顾 F2、F3？","reason":"F1 能补到其他候选能补的所有缺口，还独自兼顾了 F2、F3。","reveal":"放在 F1。","gains":[4,4,7,4]},{"order":4,"tier":"D","target":16,"targetCoord":"A3","place":{"index":56,"coord":"A8","row":8,"col":1,"type":"A","dir":null},"candidates":5,"candidateIndices":[24,32,40,48,56],"need":1,"remaining":4,"excluded":[16,17,18],"path":[56,48,40,32,24,16],"reflectionPath":[],"kind":"compare","notice":"先看A3，有 5 个合法灯位。哪个还能兼顾 B8、C8？","reason":"A8 能补到其他候选能补的所有缺口，还独自兼顾了 B8、C8。","reveal":"放在 A8。","gains":[5,5,5,5,8]},{"order":5,"tier":"D","target":42,"targetCoord":"C6","place":{"index":50,"coord":"C7","row":7,"col":3,"type":"A","dir":null},"candidates":3,"candidateIndices":[42,50,58],"need":1,"remaining":3,"excluded":[],"path":[50,42],"reflectionPath":[],"kind":"compare","notice":"先看C6，有 3 个合法灯位。哪个还能兼顾 D7、E7？","reason":"C7 能补到其他候选能补的所有缺口，还独自兼顾了 D7、E7。","reveal":"放在 C7。","gains":[2,5,2]},{"order":6,"tier":"D","target":44,"targetCoord":"E6","place":{"index":36,"coord":"E5","row":5,"col":5,"type":"A","dir":null},"candidates":5,"candidateIndices":[28,36,44,52,61],"need":1,"remaining":2,"excluded":[],"path":[36,44],"reflectionPath":[36,44,52,60,61],"kind":"compare","notice":"先看E6，有 5 个合法灯位。哪个还能兼顾 D5、G5？","reason":"E5 能补到其他候选能补的所有缺口，还独自兼顾了 D5、G5。 光会经 E8 转向 F8。","reveal":"放在 E5。","gains":[3,6,3,3,3]},{"order":7,"tier":"T4","target":46,"targetCoord":"G6","place":{"index":47,"coord":"H6","row":6,"col":8,"type":"A","dir":null},"candidates":4,"candidateIndices":[30,38,46,47],"need":1,"remaining":1,"excluded":[],"path":[47,46],"reflectionPath":[],"kind":"compare","notice":"只剩一盏。哪些位置能同时补到 G6、H6、H7？","reason":"从 H6 发光，能一次补齐余下 3 个目标。","reveal":"放在 H6。","gains":[1,1,2,3]}]},{"rows":["###.#..##",".......#.","./.#.....",".....#...","..##..#..","#...#.##.","#N#...#..","##.#.###.","##......#"],"k":9,"sol":[12,62,74,58,46,41,27,25,6],"hints":[{"order":1,"tier":"D","target":3,"targetCoord":"D1","place":{"index":12,"coord":"D2","row":2,"col":4,"type":"A","dir":null},"candidates":2,"candidateIndices":[3,12],"need":1,"remaining":9,"excluded":[],"path":[12,3],"reflectionPath":[],"kind":"compare","notice":"先看D1，有 2 个合法灯位。哪个还能兼顾 A2、B2？","reason":"D2 能补到其他候选能补的所有缺口，还独自兼顾了 A2、B2。","reveal":"放在 D2。","gains":[2,8]},{"order":2,"tier":"D","target":61,"targetCoord":"H7","place":{"index":62,"coord":"I7","row":7,"col":9,"type":"A","dir":null},"candidates":2,"candidateIndices":[61,62],"need":1,"remaining":8,"excluded":[],"path":[62,61],"reflectionPath":[],"kind":"compare","notice":"先看H7，有 2 个合法灯位。哪个还能兼顾 I2、I3？","reason":"I7 能补到其他候选能补的所有缺口，还独自兼顾了 I2、I3。","reveal":"放在 I7。","gains":[2,8]},{"order":3,"tier":"D","target":65,"targetCoord":"C8","place":{"index":74,"coord":"C9","row":9,"col":3,"type":"A","dir":null},"candidates":2,"candidateIndices":[65,74],"need":1,"remaining":7,"excluded":[],"path":[74,65],"reflectionPath":[],"kind":"compare","notice":"先看C8，有 2 个合法灯位。哪个还能兼顾 D9、E9？","reason":"C9 能补到其他候选能补的所有缺口，还独自兼顾了 D9、E9。","reveal":"放在 C9。","gains":[2,7]},{"order":4,"tier":"D","target":67,"targetCoord":"E8","place":{"index":58,"coord":"E7","row":7,"col":5,"type":"A","dir":null},"candidates":3,"candidateIndices":[58,67,76],"need":1,"remaining":6,"excluded":[],"path":[58,67],"reflectionPath":[],"kind":"compare","notice":"先看E8，有 3 个合法灯位。哪个还能兼顾 D7、F7？","reason":"E7 能补到其他候选能补的所有缺口，还独自兼顾了 D7、F7。","reveal":"放在 E7。","gains":[4,2,2]},{"order":5,"tier":"D","target":47,"targetCoord":"C6","place":{"index":46,"coord":"B6","row":6,"col":2,"type":"A","dir":null},"candidates":3,"candidateIndices":[46,47,48],"need":1,"remaining":5,"excluded":[],"path":[46,47],"reflectionPath":[46,37,28,19,20],"kind":"compare","notice":"先看C6，有 3 个合法灯位。哪个还能兼顾 C3、B4？","reason":"B6 能补到其他候选能补的所有缺口，还独自兼顾了 C3、B4。 光会经 B3 转向 C3。","reveal":"放在 B6。","gains":[7,3,3]},{"order":6,"tier":"D","target":50,"targetCoord":"F6","place":{"index":41,"coord":"F5","row":5,"col":6,"type":"A","dir":null},"candidates":3,"candidateIndices":[41,50,59],"need":1,"remaining":4,"excluded":[],"path":[41,50],"reflectionPath":[],"kind":"compare","notice":"先看F6，有 3 个合法灯位。哪个还能兼顾 E5？","reason":"F5 能补到其他候选能补的所有缺口，还独自兼顾了 E5。","reveal":"放在 F5。","gains":[3,2,2]},{"order":7,"tier":"D","target":18,"targetCoord":"A3","place":{"index":27,"coord":"A4","row":4,"col":1,"type":"A","dir":null},"candidates":5,"candidateIndices":[9,10,18,27,36],"need":1,"remaining":3,"excluded":[],"path":[27,18],"reflectionPath":[],"kind":"compare","notice":"先看A3，有 5 个合法灯位。哪个还能兼顾 C4、D4？","reason":"A4 能补到其他候选能补的所有缺口，还独自兼顾了 C4、D4。","reveal":"放在 A4。","gains":[3,1,3,6,3]},{"order":8,"tier":"T5","target":43,"targetCoord":"H5","place":{"index":25,"coord":"H3","row":3,"col":8,"type":"A","dir":null},"candidates":4,"candidateIndices":[25,34,43,44],"need":1,"remaining":2,"excluded":[],"path":[25,34,43],"reflectionPath":[],"kind":"compare","notice":"还剩 2 盏灯，先看H5。比较候选放下后，余下的灯够用吗？","reason":"试放 H4，余下 1 盏无法同时满足所有目标。用 H3 可补到 6 个目标，并能在预算内收尾。","reveal":"放在 H3。","gains":[6,4,3,1]},{"order":9,"tier":"T4","target":5,"targetCoord":"F1","place":{"index":6,"coord":"G1","row":1,"col":7,"type":"A","dir":null},"candidates":4,"candidateIndices":[5,6,14,23],"need":1,"remaining":1,"excluded":[],"path":[6,5],"reflectionPath":[],"kind":"compare","notice":"只剩一盏。哪些位置能同时补到 F1、G1、G4？","reason":"从 G1 发光，能一次补齐余下 3 个目标。","reveal":"放在 G1。","gains":[2,3,1,1]}]},{"rows":["...##..#.",".#....#..",".#..#....","..\\......","...#...#.","...#...#.","#.#...##.","#..####..","###......"],"k":9,"sol":[5,64,58,27,2,12,24,17,79],"hints":[{"order":1,"tier":"D","target":6,"targetCoord":"G1","place":{"index":5,"coord":"F1","row":1,"col":6,"type":"A","dir":null},"candidates":2,"candidateIndices":[5,6],"need":1,"remaining":9,"excluded":[],"path":[5,6],"reflectionPath":[],"kind":"compare","notice":"先看G1，有 2 个合法灯位。哪个还能兼顾 F2、F3？","reason":"F1 能补到其他候选能补的所有缺口，还独自兼顾了 F2、F3。","reveal":"放在 F1。","gains":[8,2]},{"order":2,"tier":"D","target":65,"targetCoord":"C8","place":{"index":64,"coord":"B8","row":8,"col":2,"type":"A","dir":null},"candidates":2,"candidateIndices":[64,65],"need":1,"remaining":8,"excluded":[],"path":[64,65],"reflectionPath":[],"kind":"compare","notice":"先看C8，有 2 个合法灯位。哪个还能兼顾 B4、B5？","reason":"B8 能补到其他候选能补的所有缺口，还独自兼顾了 B4、B5。","reveal":"放在 B8。","gains":[6,2]},{"order":3,"tier":"D","target":57,"targetCoord":"D7","place":{"index":58,"coord":"E7","row":7,"col":5,"type":"A","dir":null},"candidates":3,"candidateIndices":[57,58,59],"need":1,"remaining":7,"excluded":[],"path":[58,57],"reflectionPath":[],"kind":"compare","notice":"先看D7，有 3 个合法灯位。哪个还能兼顾 E4、E5？","reason":"E7 能补到其他候选能补的所有缺口，还独自兼顾了 E4、E5。","reveal":"放在 E7。","gains":[2,5,2]},{"order":4,"tier":"D","target":38,"targetCoord":"C5","place":{"index":27,"coord":"A4","row":4,"col":1,"type":"A","dir":null},"candidates":6,"candidateIndices":[27,28,36,37,38,47],"need":1,"remaining":6,"excluded":[],"path":[27,28,29,38],"reflectionPath":[27,28,29,38,47],"kind":"compare","notice":"先看C5，有 6 个合法灯位。哪个还能兼顾 A1、A2、A3？","reason":"A4 能补到其他候选能补的所有缺口，这一步共补到 8 个目标。 光会经 C4 转向 C6。","reveal":"放在 A4。","gains":[8,3,7,2,4,4]},{"order":5,"tier":"D","target":1,"targetCoord":"B1","place":{"index":2,"coord":"C1","row":1,"col":3,"type":"A","dir":null},"candidates":3,"candidateIndices":[0,1,2],"need":1,"remaining":5,"excluded":[],"path":[2,1],"reflectionPath":[2,11,20,29,30,31,32,33,34,35],"kind":"compare","notice":"先看B1，有 3 个合法灯位。哪个还能兼顾 C2、C3？","reason":"C1 能补到其他候选能补的所有缺口，还独自兼顾了 C2、C3。 光会经 C4 转向 I4。","reveal":"放在 C1。","gains":[2,2,8]},{"order":6,"tier":"D","target":13,"targetCoord":"E2","place":{"index":12,"coord":"D2","row":2,"col":4,"type":"A","dir":null},"candidates":4,"candidateIndices":[11,12,13,14],"need":1,"remaining":4,"excluded":[],"path":[12,13],"reflectionPath":[],"kind":"compare","notice":"先看E2，有 4 个合法灯位。哪个还能兼顾 D3？","reason":"D2 能补到其他候选能补的所有缺口，还独自兼顾了 D3。","reveal":"放在 D2。","gains":[2,3,2,2]},{"order":7,"tier":"D","target":42,"targetCoord":"G5","place":{"index":24,"coord":"G3","row":3,"col":7,"type":"A","dir":null},"candidates":6,"candidateIndices":[24,33,40,41,42,51],"need":1,"remaining":3,"excluded":[],"path":[24,33,42],"reflectionPath":[],"kind":"compare","notice":"先看G5，有 6 个合法灯位。哪个还能兼顾 H3、I3？","reason":"G3 能补到其他候选能补的所有缺口，还独自兼顾了 H3、I3。","reveal":"放在 G3。","gains":[5,3,1,1,3,3]},{"order":8,"tier":"D","target":16,"targetCoord":"H2","place":{"index":17,"coord":"I2","row":2,"col":9,"type":"A","dir":null},"candidates":4,"candidateIndices":[16,17,25,34],"need":1,"remaining":2,"excluded":[],"path":[17,16],"reflectionPath":[],"kind":"compare","notice":"先看H2，有 4 个合法灯位。哪个还能兼顾 I1、I5？","reason":"I2 能补到其他候选能补的所有缺口，还独自兼顾了 I1、I5。","reveal":"放在 I2。","gains":[2,8,1,1]},{"order":9,"tier":"T4","target":70,"targetCoord":"H8","place":{"index":79,"coord":"H9","row":9,"col":8,"type":"A","dir":null},"candidates":3,"candidateIndices":[70,71,79],"need":1,"remaining":1,"excluded":[],"path":[79,70],"reflectionPath":[],"kind":"compare","notice":"只剩一盏。哪些位置能同时补到 H8、D9、E9？","reason":"从 H9 发光，能一次补齐余下 6 个目标。","reveal":"放在 H9。","gains":[2,1,6]}]},{"rows":[".#.......",".#.#..#..","......#.D","#..#.D...",".###.##.#","../...#..",".........",".#.#.#...","..######."],"k":9,"sol":[72,55,18,29,49,5,25,35,71],"hints":[{"order":1,"tier":"D","target":73,"targetCoord":"B9","place":{"index":72,"coord":"A9","row":9,"col":1,"type":"A","dir":null},"candidates":2,"candidateIndices":[72,73],"need":1,"remaining":9,"excluded":[],"path":[72,73],"reflectionPath":[],"kind":"compare","notice":"先看B9，有 2 个合法灯位。哪个还能兼顾 A5、A6？","reason":"A9 能补到其他候选能补的所有缺口，还独自兼顾了 A5、A6。","reveal":"放在 A9。","gains":[6,2]},{"order":2,"tier":"D","target":46,"targetCoord":"B6","place":{"index":55,"coord":"B7","row":7,"col":2,"type":"A","dir":null},"candidates":3,"candidateIndices":[45,46,55],"need":1,"remaining":8,"excluded":[],"path":[55,46],"reflectionPath":[],"kind":"compare","notice":"先看B6，有 3 个合法灯位。哪个还能兼顾 C7、D7？","reason":"B7 能补到其他候选能补的所有缺口，还独自兼顾了 C7、D7。","reveal":"放在 B7。","gains":[1,2,9]},{"order":3,"tier":"D","target":0,"targetCoord":"A1","place":{"index":18,"coord":"A3","row":3,"col":1,"type":"A","dir":null},"candidates":3,"candidateIndices":[0,9,18],"need":1,"remaining":7,"excluded":[],"path":[18,9,0],"reflectionPath":[],"kind":"compare","notice":"先看A1，有 3 个合法灯位。哪个还能兼顾 B3、C3？","reason":"A3 能补到其他候选能补的所有缺口，还独自兼顾了 B3、C3。","reveal":"放在 A3。","gains":[3,3,8]},{"order":4,"tier":"D","target":28,"targetCoord":"B4","place":{"index":29,"coord":"C4","row":4,"col":3,"type":"A","dir":null},"candidates":3,"candidateIndices":[19,28,29],"need":1,"remaining":6,"excluded":[],"path":[29,28],"reflectionPath":[],"kind":"compare","notice":"先看B4，有 3 个合法灯位。哪个还能兼顾 C1、C2？","reason":"C4 能补到其他候选能补的所有缺口，还独自兼顾了 C1、C2。","reveal":"放在 C4。","gains":[1,2,4]},{"order":5,"tier":"D","target":65,"targetCoord":"C8","place":{"index":49,"coord":"E6","row":6,"col":5,"type":"A","dir":null},"candidates":5,"candidateIndices":[48,49,50,56,65],"need":1,"remaining":5,"excluded":[],"path":[49,48,47,56,65],"reflectionPath":[49,48,47,56,65],"kind":"compare","notice":"先看C8，有 5 个合法灯位。哪个还能兼顾 E1、E2？","reason":"E6 能补到其他候选能补的所有缺口，还独自兼顾了 E1、E2。 光会经 C6 转向 C8。","reveal":"放在 E6。","gains":[4,9,4,4,4]},{"order":6,"tier":"D","target":14,"targetCoord":"F2","place":{"index":5,"coord":"F1","row":1,"col":6,"type":"A","dir":null},"candidates":4,"candidateIndices":[5,13,14,23],"need":1,"remaining":4,"excluded":[],"path":[5,14],"reflectionPath":[],"kind":"compare","notice":"先看F2，有 4 个合法灯位。哪个还能兼顾 D1、G1？","reason":"F1 能补到其他候选能补的所有缺口，还独自兼顾了 D1、G1。","reveal":"放在 F1。","gains":[7,1,3,3]},{"order":7,"tier":"T5","target":26,"targetCoord":"I3","place":{"index":25,"coord":"H3","row":3,"col":8,"type":"A","dir":null},"candidates":4,"candidateIndices":[8,17,25,35],"need":2,"remaining":3,"excluded":[],"path":[25,26],"reflectionPath":[],"kind":"compare","notice":"还剩 3 盏灯，先看双照格 I3。比较候选放下后，余下的灯够用吗？","reason":"试放 I1，余下 2 盏无法同时满足所有目标。用 H3 可补到 7 个目标，并能在预算内收尾。","reveal":"放在 H3。","gains":[3,4,7,6]},{"order":8,"tier":"D","target":26,"targetCoord":"I3","place":{"index":35,"coord":"I4","row":4,"col":9,"type":"A","dir":null},"candidates":3,"candidateIndices":[8,17,35],"need":1,"remaining":2,"excluded":[],"path":[35,26],"reflectionPath":[],"kind":"compare","notice":"先看双照格 I3，有 3 个合法灯位。哪个还能兼顾 F4、G4？","reason":"I4 能补到其他候选能补的所有缺口，还独自兼顾了 F4、G4。","reveal":"放在 I4。","gains":[3,3,5]},{"order":9,"tier":"T4","target":69,"targetCoord":"G8","place":{"index":71,"coord":"I8","row":8,"col":9,"type":"A","dir":null},"candidates":4,"candidateIndices":[60,69,70,71],"need":1,"remaining":1,"excluded":[],"path":[71,70,69],"reflectionPath":[],"kind":"compare","notice":"只剩一盏。哪些位置能同时补到 I6、G8、I8？","reason":"从 I8 发光，能一次补齐余下 4 个目标。","reveal":"放在 I8。","gains":[1,2,2,4]}]}]};let ix=0
+$('title').textContent=plan.planName
+$('choose').innerHTML=plan.levels.map((x,i)=>'<option value="'+i+'">第 '+(i+1)+' 关</option>').join('')
+function renderPlay(){$('play').innerHTML=playMarkup(true)}
+function start(i){ix=i;$('choose').value=i;$('pos').textContent=(i+1)+' / '+plan.levels.length;$('prev').disabled=i===0;$('next').disabled=i===plan.levels.length-1;resetPlay(plan.levels[i]);renderPlay()}
+let run=null,trace=null,startTime=0,paused=0,lastHidden=0
+const origStart=start,origMove=move,origPut=put
+function beginTest(){
+ if(run||!confirm('将重置当前棋盘。从现在起，在此页面记录各关的操作次数、提示、结果与前台用时和自愿填写的难度、趣味评分，不采集身份信息。记录不会上传，结束时可自行下载文件。开始吗？'))return
+ run={format:'fiu-test-v1',batch:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10),entries:[]}
+ start(ix)
+}
+function endAttempt(result){
+ if(!trace)return
+ trace.result=result;trace.sec=Math.round(Math.max(0,(document.hidden&&lastHidden?lastHidden:performance.now())-startTime-paused)/100)/10
+ run.entries.push(trace);trace=null;meterUI()
+}
+function newAttempt(){
+ if(!run)return
+ trace={rows:plan.levels[ix].rows,order:ix+1,puts:0,undo:0,hint:0,shown:0}
+ paused=0;lastHidden=0;startTime=performance.now();meterUI()
+}
+function vote(k,n){
+ let v=run?.entries.at(-1);if(!v||trace)return
+ v[k]=v[k]===n?0:n;meterUI()
+}
+function askRating(){
+ let v=run?.entries.at(-1)
+ if(!v||trace)return ''
+ let row=(key,left,right)=>'<div class="votes"><small>'+left+'</small>'+[1,2,3,4,5].map(i=>'<button class="small '+(v[key]===i?'selected':'')+'" onclick="vote(\''+key+'\','+i+')">'+i+'</button>').join('')+'<small>'+right+'</small></div>'
+ return '<div class="wide"><small>本关感受 · 可跳过</small>'+row('hardness','很容易','很难')+row('enjoy','无聊','有趣')+'</div>'
+}
+function meterUI(){
+ $('meter').innerHTML=run?askRating()+'<span class="muted">已记 '+run.entries.length+' 局'+(trace?' · 本局进行中':' · 本局结束')+'</span><button class="small" onclick="endTest()">结束并下载记录</button>':'<small>记录仅在本页，不会自动上传</small><button class="small" onclick="beginTest()">开始记录试玩</button>'
+}
+document.addEventListener('visibilitychange',()=>{
+ if(!trace)return
+ if(document.hidden)lastHidden=performance.now()
+ else if(lastHidden){paused+=performance.now()-lastHidden;lastHidden=0}
+})
+function endTest(){
+ if(!run)return
+ endAttempt('leave')
+ let a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(run)],{type:'application/json'}))
+ a.href=url;a.download='FillItUp_试玩记录_'+run.batch+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000)
+ run=null;meterUI()
+}
+start=function(i){endAttempt('leave');origStart(i);newAttempt()}
+put=function(i){
+ let before=playing.p.length;origPut(i)
+ if(trace){
+  if(before>playing.p.length)trace.undo++
+  if(before<playing.p.length)trace.puts++
+  if(E.light(playing.B,playing.p).ok)endAttempt('win')
+ }
+}
+move=function(a){
+ if(trace){
+  if(a==='hint')trace.hint++
+  if(a==='undo'&&playing.p.length)trace.undo++
+  if(a==='solve'){trace.shown=1;endAttempt('answer')}
+  if(a==='reset')endAttempt('restart')
+ }
+ origMove(a)
+ if(a==='reset')newAttempt()
+}
+meterUI()
+
+
+start(0)
+</script></body></html>
