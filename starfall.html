@@ -878,7 +878,7 @@ function resetProgress(){
  if(!isolated){
   try{
    localStorage.setItem(key,JSON.stringify({at:0,done:[],zh:ch,muted:mute}));
-   for(const old of ['starfall.dev.1','starfall.journey.1'])localStorage.removeItem(old);
+   for(const old of ['starfall.play.1','starfall.dev.1','starfall.journey.1'])localStorage.removeItem(old);
   }catch{persisted=false}
  }
  const url=new URL(location.href);
@@ -934,21 +934,13 @@ $('go').onclick=()=>{hideEnd();if(finalWin||idx===49)menu();else travel(idx+1)};
 
 
 
-const key='starfall.play.1';
+const key='starfall.play.2';
 function readProgress(){
- function read(k){
-  try{
-   const data=JSON.parse(localStorage.getItem(k));
-   return data&&Number.isInteger(data.at)&&data.at>=0&&data.at<levels.length?data:null;
-  }catch{return null}
- }
- const currentSave=read(key);
- if(currentSave)return currentSave;
- // Keep both original saves intact. Prefer progress from the main link over testing.
- const journey=read('starfall.journey.1'),dev=read('starfall.dev.1');
- const played=s=>s&&(s.at>0||s.done?.length||s.boards?.[0]?.length||s.taught?.[0]);
- const old=played(journey)?journey:dev||journey;
- return {...old,zh:false,uu:false,uh:false};
+ try{
+  const data=JSON.parse(localStorage.getItem(key));
+  if(data&&Number.isInteger(data.at)&&data.at>=0&&data.at<levels.length)return data;
+ }catch{}
+ return {};
 }
 let current={},saved={},lastFocus,selection=0,wonTimer=0;
 if(!isolated)saved=readProgress();
