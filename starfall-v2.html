@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Starfall · Developer Edition</title><meta name="description" content="Place stars to light up the night sky across 50 puzzles in five chapters.">
+<style>
+*{box-sizing:border-box;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none}
+body{background:#0d1030;display:grid;place-items:center;height:100dvh;margin:0;font-family:'Trebuchet MS',Arial,sans-serif;font-weight:700;color:#fff}
+main{isolation:isolate;position:relative;width:min(100vw,58dvh,560px);height:min(100dvh,1150px);overflow:hidden;container-type:size;background:radial-gradient(ellipse 90% 32% at 58% 94%,#ffdb95 0,#ff9e9e 31%,#e984bd70 66%,transparent 99%),linear-gradient(#15174a 0%,#20306c 24%,#293880 52%,#7150b6 75%,#ffafb0);box-shadow:0 0 80px #05062970}
+svg{display:block;width:100%;height:100%;pointer-events:none;overflow:visible}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;transition:scale .12s}
+button:active{scale:.94}button:focus-visible{outline:2px solid #ffe9ac}
+#sky{position:absolute;inset:0;z-index:-2;pointer-events:none}
+#sky svg{position:absolute;left:0}
+#head{position:absolute;left:5cqw;right:5cqw;top:max(env(safe-area-inset-top),4.8cqh);display:flex;align-items:center;justify-content:space-between}
+.round{width:10.9cqw;aspect-ratio:1;border-radius:50%;background:#6776d040;border:1.5px solid #a0adff54;padding:2.5cqw;box-shadow:inset 0 2px 1px #fff1,0 3px 1px #0d164157}
+#pick{flex-direction:column;gap:1cqw;font-size:7.7cqw;letter-spacing:-.22cqw;text-shadow:0 .7cqw #0c195f;font-weight:1000;font-family:'Arial Rounded MT Bold','Arial Black',Arial,sans-serif;-webkit-text-stroke:.03cqw;line-height:1.07}
+#board{position:absolute;top:46.9%;left:50%;translate:-50% -50%;width:91cqw;aspect-ratio:1;}
+#tray{position:absolute;bottom:calc(100% + 4.1cqh);left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:.85cqw;padding:1.35cqw 3cqw 1.9cqw;border-radius:7cqw;background:#0c154f99;box-shadow:inset 0 2px 4px #080d3f91,0 1.5px #b6ccff4d}
+#tray svg{width:min(7.85cqw,calc(76cqw / var(--k)));height:auto;aspect-ratio:1;filter:drop-shadow(0 2px 1px #10164366)}
+#tray .stock{animation:pop .28s ease-out}
+#pad{position:absolute;inset:0;filter:drop-shadow(0 2cqw 2.2cqw #18134d63)}
+#pad button{position:absolute;border-radius:17%}
+#pad button:active{background:#fff3}
+#caption{position:absolute;top:calc(100% + 3.7cqh);width:106%;left:-3%;font-size:4.15cqw;text-align:center;letter-spacing:-.11cqw;text-shadow:0 2px 2px #26165d6e;line-height:1.25;display:flex;align-items:center;justify-content:center;gap:1.6cqw;color:#f4f5ff}
+#caption svg{width:6.7cqw;height:6.7cqw;flex-shrink:0}
+#caption.err{color:#fff1d7}
+#actions{position:absolute;bottom:14.8%;display:flex;align-items:center;justify-content:center;width:100%;gap:4.2cqw}
+.action{border-radius:9cqw;gap:1.55cqw;height:13.3cqw;min-height:41px;width:32.5cqw;font-size:4.75cqw;letter-spacing:-.13cqw;font-family:'Arial Rounded MT Bold','Trebuchet MS',Arial,sans-serif;font-weight:900;-webkit-text-stroke:.08cqw;background:linear-gradient(#8786f8,#6561d7);box-shadow:inset 0 .63cqw .3cqw #ffffff69,inset 0 0 0 .43cqw #a4a4ff,0 1.2cqw #433c9f,0 2cqw 2cqw #2a165b41;text-shadow:0 2px #3225865c}
+button.action:active{transform:translateY(2px)}.action svg{width:6.45cqw;height:6.45cqw}
+.gold{color:#693815;background:linear-gradient(#fff19d,#ffbf43);box-shadow:inset 0 .68cqw .3cqw #fffad6,inset 0 0 0 .43cqw #ffe18a,0 1.2cqw #ce6c25,0 2cqw 2cqw #53265550;text-shadow:0 1px #ffefab}
+#next{display:none;width:48cqw}main.won #next{display:flex}main.won #undo,main.won #hint{display:none}
+#modal{position:absolute;inset:0;display:grid;place-items:center;background:#0b0e3ab8;backdrop-filter:blur(8px);z-index:9}
+#modal[hidden]{display:none}
+#panel{width:89%;padding:5cqw;background:linear-gradient(#454895,#242960);border-radius:6cqw;box-shadow:inset 0 2px #a9beff7a,0 6px #121548;font-size:5cqw}
+#panel header{display:flex;align-items:center;justify-content:space-between;margin-bottom:3cqw}
+#levels{display:grid;grid-template-columns:repeat(5,1fr);gap:1.5cqw}
+#levels button{height:9.4cqw;border-radius:3cqw;background:#8186ed57;font-size:4.3cqw}
+#levels button.sel{background:#ffdb72;color:#642c18}
+#levels button.clear{box-shadow:inset 0 -3px #69ffe9}
+#panel footer{display:flex;justify-content:space-between;font-size:3.7cqw;margin-top:4cqw;color:#fff1bc}
+.fresh{animation:appear .34s both;transform-box:fill-box;transform-origin:center}
+@keyframes appear{0%{opacity:0;transform:scale(.87)}50%{opacity:1;transform:scale(1.035)}100%{opacity:1;transform:scale(1)}}
+@keyframes pop{0%{scale:.5}60%{scale:1.16}100%{scale:1}}
+@keyframes twinkle{50%{opacity:.24}}
+@keyframes pulse{50%{opacity:.22}}
+@keyframes shake{30%{transform:translate(-4px)}65%{transform:translate(4px)}}
+@keyframes enter{from{opacity:.2;scale:.92}}
+#pad.enter{animation:enter .35s}
+@container (aspect-ratio > 51/100){#actions{bottom:12.4%}#tray{bottom:calc(100% + 2.65cqh)}#caption{top:calc(100% + 2.6cqh)}#head{top:3.6%}}
+@keyframes gleam{0%,100%{opacity:0;transform:scale(.18) rotate(-30deg)}35%{opacity:1;transform:scale(1.07) rotate(0)}}
+.gleam{animation:gleam .76s both;transform-origin:0 0}
+@media(prefers-reduced-motion:reduce){*{animation-duration:0s!important}}
+body{font-family:'Trebuchet MS','Microsoft YaHei',Arial,sans-serif;background:radial-gradient(ellipse at 50% 65%,var(--aura,#3e458e),#11132e 84%)}
+main{--accent:#66ffde;--btn:#5d66cb}
+main[data-land="1"]{background:linear-gradient(#081e4d,#123e77 33%,#20578b 62%,#238aa6 76%,#baf6ff)}
+main[data-land="2"]{background:radial-gradient(ellipse at 52% 90%,#75b951,transparent 28%),linear-gradient(#032631,#074448 36%,#09383b 61%,#126254 79%,#164f43)}
+main[data-land="3"]{background:linear-gradient(#273479,#23235d 39%,#20184a 61%,#51256e 82%,#131242)}
+main[data-land="4"]{background:radial-gradient(ellipse at 56% 99%,#fff9c9,#ffa691 18%,transparent 40%),linear-gradient(#4e388e,#7453a7 37%,#7757b1 59%,#a96595 80%,#ffc4ac)}
+#head{top:max(env(safe-area-inset-top),3.6cqh)}
+#pick{font-size:6.9cqw;font-family:inherit;text-shadow:0 3px 0 #0a0a3844;letter-spacing:-.12cqw}
+#world{position:absolute;top:9.3%;left:50%;transform:translateX(-50%);font-size:3.6cqw;letter-spacing:.24cqw;color:#f5f6ff;white-space:nowrap;text-shadow:0 2px 4px #12133370;padding:.3cqw 3cqw}
+#pips{display:flex;justify-content:center;gap:1.1cqw;position:absolute;width:100%;top:13.4%;height:1cqw}
+#pips i{width:2.25cqw;height:.95cqw;border-radius:2cqw;background:#d1e4ff54}
+#pips i.done{background:var(--accent)}#pips i.now{width:4.1cqw;background:#ffdf80;box-shadow:0 0 6px #ffe57a70}
+#board{top:48.4%}
+#tray{bottom:calc(100% + 3.25cqh);background:#060e36a6}
+#caption{font-weight:700;letter-spacing:.01cqw;font-size:3.96cqw;top:calc(100% + 3.4cqh);text-shadow:0 1px 4px #0d143897}
+#caption.err{color:#fff6de}
+#actions{bottom:14.5%}
+main:not([data-land="0"]) #undo{background:linear-gradient(#ffffff38,transparent),var(--btn);box-shadow:inset 0 .55cqw .25cqw #ffffff80,inset 0 0 0 .42cqw #d0ecfe66,0 1.2cqw #08113d85,0 2cqw 2cqw #0002}
+.action{font-family:inherit;letter-spacing:.08cqw;font-size:4.55cqw}
+#next{width:auto;padding:0 7cqw;min-width:42cqw}
+#undo:disabled{cursor:default;filter:saturate(.55)}
+#burst{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#burst b{position:absolute;top:48%;left:49%;width:3.5cqw;height:4.5cqw;animation:firework 1.35s both}
+@keyframes firework{0%{opacity:0;transform:scale(.1)}26%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.5) rotate(90deg)}}
+@keyframes float{from{translate:0 0;opacity:.75}to{translate:0 -7px;opacity:1}}
+#panel{width:90%;padding:5cqw 5.2cqw 4cqw;background:linear-gradient(158deg,#353568,#171c45);border:1px solid #aca9ff66;max-height:94cqh;overflow:auto}
+#panel header{gap:2cqw;justify-content:start;margin-bottom:3cqw}
+#total{font-size:3.7cqw;margin-right:auto}
+#panelTitle{font-size:5.4cqw}
+#close{font-size:5cqw;width:9cqw}
+#chapters{display:grid;gap:1.6cqw}
+#chapters button{gap:3cqw;justify-content:start;border-radius:3.6cqw;padding:2cqw 3.2cqw;background:#a5acfe12;min-height:11cqw;box-shadow:inset 0 0 0 1px #fff1;text-align:left}
+#chapters button.chosen{background:linear-gradient(110deg,var(--night),#42407973);box-shadow:inset 0 0 0 1.5px var(--sw)}
+#chapters strong{color:var(--sw);font:900 4cqw Arial}
+#chapters span{font-size:3.75cqw}#chapters small{font-size:3.1cqw;color:#dbdff7;margin-left:auto}
+#levels{margin:4.2cqw 0;gap:2cqw}
+#levels button{height:10cqw;font-size:4cqw}
+#levels button.clear{box-shadow:inset 0 -3px var(--accent);background-color:#407170}
+#levels button.sel{background-color:#ffe489;color:#612b19}
+#resume,#back{font-size:4.1cqw;background:#ffdb76;color:#552820;border-radius:7cqw;width:100%;padding:3cqw}
+#panel footer{margin-top:3cqw}#panel footer button{font-size:3.55cqw;padding:2cqw 1cqw}
+#guide div{display:flex;align-items:center;gap:3cqw;font-size:3.65cqw;line-height:1.55;font-weight:500;padding:2.4cqw 0}
+#guide svg{width:11cqw;height:11cqw;flex:none}
+#back{margin-top:4cqw}
+@container (aspect-ratio > 50/100){#head{top:2.7cqh}#world{top:8.7cqh}#pips{top:12.75cqh}#actions{bottom:10.3%}#tray{bottom:calc(100% + 2.25cqh)}#caption{top:calc(100% + 2.6cqh)}}
+@container (aspect-ratio > 55/100){#head{top:1.85cqh}#world{top:8cqh}#pips{top:12cqh}#tray{bottom:calc(100% + 1.85cqh)}#actions{bottom:8.3%}#caption{font-size:3.83cqw;top:calc(100% + 2.2cqh)}#board{width:89cqw}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:0s!important}}
+
+#play{display:contents}
+#actions{gap:3.6cqw}
+#actions .action:not(#next){width:36cqw;gap:1.35cqw;font-size:4.3cqw}
+#actions .action strong{display:grid;place-items:center;background:#241d6760;border-radius:4cqw;min-width:6.5cqw;height:6.5cqw;padding:0 .7cqw;font:900 3.85cqw/1 Arial;text-shadow:none;color:#fff;box-shadow:inset 0 1px 2px #120d2820}
+#actions .gold strong{background:#a5541d;color:#fff5cf}
+#hint:disabled{filter:saturate(.45);cursor:default}
+#undo:disabled strong,#hint:disabled strong{opacity:.85}
+main.pending #next{visibility:hidden}
+#pad button[data-cloud]{cursor:help}
+#result[hidden],#dev[hidden]{display:none}
+#result{position:absolute;z-index:15;inset:0;display:grid;place-items:center;background:linear-gradient(#060c2b75,#0d093d96);backdrop-filter:blur(4px);animation:veil .26s both}
+#card{position:relative;text-align:center;isolation:isolate;width:82cqw;margin-top:10cqw;border-radius:7cqw;border:1.5px solid #c4cfffaa;background:radial-gradient(ellipse at 50% -10%,var(--btn),transparent 65%),linear-gradient(#34386c,#191b48 88%);box-shadow:inset 0 .7cqw #ffffff1f,0 1.7cqw #121437,0 5cqw 16cqw #0506226b;padding:16cqw 6.6cqw 5cqw;animation:reveal .41s cubic-bezier(.19,.96,.4,1.2) both}
+#medal{position:absolute;width:76cqw;left:50%;transform:translateX(-50%);top:-29.5cqw;pointer-events:none}
+.medalStar{animation:float 1.65s ease-in-out infinite alternate}
+#closing{color:#d8e4ff;font-size:3.65cqw;letter-spacing:.14cqw;font-weight:600}
+#victory{font-size:8.5cqw;line-height:1.2;margin:1.9cqw 0 4.8cqw;font-weight:1000;color:#fff8d4;text-shadow:0 .84cqw #1c195a;letter-spacing:.14cqw}
+#score{border-radius:4cqw;background:#0c103557;box-shadow:inset 0 2px 2px #040c242e,0 1px 1px #fff2;padding:3.3cqw 4cqw}
+#countLine,#lights,#under,#dev div{display:flex;justify-content:space-between;align-items:center}
+#countLine{font-size:3.55cqw;color:#e7e9ff}#countValue{color:var(--accent);font-weight:800}
+#lights{gap:1cqw;margin-top:2.5cqw}#lights i{border-radius:2cqw;background:#6b79bd53;height:2cqw;flex:1;box-shadow:inset 0 1px 1px #14143d55}
+#lights .lit{background:var(--accent);box-shadow:inset 0 1px 1px #fff7,0 0 1.8cqw #ffffff16}
+#bonus{display:flex;align-items:center;justify-content:center;gap:1.2cqw;margin:4cqw 0;color:#e2e6ff;font-size:3.46cqw;min-height:6cqw}
+#bonus svg{width:5cqw;height:5cqw;background:#ffde84;padding:.3cqw;border-radius:50%}
+#bonus.earned{color:#ffe683;font-size:4cqw}
+#go{width:100%;font-size:5cqw}
+#under{justify-content:space-evenly;margin-top:4.7cqw}
+#under button{padding:1.6cqw;color:#d7dbff;font-size:3.7cqw}
+#under b{width:1px;height:3.2cqw;background:#ccd4ff47}
+#panel{touch-action:pan-y;overscroll-behavior:contain}
+#panel *{touch-action:pan-y}
+#close{margin-left:auto;flex:none;height:9cqw;padding:0}
+#openDev{gap:2.3cqw;width:100%;margin-bottom:3.2cqw;border-radius:3.5cqw;background:#5867bc55;box-shadow:inset 0 0 0 1px #a5bfff60;color:#e6f8ff;font-size:3.95cqw;padding:2.7cqw 3.2cqw}
+#openDev svg{width:5.2cqw;height:5.2cqw;color:#96f2e3}
+#openDev svg:last-child{margin-left:auto;width:4.4cqw;color:#c8d2ff}
+#dev b{color:#ffe598;font-size:4.1cqw}
+#dev button{min-height:11.6cqw;font-size:3.95cqw;width:100%;border-radius:4cqw}
+#dev button[role]{justify-content:space-between;padding:0 3cqw;background:#11163c88;margin-top:1.6cqw}
+#dev #allDev{color:#a5ebff;font-size:3.65cqw;width:auto}
+#dev p{font-size:3.95cqw;line-height:1.5;font-weight:500;color:#e0e6ff}
+#erase,#confirmReset{margin:5cqw 0 2.2cqw;background:#632f5266;box-shadow:inset 0 0 0 1px #ffa1b678;color:#ffbfcb}
+#confirmReset{background:#fd9aa7;color:#461726}
+#devBack,#cancelReset{background:#414479;color:white}
+#dev i{width:9.8cqw;height:5.4cqw;background:#626999;border-radius:4cqw;padding:.6cqw}
+#dev i:before{content:"";display:block;width:4.2cqw;height:4.2cqw;background:white;border-radius:50%;transition:transform .2s}
+#dev [aria-checked=true] i{background:#21b897}
+#dev [aria-checked=true] i:before{transform:translateX(4.3cqw)}
+#guide .ruleText{font-size:3.45cqw;color:#ffe5ae;padding:1.8cqw 0 0}
+#guide div{padding:1.7cqw 0}
+#panel #chapters button{min-height:9cqw;padding:1.5cqw 3cqw}
+@keyframes veil{from{opacity:0}}
+@keyframes reveal{from{transform:scale(.84) translateY(5cqw);opacity:0}}
+@media(prefers-reduced-motion:reduce){#card,#result,.medalStar{animation:none}}
+[hidden]{display:none!important}
+#ghost{position:absolute;inset:0;pointer-events:none;z-index:1}
+#pad button{touch-action:none;-webkit-touch-callout:none}
+#pad button:disabled{cursor:default;scale:1}
+#pad button small{position:absolute;left:6%;top:4%;background:#121840e8;border-radius:5px;padding:.1em .28em;color:#eff9ff;font:800 min(3.25cqw,calc(16cqw / var(--n))) Arial;z-index:2;line-height:1.15}
+#pad .mark-gold,#pad .mark-blue,#pad .mark-at,#pad .mark-wrong{box-shadow:inset 0 0 0 .8cqw var(--edge),inset 0 0 0 1.11cqw #10133688;z-index:1}
+#pad .mark-blue{--edge:#81eaff;background:#6adeff28}
+#pad .mark-gold{--edge:#ffdc64;background:#fddb5726}
+#pad .mark-wrong{--edge:#ff637a;background:#ff384f41}
+#pad .mark-at{--edge:#fff9a2;background:#fff47542;z-index:2}
+#pad .mark-at:after{content:"";position:absolute;inset:20%;box-shadow:0 0 0 .65cqw #ffffe0;border-radius:50%;animation:ripple 1.45s ease-out infinite}
+#pad .mark-red:after,#pad .mark-red:before{content:"";height:8%;width:59%;border-radius:30px;background:#ff4a66;box-shadow:0 0 0 .37cqw #fff1db;position:absolute;transform:rotate(45deg)}
+#pad .mark-red:after{transform:rotate(-45deg)}
+#pad .mark-red small{color:#ffb6c5}
+#pad .mark-gold small,#pad .mark-at small{color:#ffed88}
+.finger{position:absolute;left:44%;top:43%;width:54%;max-width:12cqw;transform:rotate(-19deg);filter:drop-shadow(1px 3px 2px #1b17478c);animation:pointerTap 1.45s ease-in-out infinite;pointer-events:none}
+.previewing .finger,.previewing #pad .mark-at:after{display:none}
+@keyframes pointerTap{0%,100%{translate:6% 14%}38%,56%{translate:0 -3%}}
+@keyframes ripple{from{opacity:1;scale:.45}to{opacity:0;scale:1.45}}
+#coach{position:absolute;top:calc(100% + 3.2cqh);left:0;width:100%;padding:3.4cqw 4cqw 3.7cqw;border-radius:5cqw;color:white;background:linear-gradient(145deg,#343875f7,#1b204dfc);border:1.5px solid #c8d4ff91;box-shadow:0 1.25cqw #14144395,0 2cqw 5cqw #05062a33;z-index:4}
+#coachLine{display:flex;align-items:center;gap:1.7cqw}
+#coachLine>svg{width:6.5cqw;height:6.5cqw}
+#coachLabel{font-size:3.55cqw;color:#ffde85;flex:1}
+#coachText{margin:2.1cqw 0 0;font-size:4cqw;line-height:1.46;font-weight:600}
+#continue,#dismiss{font-size:3.55cqw;padding:1.7cqw 2.8cqw;white-space:nowrap;border-radius:5cqw}
+#continue{background:linear-gradient(#fff6aa,#ffbf4c);color:#58290d;box-shadow:0 .6cqw #d07130}
+#dismiss{color:#e0e2ff;background:#aba9fa25}
+.lesson #caption,.withClue #caption,.beginner:not(.won) #actions,.lesson:not(.toolsLesson) #actions{display:none}
+.toolsLesson #actions,.withClue #actions{bottom:max(3.8cqh,env(safe-area-inset-bottom))}
+.toolsLesson #coach,.withClue #coach{top:calc(100% + 2.1cqh);padding:2.6cqw 3.35cqw}
+.toolsLesson #coachText,.withClue #coachText{font-size:3.66cqw;line-height:1.34;margin-top:1.65cqw}
+.toolsLesson .action:not(.callout){opacity:.55}
+.callout{outline:.75cqw solid #fff3a0;outline-offset:.9cqw;animation:beacon 1.25s ease-in-out infinite}
+@keyframes beacon{50%{outline-color:#ffd26180;outline-offset:1.5cqw}}
+#actions .action strong{white-space:nowrap}
+.toolsLesson #hint strong,.withClue #hint strong{font-size:3cqw!important;padding:0 1.25cqw!important}
+#modes{position:absolute;right:3.6cqw;top:12.7cqh;display:flex;justify-content:flex-end;gap:.7cqw;z-index:3}
+#modes button{width:7.3cqw;height:7.3cqw;filter:drop-shadow(0 1px 2px #09133f66)}
+#modes.firstRule:before{content:attr(data-new);position:absolute;bottom:100%;font-size:2.7cqw;letter-spacing:.15cqw;padding:.2cqw .9cqw;border-radius:2cqw;color:#ffe69c;background:#161038c7}
+#learn{position:absolute;inset:0;z-index:8;display:grid;place-items:center;background:#09113996;backdrop-filter:blur(4px)}
+#lessonCard{background:radial-gradient(ellipse at 50% 0%,var(--btn),transparent 70%),linear-gradient(#282b60,#181d46);width:81cqw;border-radius:6.7cqw;text-align:center;padding:6cqw 6.4cqw 4cqw;box-shadow:inset 0 0 0 1.5px #afccff96,0 1.6cqw #070f377d,0 6cqw 12cqw #19143d60;animation:reveal .3s both}
+#lessonPic{width:21cqw;height:21cqw;margin:0 auto;filter:drop-shadow(0 2cqw 3cqw #16124466)}
+#lessonPic.gift{background:linear-gradient(#fff8af,#ffc451);border-radius:50%;padding:3.8cqw}
+#lessonName{font-size:6.1cqw;margin:4.2cqw 0 2.4cqw;color:#fff3bd}
+#lessonText{font-size:4.1cqw;line-height:1.55;margin:0 0 5cqw;font-weight:500}
+#startLesson{width:100%;height:12cqw}
+#skipCard{margin:4cqw auto 0;color:#d8dfff;font-size:3.75cqw;padding:2cqw}
+#relearn{margin-top:3cqw;padding:2cqw;font-size:3.6cqw;color:#d1e9ff;width:100%;border:1px solid #fff3;border-radius:5cqw}
+/* Tutorials and hints float below the normal board. Never resize or move the board or tray. */
+@container (aspect-ratio > 49/100){
+ .toolsLesson #actions,.withClue #actions{bottom:2.4cqh}
+ .toolsLesson #coach,.withClue #coach{padding:1.9cqw 3cqw;top:calc(100% + 1.45cqh)}
+ .toolsLesson #coachText,.withClue #coachText{font-size:3.45cqw}
+ #coach{top:calc(100% + 2.25cqh)}
+ #modes{top:10.8cqh;right:3.2cqw}
+ #modes button{width:6.85cqw;height:6.85cqw}
+ .lesson #coach,.withClue #coach{left:50%;translate:-50%;width:92cqw}
+ #modes.firstRule:before{right:100%;bottom:auto;align-self:center}
+}
+@container (aspect-ratio > 54/100){
+ .toolsLesson #coachText,.withClue #coachText{font-size:3.35cqw}
+ #coachText{font-size:3.72cqw}
+ #coach{padding:2.5cqw 3cqw}
+}
+@container (aspect-ratio > 55/100){
+ #modes{top:9.65cqh}
+}
+@container (height < 530px){
+ .toolsLesson .action,.withClue .action{min-height:0}
+}
+@media(prefers-reduced-motion:reduce){.callout,.finger,#pad .mark-at:after,#lessonCard{animation:none}}
+</style>
+<main>
+<div id="sky"></div>
+<div id="play"><div id="head"><button id="menu" class="round" aria-label="Select level"></button><button id="pick"></button><button id="reset" class="round" aria-label="Restart"></button></div>
+<button id="world"></button><div id="pips"></div><div id="modes"></div><div id="board"><div id="tray"></div><div id="pad"></div><div id="ghost"></div>
+<div id="coach" hidden><div id="coachLine"><svg viewBox="0 0 100 100"><use href="#source"/></svg><strong id="coachLabel"></strong><button id="dismiss"></button><button id="continue"></button></div><p id="coachText" aria-live="polite"></p></div>
+<div id="caption" aria-live="polite"></div></div>
+<div id="actions"><button id="undo" class="action"></button><button id="hint" class="action gold"></button><button id="next" class="action gold"></button></div>
+<div id="burst"></div></div>
+<section id="learn" role="dialog" aria-modal="true" aria-labelledby="lessonName" hidden><div id="lessonCard"><div id="lessonPic"></div><h2 id="lessonName"></h2><p id="lessonText"></p><button id="startLesson" class="action gold"></button><button id="skipCard"></button></div></section>
+<section id="result" role="dialog" aria-modal="true" aria-labelledby="victory" hidden>
+<div id="card"><div id="medal"></div><div id="closing"></div><h1 id="victory"></h1>
+<div id="score"><div id="countLine"><span id="countText"></span><b id="countValue"></b></div><div id="lights"></div></div>
+<div id="bonus"></div><button id="go" class="action gold"></button>
+<div id="under"><button id="again"></button><b></b><button id="look"></button></div></div></section>
+<div id="modal" hidden><div id="panel" role="dialog" aria-modal="true" aria-labelledby="panelTitle"><header><strong id="panelTitle"></strong><small id="total"></small><button id="close" class="round" aria-label="关闭">×</button></header><section id="dev" hidden></section><div id="journey">
+<button id="openDev"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7h4m6 0h8M3 17h8m6 0h4"/><circle cx="10" cy="7" r="3"/><circle cx="14" cy="17" r="3"/></svg><span id="devLabel"></span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button><div id="chapters"></div><div id="levels"></div><button id="resume"></button><button id="relearn" hidden></button><footer><button id="rules"></button><button id="lang"></button><button id="sound"></button></footer></div><div id="guide" hidden></div></div></div></main>
+<script>
+const levels=[{"rows":["###.",".##.","....","...#"],"k":2,"sol":[11,12]},{"rows":[".#..",".#.#","..#.","#..."],"k":3,"sol":[2,8,15]},{"rows":[".#...","....#","##.#.","..##.",".##.."],"k":4,"sol":[2,5,15,24]},{"rows":[".#...","...#.","#...#","..#..","...#."],"k":5,"sol":[4,5,11,19,20]},{"rows":[".#...","..#..","#....",".#.#.","..#.."],"k":5,"sol":[3,5,12,20,24]},{"rows":["#.....","#..###","..###.","#.....",".#.##.","...#.."],"k":5,"sol":[2,13,20,30,35]},{"rows":["#....#","..#.#.","...#..",".#.###","..#...","#..#.#"],"k":6,"sol":[3,6,14,17,28,31]},{"rows":["#..###.","..#....","....###",".##....",".#..##.",".#.#.#.",".....#."],"k":6,"sol":[1,13,14,27,30,46]},{"rows":["..#....",".#.##.#","......#","#..#.##","...#.#.",".##.#..","#.....#"],"k":7,"sol":[0,5,18,23,28,41,45]},{"rows":["#....###",".#.##.##","..#.#...","......#.",".###...#","#.#.#.##","..#...#.","#......."],"k":8,"sol":[2,16,23,27,37,49,51,63]},{"rows":[".N.#",".##.",".##.","##N."],"k":2,"sol":[0,15]},{"rows":["#.N..","N.#.#","#...#","...N.","##..#"],"k":3,"sol":[3,6,17]},{"rows":["...#N","#.#..","N#.##","...N#","##..#"],"k":4,"sol":[1,9,15,22]},{"rows":["..#N#.",".N....","...##.","#...N.","....#.",".###.."],"k":5,"sol":[9,12,19,24,35]},{"rows":["###...#","...#.#N","N......","##.#N.#",".#.N...","..#.#.#","#......"],"k":6,"sol":[4,9,20,33,35,45]},{"rows":["#..#","#.##","....","P..."],"k":3,"sol":[1,10,11]},{"rows":["#....",".....",".##P.","#..#.","P..#."],"k":4,"sol":[4,5,16,17]},{"rows":["..N..#","#N....","..P#..",".#..#.","...N..","###..."],"k":5,"sol":[1,10,21,24,35]},{"rows":["#....#","..#...",".#P...",".#..##","......","..P..."],"k":7,"sol":[4,6,11,21,25,28,29]},{"rows":["..##.N","..N...","P.....","#..#.#","#..#..","#....."],"k":5,"sol":[1,9,11,28,32]},{"rows":[".#..#.","......",".##.#.","#..#..","##..##","#....#"],"k":5,"sol":[3,6,20,23,33]},{"rows":["#.\\#","...#","##..","...."],"k":2,"sol":[6,15]},{"rows":["..#...","....##","/..\\..","..#...","#..#.#","###..#"],"k":5,"sol":[3,6,21,25,34]},{"rows":["#.P#.#","#.#..#","P.P..#","...#..","#...##","./#\\.."],"k":4,"sol":[9,19,22,27]},{"rows":["...#...",".#.##..","...#..#",".\\...##",".......","###..#.","###.P#."],"k":6,"sol":[0,6,19,23,34,38]},{"rows":["#.##N","..#..","##..#","##...","#./.."],"k":4,"sol":[6,9,17,23]},{"rows":["....#N",".#.#..","#....\\","...#..","##....","....#."],"k":5,"sol":[0,11,16,20,33]},{"rows":["....#..","#.#....","#....#.",".......","...##..","#.....#","#./..P#"],"k":7,"sol":[1,12,16,21,34,38,39]},{"rows":["#####.P","#####..",".#.#..\\","...#...","#......","###....","##..#.."],"k":5,"sol":[12,18,21,30,45]},{"rows":[".####..","...#..\\",".##....",".##....",".......","#..N#..","#.P.#.#"],"k":5,"sol":[5,7,11,31,36]},{"rows":[".....#.",".#..#..","##...#.","...#.#.",".......","....#..",".#..#.."],"k":7,"sol":[0,9,13,18,21,33,38]},{"rows":["##..","...#",".#D#","#..."],"k":3,"sol":[2,4,14]},{"rows":["#.#D.",".....","D...#","....#","D#..."],"k":5,"sol":[4,5,11,15,23]},{"rows":["#D.##","...##",".....","./.#.",".###D"],"k":4,"sol":[2,14,15,19]},{"rows":["..##..",".D###.","...###","..##..",".\\.##D","#....."],"k":5,"sol":[5,6,13,23,35]},{"rows":[".....","#..#P","....#","#.#D.","...#."],"k":4,"sol":[2,13,19,21]},{"rows":[".#D.##",".....#","..#.#.",".N..#.","..D...","##..##"],"k":5,"sol":[3,8,12,20,29]},{"rows":["..D...","#..P#.","#.....","P..##.","..#...","#.P#.."],"k":4,"sol":[5,14,25,28]},{"rows":["###P.P","......","#NN#N#",".###..","....#P","..#.##"],"k":5,"sol":[7,8,22,27,30]},{"rows":["..#####","...#...","#...#..","......N","....P..",".##..##","..#..##"],"k":7,"sol":[1,9,13,26,38,42,45]},{"rows":["..##..","#.....","....#.","..##..",".#.##.","#....."],"k":5,"sol":[1,10,12,23,32]},{"rows":[".#.D.#","...##.","..#...",".N...#","...D.#",".#...."],"k":6,"sol":[2,4,17,18,25,33]},{"rows":[".D.####",".#/.#..","#..#.#.","##...D.","##.....","....#..","......#"],"k":7,"sol":[0,2,13,16,25,38,47]},{"rows":["####..","###/..","#.....","..##P.","...##.","#....."],"k":4,"sol":[5,15,24,31]},{"rows":[".#..#...","....#.#.",".D#...#.","##\\.....","....#.#.",".#.N..##","#.#.#...","..D##..#"],"k":10,"sol":[3,7,9,16,28,32,45,54,56,57]},{"rows":["...#.","..#..","#..##","...#.",".##.."],"k":5,"sol":[0,9,11,15,24]},{"rows":[".#....","D#./#.",".....#","##.#D#",".#....","\\...D."],"k":6,"sol":[0,5,12,16,28,32]},{"rows":["......","###.#.","#P#.##","....##","..N..#","#..#.P"],"k":4,"sol":[5,21,28,32]},{"rows":["#......","#.###..","###D#..",".......","......#","..#...D",".P#.#.#"],"k":6,"sol":[1,27,31,35,38,40]},{"rows":[".#...#.D","..#.##..",".#....#.",".##..D..","...\\##..","..#.#P..","###.#..#","########"],"k":7,"sol":[3,6,8,21,31,33,54]}],$=x=>document.getElementById(x),main=document.querySelector('main');
+const svg=(s,v='0 0 100 100',a='')=>'<svg viewBox="'+v+'" '+a+'>'+s+'</svg>';
+const gradient=(id,colors,point='')=>{const t=point?'radialGradient':'linearGradient';return '<'+t+' id="'+id+'" '+(point||'x1="0" x2="0" y1="0" y2="1"')+'>'+colors.split(' ').map((c,i,l)=>'<stop offset="'+(i/(l.length-1))+'" stop-color="#'+c+'"/>').join('')+'</'+t+'>'}
+const line=(d,c,w,attr='')=>'<path d="'+d+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="round" fill="none" '+attr+'/>';
+const path=(d,c,attr='')=>'<path d="'+d+'" fill="'+c+'" '+attr+'/>';
+const circ=(x,y,r,c,attr='')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" '+attr+'/>';
+const box=(x,y,w,h,r,c,attr='')=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'" '+attr+'/>';
+const group=(x,y,k,s,a='')=>'<g transform="translate('+x+' '+y+') scale('+k+')" '+a+'>'+s+'</g>';
+const use=(i,a='')=>'<use href="#'+i+'" '+a+'/>';
+const shine=path('M0 -14Q1 -2 10 0Q1 1 0 14Q-1 1 -10 0Q-1 -2 0 -14','#fffad1');
+function sky(){
+let seed=17,rnd=()=>((seed=seed*16807%2147483647)/2147483647);
+let stars='<defs>'+gradient('halo','fff8b999 fff3c100','cx=".5" cy=".5" r=".5"')+'</defs>';
+for(let i=0;i<148;i++){
+let x=rnd()*400,y=rnd()*720,r=rnd(),o=rnd()*.6+.24;
+stars+=group(x,y,1,r>.916?group(0,0,.38+rnd()*.3,circ(0,0,23,'url(#halo)')+shine):circ(0,0,.35+r*1.05,'#dde9ff'),'opacity="'+o+'" style="animation:twinkle '+(2+rnd()*4)+'s '+(-rnd()*3)+'s infinite"')
+}
+stars+=path('M360 70L277 118Q272 119 275 114Z','#95c6ff52')+group(275,116,.57,circ(0,0,25,'url(#halo)')+shine)+path('M67 141L20 171Q16 171 19 168Z','#a1c6ff42')+group(19,170,.32,shine);
+let base='<defs>'+gradient('far','ffdcc6 f8a8be')+gradient('middle','fda9bc bb79c6')+gradient('front','9961bc 463989')+gradient('dome','9782dc 484086 302365')+gradient('moonGlow','fffed0ff ffba6600','cx=".5" cy=".5" r=".5"')+'</defs>';
+function clouds(y,c,dx){
+let d='M-30 240 V'+y;
+for(let x=-30;x<447;){let r=18+rnd()*38,dy=6+Math.sin((x+dx)/48)*13+rnd()*16;d+=' Q'+(x+r*.34)+' '+(y-r*.83+dy)+' '+(x+r)+' '+(y+dy-8);x+=r}
+return path(d+' V250 H-30Z',c)
+}
+base+=clouds(148,'url(#far)',30)+clouds(171,'url(#middle)',0)+clouds(188,'url(#front)',50);
+let tree=(x,y,k,color)=>group(x,y,k,path('M0 -58L-9 -30L-5 -32L-15 -13L-10 -15L-19 1H19L10 -15L15 -13L5 -32L9 -30Z',color));
+base+=path('M-5 122Q23 150 52 154T127 199T228 221V231H-5Z','#574198')+path('M160 240Q268 164 400 165V246Z','#553887');
+for(let i=0;i<34;i++){let x=rnd()*172;base+=tree(x,137+x*.46,.2+rnd()*.52,'#584095')}
+base+=path('M206 225Q261 172 338 166Q383 164 410 139V234H206Z','#33286c');
+base+=group(327,175,.74,
+path('M-35 5L-30 -31L29 -31L36 6Z','#211d5a')+path('M-26 -31L-31 3H-16L-14 -31Z','#564398')+
+box(-22,-20,7,13,3,'#ffe593')+box(-7,-20,7,13,3,'#ffd07b')+box(-4,-15,18,2,1,'#271f60')+
+path('M-35 -31A35 35 0 0 1 35 -31Z','url(#dome)','stroke="#231851" stroke-width="2"')+
+path('M-20 -32Q-20 -55 -5 -65Q-19 -63 -27 -47L-30 -32Z','#c59bff7d')+
+line('M-37 -30H37','#251b5e',7)+line('M-33 -31H8','#6e5eaf',2)+
+'<g transform="translate(-11 -49) rotate(35)">'+box(-48,-7,49,15,4,'#211950')+box(-52,-11,35,20,3,'#3c327a')+box(-50,-9,31,4,2,'#9d88d2')+box(-58,-14,10,27,3,'#292064')+box(-60,-12,4,23,2,'#ffce86')+'</g>'+
+circ(-19,-14,23,'url(#moonGlow)','opacity=".36"')+line('M19 -61V-81','#282159',2.5)+circ(19,-82,3,'#ff947a')+circ(19,-82,10,'url(#moonGlow)','opacity=".6"'));
+base+=path('M-10 137Q42 148 135 214Q245 232 307 179Q349 167 414 155V234H-10Z','#231e57');
+for(let i=0;i<36;i++){let x=rnd()*123;base+=tree(x,149+x*.56,.25+rnd()*.8,'#231e57')+tree(412-x*.82,156+x*.33,.19+rnd()*.52,'#231e57')}
+base+=tree(10,182,1.8,'#141847')+tree(59,214,1.24,'#141847')+tree(384,185,1.37,'#141847')+path('M0 178Q108 201 157 229L410 173V236H-10Z','#141847');
+for(let i=0;i<26;i++){let x=rnd()*400,y=184+rnd()*37-Math.abs(196-x)*.22;base+=circ(x,y,5,'url(#moonGlow)','opacity=".27"')+circ(x,y,.6+rnd()*.9,'#fff397')}
+$('sky').innerHTML=svg(stars,'0 0 400 720','style="top:0;height:88%" preserveAspectRatio="none"')+svg(base,'0 0 400 224','style="bottom:-1px;height:56cqw"');
+}
+sky();
+const icon=s=>svg(s,'0 0 24 24');
+$('menu').innerHTML=icon([3,13].map(x=>[3,13].map(y=>box(x,y,8,8,2.5,'#eef3ff')).join('')).join(''));
+$('reset').innerHTML=icon(line('M5 8A8.4 8.4 0 1 1 4.2 15 M4 3V9H10','currentColor',2.8));
+let undoI=icon(line('M10 4L3 10L10 16 M5 10H14Q21 10 21 16Q21 21 14 21','currentColor',3.1));
+let hintI=icon(path('M10 2Q12 0 14 2L16.2 6.6 21.4 7.5Q24.5 8 22 11L18 14.9L19 20Q19.5 23 16.8 21.8L12 19.2L7.2 21.8Q4.5 23 5 20L6 14.9L2 11Q-.5 8 2.6 7.5L7.8 6.6Z','#854712')+line('M10 10C10 7 15 7 14.5 10Q14.5 11 12 12.3V13','#ffeb94',1.9)+circ(12,15.7,1,'#ffeb94'));
+
+
+const starD='M43 10 Q50 -3 57 10 L67 28 L87 32 Q102 35 91 47 L77 62 L79 83 Q81 97 67 91 L50 82 L32 91 Q18 97 20 82 L23 62 L8 47 Q-2 35 13 32 L33 28Z';
+function tile(light){
+let a=light?'aqua':'dark';
+return box(1,3,98,99,19,'#101840')+box(2,2,96,98,18,light?'#147f9e':'#233276')+box(2,1,96,93,17,light?'#edffff':'#c3d6ff')+
+box(3.6,3.8,92.8,89,15.5,'url(#'+a+')')+
+line('M13 83Q17 88 27 88H74Q83 88 87 83',light?'#059ea239':'#283d892b',2.4)+
+line('M14 10Q17 8 24 8H44','#ffffff4d',3)+
+(light?path('M7 41V19Q7 6 21 6H82Q92 6 93 17Q33 19 7 41Z','#ffffff1e'):circ(50,49,8.6,'#a7ccff4a')+circ(50,47,8.6,'#4862ae')+circ(50,49,6.6,'#5872c1'));
+}
+const star=path(starD,'#ac4c12','transform="translate(0 4)" stroke="#af510f" stroke-width="5"')+path(starD,'url(#sun)','stroke="#fff9cb" stroke-width="3.5"')+
+line('M18 38L33 35 M42 27L49 14','#ffffde',5)+circ(37,49,4.4,'#693215')+circ(63,49,4.4,'#693215')+
+line('M46 54Q50 59 54 54','#7f3216',2.9)+
+'<g fill="#fa9053"><ellipse cx="28" cy="56" rx="6.3" ry="3.8"/><ellipse cx="72" cy="56" rx="6.3" ry="3.8"/></g>';
+function moon(hit){
+let c=hit?'#ff536b':'#a2a4ee',mc=hit?'#fff0c8':'#e4e4ff';
+return box(2,1,96,98,18,hit?'#a73563':'#21285f')+box(3,2,94,91,17,hit?'#f85670':'#282455','stroke="'+c+'" stroke-width="3"')+
+path('M53 13A35 35 0 1 0 83 65 Q84 61 80 62C48 67 35 36 55 17Q58 13 53 13Z',mc)+
+(hit?circ(32,48,5,'#5d2259')+line('M67 22V40','#fff',7)+circ(67,51,4,'white')+circ(46,64,4,'#752551'):
+line('M24 48Q30 55 36 48','#393463',3.6)+line('M62 23H77L62 39H77','#cfdaff',4)+group(53,51,.44,shine))+
+line('M26 59H32','#ff9e9c',4)
+}
+const mirror=box(1,4,98,97,18,'#111d52')+box(3,2,94,93,17,'#233675','stroke="#6c83ce" stroke-width="2"')+
+'<g transform="rotate(-45 50 48)">'+box(-5,41,110,24,10,'#08133d')+box(-4,37,108,22,9,'url(#steel)','stroke="#152754" stroke-width="2.8"')+box(1,39,98,7,3,'#fcffff')+path('M21 38H35L26 55H12ZM45 38H53L44 55H36Z','#fffd')+'</g>';
+const glass=box(10,9,80,77,14,'#91b7f8','stroke="#d0f3ff" stroke-width="3"')+line('M23 51L48 22M33 61L46 46','#fff',6);
+function pair(n){return box(11,29,78,40,19,'#1e3167','stroke="#b3cbff" stroke-width="2"')+[0,1].map(i=>group(15+i*36,31,.35,path(starD,n>i?'url(#sun)':'#121e50','stroke="'+(n>i?'#fffbc6':'#90a7ee')+'" stroke-width="7"'))).join('')}
+const defs='<defs>'+gradient('aqua','bcfff8 63f9db 33e4c7')+gradient('dark','92a9f1 748cdb 6076c4')+gradient('steel','fffaff bbd3ff 6282be')+gradient('sun','fff394 ffda3c ffa719')+gradient('bloom','fff7a597 fffbaf00','cx=".5" cy=".5" r=".5"')+'<g id="source">'+star+'</g><g id="off">'+tile(false)+'</g><g id="on">'+tile(true)+'</g><g id="mirror">'+mirror+'</g><g id="glass">'+glass+'</g></defs>';
+document.body.insertAdjacentHTML('beforeend',svg(defs,'0 0 1 1','style="position:absolute;width:0;height:0"'));
+function faces(t,n){
+if(t==='#')return '';
+if(t==='P')return moon(n);
+if(t==='/'||t==='\\')return use('mirror',t==='/'?'':'transform="translate(100 0) scale(-1 1)"');
+return use(n&&(t!=='D'||n>=2)?'on':'off')+(t==='D'?pair(n):t==='N'?crystal(n):'')
+}
+
+
+function crystal(on){
+let c=on?'#fff8ab':'#b6d3ff';
+return circ(50,48,32,'#323a75',round('#475a99',4))+path('M50 20L72 47L50 76L28 47Z',on?'#ffc34b':'#4a5195',round(c,4))+path('M50 26L50 47H34ZM50 70V47H66Z',c)+line('M7 42L14 48L7 54 M93 42L86 48L93 54 M44 7L50 13L56 7 M44 89L50 83L56 89',c,5)
+}
+
+const round=(c,w=3)=>'stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round"';
+const originalSky=$('sky').innerHTML;
+const worlds=[
+['暮色天文台','Twilight Observatory','#a7fff5','#54f3de','#38dacf','#147f9e','#ecffff','#809cff','#141740','#5868ce'],
+['极光雪原','Aurora Snowfields','#ecfffa','#82ffce','#48e8a5','#09858b','#eefff7','#72caff','#062344','#3679c6'],
+['萤火森林','Firefly Woods','#ffffc5','#e7ff73','#bdea3e','#68a233','#ffffe4','#59cbb1','#031f29','#228b73'],
+['深海星河','Starlit Depths','#fff2ff','#ff9ce1','#f469c1','#ad458c','#fff0ff','#9082f9','#130c45','#7a64bb'],
+['云端日出','Cloudbreak Dawn','#fff4d9','#ffb092','#ff7f72','#c95965','#fff8e7','#bfa2fa','#473177','#8b6bce']
+];
+let chapter=-1;
+const spin=(d,s,x=0,y=0)=>'<g transform="rotate('+d+' '+x+' '+y+')">'+s+'</g>';
+const oval=(x,y,a,b,c)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+a+'" ry="'+b+'" fill="'+c+'"/>';
+const sheet=(s,h,bottom=true)=>svg(s,'0 0 400 '+h,'style="'+(bottom?'bottom:-1px':'top:0')+';height:'+(h*.25)+'cqw"');
+const many=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+const light=(x,y,r,c='haze')=>circ(x,y,r,'url(#'+c+')');
+const hill=(d,c)=>path(d+'V300H-20Z',c);
+function landscape(k){
+let seed=78+45*k,R=()=>((seed=seed*16807%2147483647)/2147483647);
+let top='',b='',low='',far='',t=worlds[k],accent=t[3],defs='<defs>'+gradient('haze','ffffcccc fffca100','cx=".5" cy=".5" r=".5"')+gradient('lume',accent.slice(1)+'bd '+accent.slice(1)+'00','cx=".5" cy=".5" r=".5"')+'</defs>';
+let points=many(112,i=>{
+let x=R()*400,y=R()*735,r=.4+R()*1.1;
+return group(x,y,1,i%10===3?group(0,0,.23+R()*.39,shine+light(0,0,19,'lume')):circ(0,0,r,k===2?'#edffa5':'#eefaff'),'opacity="'+(.23+R()*.62)+'" style="animation:twinkle '+(2+R()*4)+'s '+(-R()*3)+'s infinite"')});
+if(k===1){
+top='<defs>'+gradient('a1','62f5ff00 77ffbe2d 6dffb485')+gradient('a2','897aff00 93f4ff3d 5bfcff7a')+'</defs>'+
+path('M-14 -20H414V46C279 44 370 221 201 149Q87 92 -14 245Z','url(#a1)')+
+path('M-10 -60H420V85C301 103 406 256 236 182Q98 118 -10 278Z','url(#a2)')+
+many(55,i=>{let x=i*8-12,y=x<230?154+(x-161)**2*.0029:164+Math.sin((x-221)*.022)*23-(x-225)*.46;return path('M'+x+' '+y+'l10 -150h4l-9 145Z','#b4fff710')});
+let peak=(x,y,s,c)=>group(x,y,s,path('M-92 116L-37 43L-24 41L0 0L73 116Z',c)+path('M0 0L-24 41L-38 43L-58 72L-25 54L-18 66L-8 37L8 48L11 35L34 56Z','#bcf9ff')+path('M0 0L11 35L8 48L44 105L73 116Z','#305da199'));
+let pine=(x,y,s,c)=>group(x,y,s,path('M0 -61L-9 -31L-4 -34L-15 -15L-9 -17L-20 0H20L10 -17L15 -15L4 -34L9 -31Z',c)+path('M0 -61L-8 -37L0 -41L5 -36Z','#dffdfa'));
+b=peak(32,69,1.2,'#4687c7')+peak(107,114,.64,'#3478b7')+peak(305,94,.9,'#4884c4')+peak(359,47,1.28,'#2860a8')+
+hill('M0 126Q74 116 132 136Q227 111 316 140L407 116','#4987c9')+hill('M-3 134Q90 124 188 147Q297 111 404 138','#275296')+
+box(0,152,400,100,0,'#2d72ac')+many(44,i=>line('M'+(118+R()*176)+' '+(157+R()*58)+'h'+(4+R()*23),i%2?'#a3f9fd66':'#56e8eb66',1.4))+
+hill('M0 151Q109 157 159 179L0 206','#c5faff')+hill('M201 222Q259 184 399 152L410 165','#dcffff')+
+many(32,i=>pine(i%2?R()*115:400-R()*100,154+R()*19,.23+R()*.58,'#184780'))+
+hill('M-8 170Q40 140 108 182T238 221Q336 188 410 146','#93d6fd')+hill('M-9 168Q76 160 133 205T410 157','#ebfdff')+
+pine(31,177,1.43,'#123767')+pine(61,181,.86,'#17477e')+pine(377,175,1.31,'#073261')+
+hill('M-10 172Q53 164 150 220L237 244Q336 177 412 164','#599dda');
+b+=group(285,174,.86,path('M-37 12V-16L0 -42L38 -16V12Z','#19518b')+path('M-44 -11L-6 -47Q0 -51 7 -47L46 -12L39 -6L0 -36L-37 -5Z','#f4fffc')+box(-25,-12,13,17,2,'#ffce69')+box(8,-14,15,26,3,'#112a5f')+light(-18,-5,24)+line('M-18 -10v13','#f1904a',1.6)+box(18,-38,6,10,1,'#3d68a6')+many(3,i=>circ(22+i*4,-46-i*8,3+i,'#ffffff73')));
+}
+if(k===2){
+let leaf=(x,y,s,d,c)=>group(x,y,s,spin(d,path('M0 0Q-23 -17 0 -49Q25 -25 0 0Z',c)+line('M0 -31V-3','#97f59330',1.5)));
+let branch=(mirror)=>'<g transform="'+(mirror?'translate(400 0) scale(-1 1)':'')+'">'+path('M0 224Q18 113 33 96Q70 53 169 0H111Q3 63 0 120Z','#03252e')+many(50,i=>leaf(R()*132,16+R()*44,R()*.96+.32,R()*174-80,i%2?'#0e4b45':'#04343c'))+many(14,i=>leaf(R()*19,R()*192,.5+R()*.42,90+R()*42,'#0c514a'))+line('M0 67Q88 165 132 10','#115447',2.6)+line('M0 104Q83 145 89 49','#115447',2)+'</g>';
+top=branch(0)+branch(1)+path('M160 -5L73 385L229 -4ZM291 -3L185 420L358 -5Z','#a9ffde0c');
+let shroom=(x,y,s,c)=>group(x,y,s,box(-6,-31,12,35,5,'#fef7a0')+light(0,-29,49)+path('M-29 -30Q-17 -67 5 -58Q20 -55 29 -30Q31 -21 0 -21Q-32 -21 -29 -30Z',c)+oval(-9,-46,6,4,'#ffefa4')+oval(12,-37,5,4,'#ffe995')+oval(0,-27,24,4,'#fff59f'));
+b=many(25,i=>{let x=R()*401;return box(x,40+R()*50,7+R()*22,196,6,'#11624b44')})+hill('M-5 109Q61 102 179 141Q321 113 408 103','#145844')+hill('M-5 142Q76 87 193 166Q309 127 410 124','#0e443e')+
+many(26,i=>circ(R()*403,154+R()*50,15+R()*37,'#0c3b39'))+hill('M-6 154Q97 131 162 187Q299 164 409 130','#052c32')+many(70,i=>leaf(R()*400,205+R()*32,.4+R(),R()*120-60,i%2?'#116450':'#0d4f48'))+
+shroom(41,172,1.16,'#fd8047')+shroom(76,179,.75,'#ffbe54')+shroom(363,161,.88,'#fb7881')+shroom(319,198,.62,'#ffc249')+
+hill('M-6 166Q95 183 198 217Q299 203 408 154','#062831')+many(33,i=>{let x=R()*400;return leaf(x,239,.39+R()*.87,45*Math.sin(i),'#0d5545')});
+low=many(52,i=>{let x=R()*404,y=76+R()*131;return group(x,y,1,light(0,0,R()*17+6)+circ(0,0,R()*1.8+.9,'#fffca0'),'style="animation:float '+(2+R()*2)+'s '+(-R()*4)+'s infinite alternate"')});
+}
+if(k===3){
+top=path('M-10 0H81L-60 376ZM120 0H179L51 461ZM220 0H253L108 371ZM281 0H401L141 630Z','#5edffa0f')+many(45,i=>circ(R()*403,R()*657,1+R()*5,'none','stroke="#8eecff52" stroke-width="1.3"'));
+let jelly=(x,y,s,c)=>group(x,y,s,light(0,0,94,'lume')+many(5,i=>line('M'+(i*14-28)+' 0q-13 22 0 40t0 '+(16+i*6),i%2?'#ffa8e6':'#e4afff',3.5))+
+path('M-45 2C-49 -76 52 -68 45 2Q30 18 19 4Q5 21 -5 5Q-18 17 -25 4Q-35 15 -45 2',c,'stroke="#ffe1fe" stroke-width="2.5"')+path('M-32 -21Q-17 -48 9 -40Q-20 -28 -26 -16Z','#fffd')+circ(24,-16,4,'#ffefee')+circ(14,-21,2,'#fff'),'style="animation:float 3.2s -1s infinite alternate"');
+let reef=(x,y,s,c)=>group(x,y,s,line('M0 0V-69Q0 -91 17 -95 M0 -56Q-22 -52 -22 -83 M0 -28Q29 -32 30 -65 M-21 -72L-30 -82 M27 -48L41 -56',c,9));
+top+=jelly(33,140,.48,'#ff9dded1')+jelly(364,127,.43,'#8ecaffb5');
+b=hill('M-4 115L40 105L97 183L206 128L310 156L405 123','#262668')+hill('M-4 145Q62 112 154 178Q230 134 402 162','#171947')+jelly(332,108,.85,'#fa82dbcf')+jelly(261,166,.42,'#92b6fa')+jelly(83,144,.46,'#eb85fc')+
+many(12,i=>group(122+i*12,141+Math.sin(i*2)*12,.3+R()*.24,path('M-18 0Q-3 -15 20 0Q0 15 -18 0L-29 8V-8Z','#67d3ffaa')))+many(12,i=>reef(i%2?R()*120:400-R()*116,226,.41+R()*.7,i%2?'#4141a0':'#4c357e'))+hill('M-4 165Q61 155 172 215Q282 177 407 157','#101239')+reef(22,180,.96,'#ab62bc')+reef(59,217,.77,'#fd84c7')+reef(388,194,.93,'#d06192')+reef(353,221,.71,'#7156cb')+many(32,i=>oval(R()*400,200+R()*26,15,10,'#141642'));
+}
+if(k===4){
+let plume=(x,y,s,c)=>group(x,y,s,path('M-90 0Q-102 -23 -58 -25Q-46 -55 -23 -42C-15 -85 50 -74 52 -28Q84 -35 96 -6Q99 1 79 1Z',c));
+top=plume(-3,125,.91,'#e7c5ff55')+plume(396,136,.91,'#ffdadc75')+plume(314,151,.44,'#ffeedd5a');
+let balloon=(x,y,s,c)=>group(x,y,s,line('M-15 -27L-7 0H7L15 -27','#895b81',2)+box(-8,-3,16,14,3,'#8e4769')+path('M-10 -15C-112 -136 112 -136 10 -15Z',c)+path('M-4 -15C-67 -140 67 -140 4 -15Z','#fff1aa')+line('M-9 -14H9','#ef9856',5));
+b=light(201,136,160)+circ(201,142,60,'#fffad4')+many(8,i=>plume(i*59,151+Math.sin(i*6.9)*21,.59+R()*.45,'#fff2d7'))+many(9,i=>plume(i*59,171+R()*23,.66+R()*.52,'#ffcebd'))+
+balloon(52,131,.83,'#f05f73')+balloon(327,145,.54,'#956dd9')+many(9,i=>plume(i*55,199+Math.sin(i)*18,.86+R()*.46,'#f9b8c7'))+hill('M-10 161Q78 146 209 204Q354 136 408 180','#db96bc')+many(9,i=>plume(i*54,235,.7+R()*.5,'#a67fbe'));
+top+=balloon(348,157,.35,'#f59562')+many(4,i=>line('M'+(45+i*20)+' '+(127+i%2*12)+'q6 -6 12 0q4 -6 10 0','#f3d9fd',2.4))
+}
+return sheet(defs+top,735,false)+svg(points,'0 0 400 735','style="top:0;height:90%" preserveAspectRatio="none"')+sheet(b+low,220)
+}
+const backdrops=[originalSky,...[1,2,3,4].map(landscape)];
+function setupWorld(c){
+ if(c===chapter)return;
+ chapter=c;const a=worlds[c];main.dataset.land=c;$('sky').innerHTML=backdrops[c];main.style.setProperty('--accent',a[3]);main.style.setProperty('--btn',a[9]);document.body.style.setProperty('--aura',a[9]);
+ ['aqua','dark'].forEach((id,i)=>{let colors=i?[a[7],a[9],a[9]]:a.slice(2,5);$(id).querySelectorAll('stop').forEach((e,j)=>e.setAttribute('stop-color',colors[j]))});
+ $('on').innerHTML=tile(true).replace('#147f9e',a[5]) +circ(50,48,7.4,a[5]+'72')+circ(50,49,5.7,'#ffffff35');
+ $('off').innerHTML=tile(false).replace('#233276',a[8]).replace('#4862ae',a[8]).replace('#5872c1',a[9]).replace('#c3d6ff',a[7]);
+ $('world').textContent=T(a[1],a[0]);
+}
+
+
+function trace(l,src){
+let f=l.rows.join(''),w=l.rows[0].length,hit=Array.from(f,()=>new Set()),rays=[],steps={},bad=[],todo=[];
+for(let s of src){
+ hit[s].add(s);steps[s]=0;
+ for(let [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){
+ let x=s%w,y=Math.floor(s/w),seen=new Set(),ray=[s];
+ while(1){
+ x+=dx;y+=dy;let i=x+y*w,key=[i,dx,dy].join(':');
+ if(x<0||y<0||x>=w||y>=l.rows.length||f[i]==='#'||seen.has(key))break;
+ seen.add(key);hit[i].add(s);steps[i]=Math.min(steps[i]??Infinity,ray.length);ray.push(i);
+ if(f[i]==='/')[dx,dy]=[-dy,-dx];if(f[i]==='\\')[dx,dy]=[dy,dx]
+ }
+ if(ray.length>1)rays.push(ray)
+ }
+}
+for(let i=0;i<f.length;i++){if(f[i]==='P'&&hit[i].size)bad.push(i);if('.ND'.includes(f[i])&&hit[i].size<(f[i]==='D'?2:1))todo.push(i)}
+return {hit:hit.map(a=>a.size),rays,steps,bad,todo,win:bad.length===0&&todo.length===0}
+}
+const T=(en,zh)=>ch?zh:en;
+let ch=false,mute=false,ac,idx,l,n,f,src=[],hist=[],res,cleared=new Set(),temp=0,delay=0;
+function notes(tones){
+if(mute)return;
+try{ac??=new AudioContext();if(ac.state==='suspended')ac.resume();let time=ac.currentTime;
+tones.forEach((freq,i)=>{let o=ac.createOscillator(),g=ac.createGain(),t=time+i*.068;o.frequency.value=freq*[1,1.122,.89,.75,1.26][chapter];o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.00001,t);g.gain.exponentialRampToValueAtTime(.068,t+.009);g.gain.exponentialRampToValueAtTime(.00001,t+.46);o.start(t);o.stop(t+.5)})}catch{}
+}
+function message(t,err=false){$('caption').innerHTML=t;$('caption').className=err?'err':''}
+function notice(t,e=false){clearTimeout(temp);message(t,e);temp=setTimeout(()=>message(tip(),!!res.bad.length),2300)}
+function draw(last=-1,hilite=-1){
+clue=null;activeHint=hilite;clearTimeout(temp);clearTimeout(delay);
+let before=res;res=trace(l,src);
+$('pick').textContent=T('Level '+(idx+1),'第 '+(idx+1)+' 关');$('tray').style.setProperty('--k',l.k);
+$('tray').innerHTML=Array.from({length:l.k},(_,i)=>svg(i<l.k-src.length?use('source'):path(starD,'#111953','stroke="#647cbe" stroke-width="5"'))).join('');
+$('tray').setAttribute('aria-label',(l.k-src.length)+' / '+l.k);
+$('undo').innerHTML=undoI+T('Undo','撤回');$('hint').innerHTML=hintI+T('Hint','提示');$('next').textContent=idx<49?T('Next level','下一关'):T('All levels','全部关卡');
+let g='',wires='',fg='',buttons='',X=i=>(i%n)*100,Y=i=>Math.floor(i/n)*100,point=i=>(X(i)+50)+' '+(Y(i)+48),lag=0;
+for(let i=0;i<f.length;i++){
+let t=f[i],x=X(i),y=Y(i),q=res.hit[i];
+if(t==='#'){
+ if(cloudAt(i)){
+ g+=group(x,y,1,mist(i));
+ buttons+='<button data-cloud aria-label="'+T('Cloud','云朵')+'" style="width:'+100/n+'%;height:'+100/n+'%;left:'+x/n+'%;top:'+y/n+'%"></button>'
+ }
+ continue
+}
+let changed=last>=0&&before&&q>before.hit[i]&&(!before.hit[i]||'DP'.includes(t)),ms=Math.min(430,(res.steps[i]||0)*48);
+if(changed)lag=Math.max(lag,ms);
+let b=faces(t,q);
+if(changed)b=faces(t,before.hit[i])+'<g class="fresh" style="animation-delay:'+ms+'ms">'+b+'</g>';
+g+=group(x,y,1,b);
+if((res.win||changed)&&'.ND'.includes(t)){
+let dt=res.win?300+Math.hypot(x-X(last),y-Y(last))*0.78:ms+40;
+fg+=group(x+72,y+24,res.win?1.38:.94,'<g class="gleam" style="animation-delay:'+dt+'ms">'+shine+'</g>')
+}
+if(src.includes(i))fg+=group(x,y,1,'<g '+(last===i?'class="fresh"':'')+'>'+circ(50,49,63,'url(#bloom)')+group(6,3,.88,use('source'))+'</g>');
+if(i===hilite)fg+=group(x,y,1,box(4,2,92,92,16,'#fff0914d','stroke="#fff4a2" stroke-width="7" style="animation:pulse .68s infinite"')+(src.includes(i)?'':group(23,21,.54,use('source'),'opacity=".57"')));
+if(t==='D'||t==='P')fg+=group(x,y,1,t==='D'?pair(q)+'<text x="50" y="88" text-anchor="middle" fill="#fff" stroke="#1c234f" stroke-width="3" paint-order="stroke" font-size="20" font-weight="bold">'+Math.min(2,q)+'/2</text>':moon(q));if(res.bad.includes(i))fg+=group(x,y,1,box(4,3,92,92,16,'none','stroke="#ffd1bc" stroke-width="5" style="animation:pulse 1s infinite"'));
+buttons+='<button aria-label="'+(src.includes(i)?'Star':({'.':'Tile','P':'Moon','D':'Twin','N':'Crystal'}[t]||'Mirror'))+' '+(Math.floor(i/n)+1)+'-'+(i%n+1)+'" style="width:'+100/n+'%;height:'+100/n+'%;left:'+x/n+'%;top:'+y/n+'%" data-i="'+i+'"></button>'
+}
+for(let r of res.rays){
+let bend=r.some(i=>'/\\'.includes(f[i])),bad=r.some(i=>f[i]==='P'),fresh=r[0]===last,d='M'+r.map(point).join('L');
+if(bend||fresh){
+if(bend){
+d='M'+point(r[0]);for(let a=1;a<r.length;a++){
+let i=r[a];
+if(a<r.length-1&&'/\\'.includes(f[i])){
+let towards=j=>(X(i)+50+(X(j)-X(i))*.21)+' '+(Y(i)+48+(Y(j)-Y(i))*.21);
+d+='L'+towards(r[a-1])+' Q'+point(i)+' '+towards(r[a+1]);
+}else d+='L'+point(i)
+}
+}
+let anim=fresh?'<animate attributeName="stroke-dashoffset" values="1;0" dur="'+Math.min(.48,.05*(r.length-1))+'s" fill="freeze"/><animate attributeName="opacity" values="1;1;'+(bend?.95:0)+'" keyTimes="0;0.53;1" dur="1s" fill="freeze"/>':'';
+wires+='<g '+(fresh?'stroke-dasharray="1" stroke-dashoffset="1"':'')+'>'+anim+line(d,bad?'#ff4160':worlds[chapter][5],10,'pathLength="1" opacity=".46"')+line(d,bad?'#ffb58b':'#ffffee',4,'pathLength="1"')+'</g>';
+if(bend||bad)for(let i of r.slice(1))if('/\\'.includes(f[i]))wires+=group(X(i)+50,Y(i)+48,.55,shine);
+}
+}
+$('pad').innerHTML=svg(g+wires+fg,'0 0 '+(100*n)+' '+(100*n))+buttons;
+
+ $('pad').style.setProperty('--n',n);hookBoard();
+progress();message(tip(),res.bad.length);
+main.classList.toggle('won',res.win);
+ if(res.win&&stages.length){taught[idx]='done';step=-1;stages=[];keep()}
+ renderLesson();
+if(res.win&&last>=0){winAfter(lag);delay=setTimeout(()=>{notes([523,659,784,1047,1318]);$('board').animate([{scale:'1'},{scale:'1.033'},{scale:'1'}],{duration:520})},lag+140)}
+else if(last>=0)notes(res.bad.length?[330,247]:[523,659,784,988,1175,1318].slice(0,Math.max(1,Math.min(6,res.todo.length+2,before.todo.length-res.todo.length+1))));
+}
+function tap(i){
+if(res.win)return;
+if(f[i]!=='.'){notice(describe(f[i]));return}
+if(src.includes(i)){if(!useUndo())return;freeKey='';hist.push(src.slice());src=src.filter(x=>x!==i);notes([587,392]);draw();return}
+if(src.length>=l.k){$('tray').animate([{marginLeft:'0'},{marginLeft:'-5px'},{marginLeft:'5px'},{marginLeft:'0'}],{duration:245});notice(canUndo()?T('Tap a star to take it back.','点一下星星就能收回'):T('Restart at the top right.','请从右上角重新开始'));return}
+freeKey='';hist.push(src.slice());src.push(i);draw(i)
+}
+function load(i,pre=[],past){
+idx=i;l=levels[i];f=l.rows.join('');n=l.rows.length;src=pre.slice();hist=past?past.slice():src.map((_,k)=>src.slice(0,k));res=null;
+$('modal').hidden=true;$('pad').className='';void $('pad').offsetWidth;$('pad').className='enter';draw();
+}
+
+$('hint').onclick=()=>hint();
+$('undo').onclick=()=>{if(!res.win&&hist.length&&useUndo()){freeKey='';src=hist.pop();draw();notes([587,392])}};
+$('reset').onclick=()=>{if(stepNow())finishLesson();travel(idx,true);notes([523,392])};
+
+// Script coordinates use the live board, numbered from A1 in the upper left.
+function lessonFor(j){
+ const s=(act,cn,en,mark={})=>({act,text:T(en,cn),...mark});
+ const put=(at,cn,en,mark={})=>s('tap',cn,en,{at,...mark});
+ const hold=(at,cn,en,mark={})=>s('press',cn,en,{at,...mark});
+ const intro=(id)=>({act:'card',id});
+ const p=(cn,en,mark)=>s('next',cn,en,mark),end=(cn,en,mark)=>s('free',cn,en,mark);
+ switch(j+1){
+ case 1:return [
+ p('用 2 颗星星点亮全部 10 格。想想看，放在哪儿能一次照亮更多格子？','Light all 10 tiles with just 2 stars. Where can one star reach the most tiles?',{hud:'tray'}),
+ p('星光沿横竖传播，遇云停止。右上角 D1 只能从这一列的 3 格照亮。','Starlight travels in rows and columns. Clouds block it. Only these 3 tiles can light D1.',{gold:'D1',blue:'D1 D2 D3'}),
+ hold('D3','按住 D3 预览光路，松开不会放下星星。','Hold D3 to preview its light. Release without placing a star.'),
+ put('D3','D3 能同时照亮这排和这列。轻点一下，把第一颗星星放在这里。','D3 lights both the row and the column. Tap it to place your first star.'),
+ end('还差 4 格。试着在左边这一列找个位置，一次全部点亮。','Four tiles left. Find a spot in the left column that lights them all.',{blue:'A2 A3 A4'})
+ ];
+ case 2:return [
+ {act:'gift'},
+ p('每局有 5 次撤回。点下方按钮退一步，或直接点星星收回，都会用掉 1 次。','You have 5 undos per try. Tap Undo or tap a placed star to take it back. Both cost one undo.',{hud:'undo'}),
+ s('hint','点一下「提示」，先看推理，再找落点。这次免费。','Tap Hint for a clue, then see where to place a star. This one is free.',{hud:'hint'}),
+ p('A1 右边有云，只能从左列照亮。放在 A3 还能顺带照亮 B3。','A cloud blocks the right of A1. Only the left column reaches it. A3 also lights B3.',{gold:'A1',blue:'A1 A2 A3'}),
+ put('A3','点 A3 放下星星，看看刚才的推理。','Tap A3 to see how that works.',{gold:'A1'}),
+ end('剩下两颗交给你了。下次卡住时，再点一次提示就能看落点，第二次免费。','Two stars left. When you need a hint, tap again for the exact spot at no extra cost.')
+ ];
+ case 11:return [intro('N'),
+ p('C4 的左边和上方都没有通路。晶石自己不能放星星，只有 D4 能照亮它。','C4 has no path above or to the left. The crystal cannot hold a star, so only D4 can light it.',{gold:'C4',blue:'D4'}),
+ put('D4','轻点 D4，把第一颗晶石点亮。','Tap D4 to light the first crystal.',{gold:'C4'}),
+ end('还有 B1。星光能穿过晶石，试试把剩下的格子一起照亮。','Light passes through B1. Find one spot that lights it and every remaining tile.',{gold:'B1'})
+ ];
+ case 16:return [intro('P'),
+ p('先看 A4 的月亮。放在红叉位置，星光都会照到它。','Look at the moon on A4. A star on any red cross would wake it up.',{gold:'A4',red:'A3 B4 C4 D4'}),
+ p('底行都不能放。C4 只剩 C3 能照到，D4 也只剩 D3。','The bottom row is out. Only C3 can light C4, and only D3 can light D4.',{gold:'C4 D4',blue:'C3 D3'}),
+ put('C3','点 C3，让光从上面照到 C4。','Tap C3 to light C4 from above.',{gold:'C4'}),
+ put('D3','再点 D3，照亮 D4。两颗星星可以相邻。','Now tap D3 to light D4. Stars can sit side by side.',{gold:'D4'}),
+ end('最后一颗放在哪里，能照亮剩下的格子，又不吵醒月亮？','Where can the last star light the rest without waking the moon?')
+ ];
+ case 22:return [intro('/'),
+ p('看左边的 A2 和上方的 B1。把星星放在 C2，光会沿这一排前进，也会向上射到斜镜。','Look at A2 and B1. From C2, one ray crosses the row and another reaches the mirror above.',{gold:'B1 A2',blue:'C2'}),
+ hold('C2','按住 C2。看向上的光怎样在 C1 转向左边，照到 B1。','Hold C2. Watch the upward ray turn left at C1 and reach B1.',{gold:'B1'}),
+ put('C2','轻点 C2。直线会淡去，转弯的光路会留下。','Tap C2. Straight rays fade, while reflected paths stay visible.',{gold:'B1'}),
+ end('还剩 1 颗星星。找一个能同时照亮底排和右侧的位置。','One star left. Find a spot that lights both the bottom row and the right side.')
+ ];
+ case 32:return [intro('D'),
+ p('C3 只能从这一列照亮。选 C1 和 C4，能顺带照亮最上排和最下排。','Only this column reaches C3. C1 and C4 also cover the top and bottom rows.',{gold:'C3',blue:'C1 C2 C4'}),
+ put('C4','点 C4，先点亮一个星槽。','Tap C4 to fill the first slot.',{gold:'C3'}),
+ put('C1','现在是 1/2。再点 C1，让另一颗星星照到 C3。','One of two. Tap C1 to light C3 from a different star.',{gold:'C3'}),
+ end('两个星槽都亮了！还有 1 颗星星，试着把左边的格子一起点亮。','Both slots are full! Use your last star to finish the left side.',{gold:'C3'})
+ ];
+ default:return []
+ }
+}
+const tutorials=[1,2,11,16,22,32];
+const tags={N:['Crystal','禁放格 · 晶石'],P:['Sleeping moon','禁照格 · 月亮'],'/':['Mirror','反射格 · 斜镜'],D:['Twin tile','双照格 · 双星']};
+function ruleBody(c){return {
+ N:T('A crystal needs light but cannot hold a star. Light passes right through it.','晶石上不能放星星，但必须点亮它。星光会穿过晶石，继续向前。'),
+ P:T('Keep the moon asleep. Light travels through its tile, but even one ray will wake it.','月亮不能被照到。星光会穿过它，只要有一束光经过，就会把它吵醒。'),
+ '/':T('A mirror turns a ray by 90°. It cannot hold a star and does not need to be lit.','星光碰到斜镜会转 90°。镜面上不能放星星，也不需要点亮。'),
+ D:T('Fill both slots with two different stars. A reflected ray from the same star still counts once. You cannot place a star here.','双星格上不能放星星。它需要两颗不同的星星照亮，同一颗星反射回来也只算一次。')
+}[c]}
+
+
+
+const tourLevel=Number(new URLSearchParams(location.search).get('guide'));
+const isolated=tutorials.includes(tourLevel);
+let taught={},stages=[],step=-1,opened='',pointer=null,clue=null,freeKey='';
+const stepNow=()=>stages[step];
+const locked=()=>!!stepNow()&&stepNow().act!=='free';
+const sq=i=>String.fromCharCode(65+i%n)+(Math.floor(i/n)+1);
+const toIdx=s=>s.charCodeAt(0)-65+(Number(s.slice(1))-1)*n;
+const list=str=>str?str.split(' ').map(toIdx):[];
+const spot=i=>$('pad').querySelector('[data-i="'+i+'"]');
+function placeLabel(i,c){
+ let b=spot(i);if(!b)return;
+ b.classList.add(c);
+ if(!b.querySelector('small'))b.insertAdjacentHTML('beforeend','<small>'+sq(i)+'</small>')
+}
+function showMarks(o){
+ for(let x of ['blue','gold','red'])for(let i of list(o[x]))placeLabel(i,'mark-'+x);
+ if(o.at){
+ let i=toIdx(o.at),b=spot(i);
+ placeLabel(i,'mark-at');
+ if(b)b.insertAdjacentHTML('beforeend','<span class="finger">'+svg(path('M29 48V19C29 7 45 7 45 19V41C45 33 58 32 61 42C66 37 75 40 76 48Q88 47 88 60V72Q87 81 79 92H42L15 64C7 54 19 44 29 55Z','#fff8df','stroke="#573959" stroke-width="5" stroke-linejoin="round"')+line('M45 39V50 M61 42V51 M76 48V55','#ccb59f',3))+'</span>');
+ }
+}
+function cleanup(){
+ for(let b of $('pad').querySelectorAll('button')){b.className='';b.disabled=false;b.replaceChildren()}
+ for(let id of ['undo','tray','hint'])$(id).classList.remove('callout');
+ $('ghost').innerHTML='';$('coach').hidden=true;$('learn').hidden=true;
+ main.classList.remove('lesson','toolsLesson','withClue','study');
+ $('hint').classList.remove('second');
+ $('hint').removeAttribute('data-cost');
+ counter();
+}
+function drawTags(){
+ let types=['N','P','/','D'].filter(t=>f.includes(t)||(t==='/'&&f.includes('\\')));
+ $('modes').innerHTML=types.map(t=>'<button data-type="'+t+'" aria-label="'+T(...tags[t])+'">'+svg(faces(t,0))+'</button>').join('');
+ for(let b of $('modes').children)b.onclick=()=>{opened=b.dataset.type;renderLesson()};
+ let newOne=stepNow()&&stages[0]?.act==='card';
+ $('modes').classList.toggle('firstRule',!!newOne);
+ $('modes').dataset.new=T('NEW','新');
+ $('modes').hidden=!types.length;
+}
+function panel(top,body,btn,handler,close){
+ $('coach').hidden=false;
+ $('coachLabel').textContent=top;$('coachText').textContent=body;
+ $('continue').hidden=!btn;$('continue').textContent=btn||'';$('continue').onclick=handler;
+ $('dismiss').textContent=close?T('Close','关闭'):T('Skip','跳过引导');
+ $('dismiss').onclick=close||finishLesson;
+}
+function card(type,review=false){
+ let gift=type==='gift';
+ $('learn').hidden=false;
+ $('lessonPic').innerHTML=gift?hintI:svg(faces(type,0));
+ $('lessonPic').className=gift?'gift':'';
+ $('lessonName').textContent=gift?T('3 starter hints','初始提示 ×3'):T(...tags[type]);
+ $('lessonText').textContent=gift?T('A hint explains where to look, then shows a move. Your balance carries over. Let’s try one for free.','提示先讲思路，再告诉你放在哪儿。剩余次数可以带到下一关。先免费试一次吧。'):ruleBody(type);
+ $('startLesson').textContent=review?T('Got it','知道了'):gift?T('Try it','试一试'):T('Start','开始');
+ $('skipCard').hidden=review;$('skipCard').textContent=T('Skip tutorial','跳过引导');
+ $('skipCard').onclick=finishLesson;
+ $('startLesson').onclick=()=>{if(review){opened='';renderLesson()}else{
+ let start=$('lessonPic').getBoundingClientRect();nextStep();
+ if(gift){
+ let end=$('hint').getBoundingClientRect();
+ for(let i=0;i<3;i++){
+ let token=document.createElement('div');token.innerHTML=hintI;
+ token.style.cssText='position:fixed;z-index:18;pointer-events:none;width:29px;height:29px;background:#ffdc69;border-radius:50%;padding:4px;left:'+(start.x+start.width/2-14)+'px;top:'+(start.y+start.height/2-14)+'px';
+ document.body.append(token);
+ let x=end.x+end.width/2-start.x-start.width/2,y=end.y+end.height/2-start.y-start.height/2;
+ token.animate([{opacity:0,transform:'scale(.5)'},{opacity:1,transform:'translate('+((i-1)*38)+'px, 12px)'},{opacity:1,transform:'translate('+x+'px,'+y+'px) scale(.75)'}],{delay:i*80,duration:515,easing:'ease-in',fill:'both'}).onfinish=()=>token.remove()
+ }
+ $('hint').animate([{scale:1},{scale:1.13},{scale:1}],{delay:410,duration:400})
+ }
+}};
+}
+function renderLesson(){
+ cleanup();drawTags();main.classList.toggle('beginner',idx===0);
+ if(res.win)return;
+ if(stages.length)stages=lessonFor(idx);
+ let s=stepNow();
+ if(opened){card(opened,true);return}
+ if(!s){if(clue){const layer=clue.layer;clue={...findClue(),layer};renderClue()}return}
+ if(s.act==='card'||s.act==='gift'){card(s.id||'gift');return}
+ main.classList.add('lesson');
+ if(s.hud&&s.hud!=='tray')main.classList.add('toolsLesson');
+ if(s.hud)$(s.hud).classList.add('callout');
+ $('hint').disabled=s.act!=='hint';$('undo').disabled=true;
+ if(s.act==='hint')$('hint').querySelector('strong').textContent=T('Free','免费');
+ let free=s.act==='free',btn=s.act==='next'?T('Next','下一步'):free?T('Got it','我来试试'):'';
+ panel(T('Step ','第 ')+(step+1)+' / '+stages.length+T('',' 步'),s.text,btn,free?finishLesson:nextStep);
+ if(free)$('dismiss').textContent=T('Close','收起');
+ let x=s.at?toIdx(s.at):-1;
+ for(let b of $('pad').querySelectorAll('button'))b.disabled=!free&&Number(b.dataset.i)!==x;
+ showMarks(s);
+}
+function nextStep(){
+ if(!stepNow())return;
+ step++;if(!stepNow())return finishLesson();
+ taught[idx]=step;keep();renderLesson()
+}
+function finishLesson(){
+ if(stages.length)taught[idx]='done';
+ step=-1;stages=[];opened='';keep();renderLesson()
+}
+function setupLesson(force=false){
+ stages=lessonFor(idx);step=-1;opened='';clue=null;freeKey='';
+ if(stages.length&&!res.win){
+ let prior=taught[idx];
+ if(force)step=0;
+ else if(Number.isInteger(prior)&&stages[prior])step=prior;
+ else if(prior!=='done'&&!cleared.has(idx)&&!src.length)step=0;
+ }
+ if(step===0&&idx===1&&hints!==3)step=1;
+ if(step>=0){taught[idx]=step;keep()}
+ renderLesson()
+}
+function clickCell(i){
+ if(res.win||opened)return;
+ let s=stepNow();
+ if(s?.act==='free'){finishLesson();tap(i);return}
+ if(!s)return tap(i);
+ if(i!==toIdx(s.at||'A1'))return;
+ if(s.act==='press'){
+ let b=spot(i);b?.animate([{scale:1},{scale:.88},{scale:1}],{duration:300});
+ $('coachText').textContent=T('Keep holding the tile for a moment, then release.','请按住这格片刻，看到虚线光路后再松手。');return
+ }
+ if(s.act==='tap'){tap(i);if(!res.win)nextStep()}
+}
+function ghostRay(i,explain=false){
+ const q=trace(l,[i]),bad=q.bad.length>0,html=[];
+ let c=bad?'#ff4760':'#fffacd',color=bad?'#ff3c56':'#ffef8b';
+ const pt=k=>(k%n*100+50)+' '+(Math.floor(k/n)*100+48);
+ q.hit.forEach((hit,j)=>{
+ if(!hit||f[j]==='#')return;
+ let fresh=res.todo.includes(j),wrong=f[j]==='P';
+ if(fresh||wrong)html.push(group((j%n)*100,Math.floor(j/n)*100,1,box(4,3,92,91,16,wrong?'#ff263baf':color+'69',round(wrong?'#ff2839':c,4))));
+ });
+ for(let r of q.rays){
+ let d='M'+r.map(pt).join('L');
+ html.push(line(d,'#16124794',10),line(d,c,6,'stroke-dasharray="10 11"'));
+ }
+ html.push(group(i%n*100+19,Math.floor(i/n)*100+15,.62,use('source'),'opacity=".87"'));
+ $('ghost').innerHTML=svg(html.join(''),'0 0 '+n*100+' '+n*100);
+ if(!explain){
+ let txt=bad?T('This would wake the moon!','这里的光会吵醒月亮！'):T('Release to cancel. Tap to place.','松开取消预览，轻点放下星星。');
+ if(stepNow()||clue)$('coachText').textContent=txt;else message(txt,bad)
+ }
+}
+function releasePreview(ok){
+ let h=pointer;if(!h)return;
+ clearTimeout(h.timer);pointer=null;
+ if(h.shown){
+ $('ghost').replaceChildren();main.classList.remove('previewing');
+ if(ok&&stepNow()?.act==='press')nextStep();
+ else if(stepNow()||clue)renderLesson();else message(tip(),!!res.bad.length)
+ }
+}
+function hookBoard(){
+ for(let b of $('pad').querySelectorAll('button')){
+ let i=Number(b.dataset.i),ignore=false;
+ b.onclick=e=>{
+ if(ignore&&e.detail!==0)return;
+ if(Number.isNaN(i)){if(!locked())notice(T('Clouds block starlight.','云朵会挡住星光，这里不需要点亮'));return}
+ clickCell(i)
+ };
+ if(f[i]!=='.'||src.includes(i))continue;
+ b.oncontextmenu=e=>e.preventDefault();
+ b.onpointerdown=e=>{
+ if(e.button!==0||!e.isPrimary||b.disabled||res.win||opened)return;
+ releasePreview(false);ignore=false;
+ const h=pointer={id:e.pointerId,x:e.clientX,y:e.clientY,shown:false};
+ b.setPointerCapture?.(e.pointerId);
+ h.timer=setTimeout(()=>{if(pointer!==h)return;ignore=h.shown=true;main.classList.add('previewing');ghostRay(i)},300);
+ };
+ b.onpointermove=e=>{if(pointer?.id===e.pointerId&&Math.hypot(e.clientX-pointer.x,e.clientY-pointer.y)>24){ignore=true;releasePreview(false)}};
+ b.onpointerup=e=>{if(pointer?.id===e.pointerId)releasePreview(true)};
+ b.onlostpointercapture=b.onpointercancel=e=>{if(pointer?.id===e.pointerId){ignore=true;releasePreview(false)}};
+ b.onkeydown=e=>{if(e.key===' '&&!e.repeat&&stepNow()?.act==='press'){e.preventDefault();ghostRay(i);b.onkeyup=u=>{if(u.key===' '){u.preventDefault();b.onkeyup=null;nextStep()}}}}
+ }
+}
+window.addEventListener('blur',()=>releasePreview(false));
+function findClue(){
+ const wrong=src.find(i=>!l.sol.includes(i));
+ if(wrong!==undefined)return {wrong,first:T('One star is out of place. Find it before adding another.','有一颗星星位置不对。先找出它，再继续放。'),second:T('Take back the star on '+sq(wrong)+'. This uses one undo.','收回 '+sq(wrong)+' 的星星，会消耗 1 次撤回。')};
+ let trials=Array.from(f,(t,i)=>t==='.'&&!src.includes(i)?{i,q:trace(l,[i])}:null).filter(Boolean);
+ let rows=res.todo.map(j=>{
+ let possible=trials.filter(z=>z.q.hit[j]),valid=possible.filter(z=>!z.q.bad.length);
+ let need=(f[j]==='D'?2:1)-res.hit[j];
+ return {j,valid,need,reject:possible.filter(z=>z.q.bad.length&&z.i!==j)}
+ }).sort((a,b)=>a.valid.length-b.valid.length||a.j-b.j);
+ let row=rows.find(r=>r.valid.some(z=>l.sol.includes(z.i)));if(!row)return null;
+ const {j,valid,need,reject}=row;
+ const pick=valid.filter(z=>l.sol.includes(z.i)).sort((a,b)=>res.todo.filter(m=>b.q.hit[m]).length-res.todo.filter(m=>a.q.hit[m]).length)[0];
+ const loc=sq(j),pos=sq(pick.i),nspots=valid.length;
+ const reflected=pick.q.rays.some(ray=>ray.includes(j)&&ray.slice(0,ray.indexOf(j)).some(i=>'/\\'.includes(f[i])));
+ let first=reject.length?T('Red crosses wake the moon. Only '+nspots+' safe spot(s) reach '+loc+'.','红叉位置会吵醒月亮。排除它们后，能照到 '+loc+' 的只剩 '+nspots+' 处。'):
+ f[j]==='D'?T(loc+' needs '+need+' more distinct star(s). Look along its paths.',loc+' 还差 '+need+' 颗不同的星星，沿光路找落点。'):
+ f[j]==='N'?T('You cannot place a star on '+loc+'. Shine through it from a marked tile.',loc+' 是晶石，上面不能放星星。从蓝框位置把它照亮。'):
+ src.length===l.k-1?T('One star left. Find the spot that lights '+loc+' and all remaining tiles.','只剩一颗星星了。找一个能同时照到 '+loc+' 和其他未亮格的位置。'):
+ nspots===1?T('Only one spot can reach '+loc+'. Check the edges and clouds.','观察 '+loc+' 周围的云和边界，只有一个位置能照到它。'):
+ T(nspots+' spots reach '+loc+'. Look for one that also lights another row or column.',loc+' 有 '+nspots+' 个候选位置，看看哪处能兼顾其他格子。');
+ if(reflected)first+=T(' Trace the mirror.','留意斜镜。');
+ return {first,second:T('Place a star on '+pos+'.','在 '+pos+' 放一颗星星。'),gold:loc,blue:valid.map(z=>sq(z.i)).join(' '),red:reject.map(z=>sq(z.i)).join(' '),at:pos,reflected};
+}
+function renderClue(){
+ main.classList.add('withClue');
+ let two=clue.layer===2;
+ panel(T('Hint ','提示 ')+clue.layer+'/2',two?clue.second:clue.first,two?T('Got it','知道了'):T('Show move · Free','看落点 · 免费'),two?dropClue:hint,dropClue);
+ $('hint').disabled=false;$('hint').querySelector('strong').textContent=T('Free','免费');
+ if(!two)showMarks({...clue,at:null});
+ else if(clue.wrong!==undefined)placeLabel(clue.wrong,'mark-wrong');
+ else{if(clue.reflected)ghostRay(toIdx(clue.at),true);showMarks({at:clue.at})}
+}
+function dropClue(){clue=null;renderLesson()}
+function hint(){
+ if(res.win||opened)return;
+ if(stepNow()?.act==='hint'){nextStep();return}
+ if(locked())return;
+ if(stepNow())finishLesson();
+ if(!clue){
+ let id=idx+':'+src.join(',');
+ if(freeKey!==id&&!uh&&!hints)return;
+ clue=findClue();if(!clue)return;
+ if(freeKey!==id&&!uh)hints--;freeKey=id;clue.layer=1;keep();
+ }else clue.layer=2;
+ renderLesson();notes([660,880])
+}
+
+
+const cloudBody='M23 77C3 77 0 50 21 46C22 33 31 27 41 30C51 11 78 20 78 43C101 43 101 77 80 77Z';
+function layerCloud(k){
+ let [a,b,c]=[['afc0ff','8097d7','526cae'],['b6e7ff','7bb6e1','4c83ba'],['95d3c4','64afa5','3c807d'],['ccbcfb','9680c4','66569e'],['f7d9fa','c2a2dd','a67ec9']][k];
+ return '<defs>'+gradient('mist'+k,a+' '+b+' '+c)+'</defs>'+path(cloudBody,'#0d1c462b','transform="translate(0 4)"')+path(cloudBody,'url(#mist'+k+')')+path('M12 67Q17 61 29 65Q42 47 59 61Q76 52 91 64Q90 77 78 77H24Q15 77 12 67','#ffffff17')+line('M28 43Q31 35 43 36Q51 20 64 29','#fff9',3.5)+line('M78 49Q86 49 88 57','#fffa',3);
+}
+function cloudAt(i){
+ const x=i%n,y=Math.floor(i/n),has=(dx,dy)=>{
+ let a=x+dx,b=y+dy;
+ for(;a>=0&&a<n&&b>=0&&b<n;a+=dx,b+=dy)if(f[a+b*n]!=='#')return true;
+ return false};
+ return has(-1,0)&&has(1,0)||has(0,-1)&&has(0,1)
+}
+function mist(i){
+ let flip=(i+idx)%2,sc=[.82,.89,.84,.9][(i+idx)%4];
+ return group(50*(1-sc),50*(1-sc)+((i%3)-1)*2,sc,use('puff'+chapter,flip?'transform="translate(100 0) scale(-1 1)"':''),'class="mist" opacity=".75"')
+}
+document.querySelector('#source').parentNode.insertAdjacentHTML('beforeend',many(5,k=>'<g id="puff'+k+'">'+layerCloud(k)+'</g>'));
+let uu=false,uh=false,hints=3,spent={},stacks={},activeHint=-1,winReward=false,finalWin=false;
+const remaining=()=>5-(spent[idx]||0);
+const canUndo=()=>idx===0||uu||remaining()>0;
+function resumeResources(){
+ uu=saved.uu===true;uh=saved.uh===true;
+ const budget=3+Math.floor(cleared.size/10);
+ hints=Number.isInteger(saved.hints)?Math.max(0,Math.min(saved.hints,budget)):budget;
+ for(let i=0;i<50;i++){
+ let n=saved.spent?.[i],lv=levels[i];
+ spent[i]=Number.isInteger(n)&&n<=5&&n>=0?n:0;
+ let stack=saved.stacks?.[i];
+ if(Array.isArray(stack)&&stack.every(b=>Array.isArray(b)&&b.length<=lv.k&&new Set(b).size===b.length&&b.every(a=>Number.isInteger(a)&&lv.rows.join('')[a]==='.')))stacks[i]=stack;
+ }
+}
+function counter(){
+ let u=uu?'∞':remaining(),h=uh?'∞':hints;
+ $('undo').innerHTML=undoI+T('Undo','撤回')+'<strong>'+u+'</strong>';
+ $('hint').innerHTML=hintI+T('Hint','提示')+'<strong>'+h+'</strong>';
+ $('undo').disabled=res.win||!hist.length||!canUndo();
+ $('hint').disabled=res.win||(!uh&&hints===0&&freeKey!==idx+':'+src.join(','))||(!canUndo()&&src.some(i=>!l.sol.includes(i)));
+ $('undo').setAttribute('aria-label',T('Undos left ','剩余撤回次数 ')+u);
+ $('hint').setAttribute('aria-label',T('Hints left ','剩余提示次数 ')+h);
+ $('undo').title=T('5 per attempt. Taking back a star also costs one.','每局 5 次，点星星收回也扣 1 次');
+ $('hint').title=T('Start with 3. Earn 1 every 10 new levels.','初始 3 次，每通关 10 个不同关卡加 1 次');
+}
+function useUndo(){
+ if(idx===0)return true;
+ if(!canUndo()){notice(T('No undos left. Restart to try again.','撤回已用完，可从右上角重新开始'));return false}
+ if(!uu)spent[idx]=(spent[idx]||0)+1;
+ return true
+}
+
+function devPanel(){
+ $('journey').hidden=true;$('total').hidden=true;$('dev').hidden=false;
+ $('panelTitle').textContent=T('Developer settings','开发者设置');
+ $('dev').innerHTML='<div><b>'+T('Playtest','试玩选项')+'</b><button id="allDev"></button></div>'+['uu','uh'].map((id,i)=>'<button id="'+id+'" role="switch">'+(i?T('Unlimited hints','无限提示'):T('Unlimited undos','无限撤回'))+'<i></i></button>').join('')+
+ '<button id="erase">'+(isolated?T('Restart preview at Level 1','从第 1 关重新试玩'):T('Reset all progress','清空所有通关记录'))+'</button>'+
+ '<button id="devBack">'+T('Back to map','返回星图')+'</button>';
+ function refresh(){
+  $('uu').setAttribute('aria-checked',uu);$('uh').setAttribute('aria-checked',uh);
+  $('allDev').textContent=uu&&uh?T('Restore limits','恢复限制'):T('Both unlimited','全部无限');
+ }
+ let toggle=(a,b)=>{uu=a;uh=b;keep();counter();message(tip(),!!res.bad.length);refresh()};
+ $('uu').onclick=()=>toggle(!uu,uh);$('uh').onclick=()=>toggle(uu,!uh);$('allDev').onclick=()=>toggle(!(uu&&uh),!(uu&&uh));
+ $('devBack').onclick=()=>{$('journey').hidden=false;showMap();$('openDev').focus()};
+ $('erase').onclick=confirmReset;
+ refresh();$('panel').scrollTop=0;$('close').focus({preventScroll:true});
+}
+function confirmReset(){
+ $('panelTitle').textContent=isolated?T('Restart preview?','重新试玩？'):T('Reset all progress?','清空所有通关记录？');
+ const info=isolated?T('Only this preview will restart. Your saved game will stay intact.','仅重开当前试玩，正式存档不会改变。'):
+ T('Erase all cleared levels, unfinished boards and tutorial history in this browser? This cannot be undone.','将清空当前浏览器里的全部通关记录、未完成棋盘和教学进度。此操作无法撤销。');
+ $('dev').innerHTML='<p>'+info+'</p><p>'+T('Start the Level 1 tutorial with 3 hints and both unlimited options off.','从第 1 关引导重新开始，提示恢复为 3 次，两个无限选项都会关闭。')+'</p>'+
+ '<button id="confirmReset">'+(isolated?T('Restart preview','重新试玩'):T('Erase & start Level 1','确认清空并从第 1 关开始'))+'</button><button id="cancelReset">'+T('Cancel','取消')+'</button>';
+ $('cancelReset').onclick=devPanel;$('confirmReset').onclick=resetProgress;
+ $('cancelReset').focus();
+}
+function resetProgress(){
+ let persisted=true;
+ if(!isolated){
+  try{
+   localStorage.setItem(key,JSON.stringify({at:0,done:[],zh:ch,muted:mute}));
+   for(const old of ['starfall.dev.1','starfall.journey.1'])localStorage.removeItem(old);
+  }catch{persisted=false}
+ }
+ const url=new URL(location.href);
+ url.searchParams.delete('l');
+ if(isolated)url.searchParams.set('guide','1');
+ if(url.href!==location.href)try{history.replaceState(null,'',url)}catch{}
+ cleared.clear();saved={};taught={};spent={};stacks={};hints=3;uu=false;uh=false;
+ current=levels.map(()=>[]);stages=[];step=-1;
+ $('dev').hidden=true;
+ travel(0,true,true);
+ if(!persisted)window.alert(T('The game restarted, but browser storage is unavailable. Progress may return on reload.','已从第 1 关开始。浏览器存储不可用，刷新后旧进度可能重新出现。'));
+}
+function settleWin(){
+ winReward=false;finalWin=false;
+ if(!res.win||cleared.has(idx))return;
+ cleared.add(idx);finalWin=cleared.size===50;
+ if(cleared.size%10===0){hints++;winReward=true}
+}
+function endCard(){
+ const complete=cleared.size===50,full=chapterCleared(chapter);
+ $('closing').textContent=T('Level '+(idx+1)+'  ·  ','第 '+(idx+1)+' 关  ·  ')+chapterName(chapter);
+ $('victory').textContent=finalWin?T('All skies lit!','星海全点亮！'):full&&idx%10===9?T('Chapter clear!','章节完成！'):T('Level clear!','通关成功！');
+ $('medal').innerHTML=svg(
+ '<defs>'+gradient('awardHalo','fffccaed ffc44d00','cx=".5" cy=".5" r=".5"')+gradient('bank','f8fdff b3bcf5 7879d4')+'</defs>'+
+ circ(140,87,91,'url(#awardHalo)')+
+ many(10,j=>spin(-114+j*25.33,path('M135 48L130 0H151L145 48Z','#fff5c633'),140,88))+
+ many(10,j=>group(28+(j*67)%226,24+(j*41)%93,.5+j%3*.26,shine))+
+ group(0,76,1.06,path(cloudBody,'url(#bank)'))+group(173,67,1.1,path(cloudBody,'url(#bank)'))+
+ group(79,9,1.22,use('source'),'class="medalStar"')+
+ group(53,87,.92,path(cloudBody,'url(#bank)'))+group(126,90,.83,path(cloudBody,'url(#bank)'))+
+ group(81,57,.83,shine)+group(201,42,.8,shine),'0 0 280 164');
+ $('countText').textContent=T('Chapter progress','本章进度');
+ $('countValue').textContent=[...cleared].filter(i=>Math.floor(i/10)===chapter).length+' / 10';
+ $('lights').innerHTML=many(10,j=>'<i class="'+(cleared.has(chapter*10+j)?'lit':'')+'"></i>');
+ $('bonus').classList.toggle('earned',winReward);
+ $('bonus').innerHTML=hintI+(winReward?T('10 new levels cleared · +1 hint','累计通关 '+cleared.size+' 关，提示 +1'):complete?T('50 levels cleared','已通关全部 50 关'):T('Next hint in '+(10-cleared.size%10)+' new levels','再通关 '+(10-cleared.size%10)+' 个新关卡，提示 +1'));
+ $('go').textContent=finalWin||idx===49?T('Star map','查看星图'):idx%10===9?T('Next · ','前往')+chapterName(chapter+1):T('Next level','下一关');
+ $('again').textContent=T('Replay','再玩一次');
+ $('look').textContent=T('View board','查看棋盘');
+ $('result').hidden=false;
+ $('go').focus({preventScroll:true})
+}
+function hideEnd(){
+ clearTimeout(wonTimer);$('result').hidden=true;main.classList.remove('pending');$('play').inert=false;
+}
+function winAfter(ms){
+ hideEnd();main.classList.add('pending');$('play').inert=true;
+ wonTimer=setTimeout(()=>{if(res.win)endCard()},Math.min(1080,ms+720))
+}
+$('again').onclick=()=>travel(idx,true);
+$('look').onclick=()=>{hideEnd();$('next').focus({preventScroll:true})};
+$('go').onclick=()=>{hideEnd();if(finalWin||idx===49)menu();else travel(idx+1)};
+
+
+
+const key='starfall.play.1';
+function readProgress(){
+ function read(k){
+  try{
+   const data=JSON.parse(localStorage.getItem(k));
+   return data&&Number.isInteger(data.at)&&data.at>=0&&data.at<levels.length?data:null;
+  }catch{return null}
+ }
+ const currentSave=read(key);
+ if(currentSave)return currentSave;
+ // Keep both original saves intact. Prefer progress from the main link over testing.
+ const journey=read('starfall.journey.1'),dev=read('starfall.dev.1');
+ const played=s=>s&&(s.at>0||s.done?.length||s.boards?.[0]?.length||s.taught?.[0]);
+ const old=played(journey)?journey:dev||journey;
+ return {...old,zh:false,uu:false,uh:false};
+}
+let current={},saved={},lastFocus,selection=0,wonTimer=0;
+if(!isolated)saved=readProgress();
+const legalIndex=i=>Number.isInteger(i)&&i>=0&&i<50;
+if(Array.isArray(saved.done))cleared=new Set(saved.done.filter(legalIndex));
+taught=saved.taught||{};resumeResources();ch=saved.zh===true;mute=!!saved.muted;
+function keep(){
+ if(idx==null||isolated)return;
+ current[idx]=[...src];stacks[idx]=hist.slice(-48);
+ try{localStorage.setItem(key,JSON.stringify({done:[...cleared],boards:current,taught,hints,spent,stacks,uu,uh,at:idx,zh:ch,muted:mute}))}catch{}
+}
+function readBoard(i){
+ let board=saved.boards?.[i],lv=levels[i];
+ return Array.isArray(board)&&board.length<=lv.k&&new Set(board).size===board.length&&board.every(j=>Number.isInteger(j)&&lv.rows.join('')[j]==='.')?board:[]
+}
+for(let i=0;i<50;i++)current[i]=readBoard(i);
+function chapterName(i){return T(worlds[i][1],worlds[i][0])}
+function describe(c){
+ if(c==='N')return T('Light crystals from another tile.','晶石上不能放星星，从别处照亮它');
+ if(c==='P')return T('Keep the sleeping moon in the dark.','避开月亮，别把它吵醒');
+ if(c==='D')return T('Light both slots with two different stars.','双星格需要两颗不同的星星照到');
+ if('/\\'.includes(c))return T('Mirrors turn starlight by 90°.','遇到斜镜，星光会转弯');
+ return T('Tap a tile to light its row and column.','点格子放星星，照亮所在行列')
+}
+function tip(){
+ if(res.win)return cleared.size===50?T('All 50 skies are glowing!','50 关全部点亮！'):idx%10===9&&chapterCleared(chapter)?T('Chapter complete!','这一章的星星都亮了！'):T('Every tile is glowing!','整片星海都亮了！');
+ if(!canUndo()&&src.length&&(res.bad.length||src.length===l.k))return T('No undos left. Restart at the top right.','撤回已用完，可从右上角重新开始');
+ if(res.bad.length)return T('Moon awake! Move the star.','月亮醒了！移走照到它的星星');
+ if(l.k===src.length)return T('Tap a star to take it back.','星星用完了，点它就能收回');
+ if(!src.length&&idx===0)return describe('.');
+ if(!src.length&&idx===1)return T('Clouds block starlight.','云朵会挡住星光');
+ if(!src.length&&idx===2)return T('Lit tiles can also hold a star.','已经亮起的普通格也能放星星');
+ if(res.todo.some(i=>f[i]==='D'&&res.hit[i]===1))return T('One more star for the twin tile.','双星格还缺一颗星的光');
+ if(res.todo.length===1)return T('Just one tile left!','还差最后一格！');
+ if(res.todo.some(i=>f[i]==='N'))return describe('N');
+ if(f.includes('P'))return describe('P');
+ if(f.includes('/')||f.includes('\\'))return describe('/');
+ if(f.includes('D'))return describe('D');
+ return T('Light up every tile.','照亮所有格子')
+}
+function chapterCleared(j){return Array.from({length:10},(_,i)=>cleared.has(10*j+i)).every(Boolean)}
+function progress(){
+ let prev=cleared.has(idx);settleWin();
+ $('pips').innerHTML=many(10,i=>'<i class="'+(cleared.has(chapter*10+i)?'done ':'')+(idx%10===i?'now':'')+'"></i>');
+ $('world').textContent=chapterName(chapter);
+ $('next').textContent=idx===49?T('Star map','查看星图'):idx%10===9?T('Next · ','前往')+chapterName(chapter+1):T('Next level','下一关');
+ $('menu').setAttribute('aria-label',T('Star map','星图选关'));$('reset').setAttribute('aria-label',T('Restart','重新开始'));counter();
+ $('tray').setAttribute('aria-label',T('Stars left ','剩余星星 ')+(l.k-src.length)+' / '+l.k);
+ if(!res.win) $('burst').replaceChildren();
+ else if(!prev||hist.length){
+ $('burst').innerHTML=many(24,i=>'<b style="--x:'+(Math.cos(i*2.4)*(21+i%4*9))+'cqw;--y:'+(Math.sin(i*2.4)*(26+i%6*8))+'cqw;animation-delay:'+(i%6*.063+.24)+'s">'+svg(shine,'-10 -14 20 28')+'</b>')}
+ keep()
+}
+function travel(i,replay=false,force=false){
+ if(!legalIndex(i))return;
+ releasePreview(false);
+ if(stepNow()&&idx===i&&replay){taught[i]='done';keep()}
+ stages=[];step=-1;clue=null;opened='';freeKey='';
+ hideEnd();let prev=chapter;setupWorld(Math.floor(i/10));
+ let board=replay?[]:current[i];
+ if(i!==idx&&replay===false&&cleared.has(i)&&trace(levels[i],board).win)board=[];
+ if(replay||(board.length===0&&current[i].length>0)){spent[i]=0;stacks[i]=[]}
+ if(force){taught[i]=0;board=[];stacks[i]=[];spent[i]=0}
+ load(i,board,stacks[i]);selection=chapter;setupLesson(force);
+ if(prev>=0&&prev!==chapter){$('sky').animate([{opacity:.12},{opacity:1}],{duration:730});$('world').animate([{opacity:0,translate:'0 6px'},{opacity:1,translate:'0 0'}],{duration:520})}
+}
+function showMap(){
+ $('dev').hidden=true;$('total').hidden=false;
+ $('devLabel').textContent=T('Developer settings','开发者设置');
+ $('openDev').onclick=()=>devPanel();
+ let k=selection;
+ $('relearn').hidden=!tutorials.includes(idx+1);
+ $('relearn').textContent=T('Restart with tutorial','重开本关并重看引导');
+ $('relearn').onclick=()=>travel(idx,true,true);
+ $('panelTitle').textContent=T('Star map','星图');$('total').textContent=cleared.size+' / 50';
+ $('chapters').innerHTML=worlds.map((a,i)=>'<button data-c="'+i+'" style="--sw:'+a[3]+';--night:'+a[9]+'" class="'+(i===k?'chosen':'')+'"><strong>0'+(i+1)+'</strong><span>'+chapterName(i)+'</span><small>'+[...cleared].filter(j=>Math.floor(j/10)===i).length+' / 10</small></button>').join('');
+ $('chapters').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{selection=i;showMap()});
+ $('levels').innerHTML=many(10,i=>{let j=k*10+i;return '<button data-level="'+(j+1)+'" class="'+(cleared.has(j)?'clear ':'')+(j===idx?'sel':'')+'">'+(j+1)+'</button>'});
+ $('levels').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{let j=k*10+i;if(j===idx&&!res.win)closeMap();else travel(j,cleared.has(j)&&trace(levels[j],current[j]).win)});
+ $('lang').textContent=ch?'English':'中文';$('sound').textContent=mute?T('Sound off','音效关'):T('Sound on','音效开');
+ $('rules').textContent=T('How to play','玩法说明');
+ $('resume').textContent=cleared.size===50?T('Replay from Level 1','从第 1 关重玩'):res.win?T('Next unlit level','继续未完成关卡'):T('Resume · ','继续第 ')+(idx+1)+T('',' 关');
+ $('total').style.color=worlds[k][3]
+}
+function menu(){selection=chapter;lastFocus=document.activeElement;$('modal').hidden=false;$('guide').hidden=true;$('journey').hidden=false;showMap();$('panel').scrollTop=0;$('close').focus({preventScroll:true})}
+function closeMap(){$('modal').hidden=true;if(lastFocus?.isConnected)lastFocus.focus({preventScroll:true})}
+function guide(){
+ $('guide').hidden=false;$('journey').hidden=true;$('panelTitle').textContent=T('How to play','玩法说明');
+ $('guide').innerHTML=[['.',T('Place a star on a tile. Tap it again to take it back.','把星星放到普通格上，照亮所在行列。再点星星可以收回。')],['#',T('Clouds stop light. You can’t place stars on them.','云朵会挡住星光，不能放星星。')],['N',T('Crystals cannot hold stars. Shine through them from another tile.','嵌入晶石不能放星星。让星光从别处穿过，晶石就会变成金色。')],['P',T('Keep the moon asleep. Light passing through it wakes it up.','别照到睡着的月亮。星光会穿过去，也会把它吵醒。')],['/',describe('/')],['D',describe('D')]].map(([c,s])=>'<div>'+svg(c==='.'?use('source'):c==='#'?use('puff'+chapter):faces(c,c==='D'?1:0))+'<span>'+s+'</span></div>').join('')+'<div class="ruleText">'+T('5 undos per attempt. Taking back a star costs one. Restart to reset.','每局 5 次撤回，直接收回星星也扣 1 次。重开重置。')+'</div><div class="ruleText">'+T('3 hints to start. Earn 1 per 10 new levels cleared.','初始 3 次提示，每通关 10 个不同关卡加 1 次。')+'</div><button id="back">'+T('Back to map','返回星图')+'</button>';
+ $('back').onclick=menu
+}
+$('next').onclick=()=>idx<49?travel(idx+1):menu();
+$('menu').onclick=$('pick').onclick=$('world').onclick=menu;
+$('close').onclick=closeMap;$('rules').onclick=guide;
+$('modal').onclick=e=>{if(e.target===$('modal'))closeMap()};
+$('lang').onclick=()=>{ch=!ch;updateLanguage();draw();showMap()};
+$('sound').onclick=()=>{mute=!mute;keep();notes([660]);showMap()};
+$('resume').onclick=()=>{if(cleared.size===50)travel(0,true);else if(!res.win)closeMap();else travel(levels.findIndex((_,i)=>!cleared.has(i)))};
+document.onkeydown=e=>{if(e.key==='Escape'){if(!$('learn').hidden){if(opened){opened='';renderLesson()}else finishLesson()}else if(!$('result').hidden)$('look').click();else if(!$('modal').hidden)closeMap()}};
+const route=Number(new URLSearchParams(location.search).get('l'))-1;
+let start=isolated?tourLevel-1:legalIndex(route)?route:legalIndex(saved.at)?saved.at:0;
+if(!legalIndex(route)&&cleared.has(start)&&trace(levels[start],current[start]).win&&start<49)start++;
+function updateLanguage(){
+ document.documentElement.lang=ch?'zh-CN':'en';
+ $('close').setAttribute('aria-label',T('Close','关闭'));
+ document.title=T('Starfall · Developer Edition','Starfall · 开发者版');
+}
+updateLanguage();
+travel(start);
+
+
+</script>
+</html>
