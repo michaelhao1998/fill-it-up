@@ -127,18 +127,27 @@ main.pending #next{visibility:hidden}
 #under{justify-content:space-evenly;margin-top:4.7cqw}
 #under button{padding:1.6cqw;color:#d7dbff;font-size:3.7cqw}
 #under b{width:1px;height:3.2cqw;background:#ccd4ff47}
-#dev{margin:1cqw 0 2cqw;padding:2.2cqw 3cqw;border-radius:3.2cqw;background:#11163c88}
-#dev b{color:#ffe598;font-size:3.4cqw}
-#dev button{padding:1.25cqw 0;font-size:3.6cqw}
-#dev button[role]{display:flex;justify-content:space-between;width:100%}
-#dev #allDev{color:#a5ebff;font-size:3.2cqw}
+#panel{touch-action:pan-y;overscroll-behavior:contain}
+#panel *{touch-action:pan-y}
+#close{margin-left:auto;flex:none;height:9cqw;padding:0}
+#openDev{gap:2.3cqw;width:100%;margin-bottom:3.2cqw;border-radius:3.5cqw;background:#5867bc55;box-shadow:inset 0 0 0 1px #a5bfff60;color:#e6f8ff;font-size:3.95cqw;padding:2.7cqw 3.2cqw}
+#openDev svg{width:5.2cqw;height:5.2cqw;color:#96f2e3}
+#openDev svg:last-child{margin-left:auto;width:4.4cqw;color:#c8d2ff}
+#dev b{color:#ffe598;font-size:4.1cqw}
+#dev button{min-height:11.6cqw;font-size:3.95cqw;width:100%;border-radius:4cqw}
+#dev button[role]{justify-content:space-between;padding:0 3cqw;background:#11163c88;margin-top:1.6cqw}
+#dev #allDev{color:#a5ebff;font-size:3.65cqw;width:auto}
+#dev p{font-size:3.95cqw;line-height:1.5;font-weight:500;color:#e0e6ff}
+#erase,#confirmReset{margin:5cqw 0 2.2cqw;background:#632f5266;box-shadow:inset 0 0 0 1px #ffa1b678;color:#ffbfcb}
+#confirmReset{background:#fd9aa7;color:#461726}
+#devBack,#cancelReset{background:#414479;color:white}
 #dev i{width:9.8cqw;height:5.4cqw;background:#626999;border-radius:4cqw;padding:.6cqw}
 #dev i:before{content:"";display:block;width:4.2cqw;height:4.2cqw;background:white;border-radius:50%;transition:transform .2s}
 #dev [aria-checked=true] i{background:#21b897}
 #dev [aria-checked=true] i:before{transform:translateX(4.3cqw)}
 #guide .ruleText{font-size:3.45cqw;color:#ffe5ae;padding:1.8cqw 0 0}
 #guide div{padding:1.7cqw 0}
-#panel:has(#dev:not([hidden])) #chapters button{min-height:9cqw;padding:1.5cqw 3cqw}
+#panel #chapters button{min-height:9cqw;padding:1.5cqw 3cqw}
 @keyframes veil{from{opacity:0}}
 @keyframes reveal{from{transform:scale(.84) translateY(5cqw);opacity:0}}
 @media(prefers-reduced-motion:reduce){#card,#result,.medalStar{animation:none}}
@@ -228,7 +237,8 @@ main.pending #next{visibility:hidden}
 <div id="score"><div id="countLine"><span id="countText"></span><b id="countValue"></b></div><div id="lights"></div></div>
 <div id="bonus"></div><button id="go" class="action gold"></button>
 <div id="under"><button id="again"></button><b></b><button id="look"></button></div></div></section>
-<div id="modal" hidden><div id="panel" role="dialog" aria-modal="true" aria-labelledby="panelTitle"><header><strong id="panelTitle"></strong><small id="total"></small><button id="close" class="round" aria-label="关闭">×</button></header><div id="journey"><div id="chapters"></div><div id="levels"></div><button id="resume"></button><button id="relearn" hidden></button><div id="dev" hidden></div><footer><button id="rules"></button><button id="lang"></button><button id="sound"></button></footer></div><div id="guide" hidden></div></div></div></main>
+<div id="modal" hidden><div id="panel" role="dialog" aria-modal="true" aria-labelledby="panelTitle"><header><strong id="panelTitle"></strong><small id="total"></small><button id="close" class="round" aria-label="关闭">×</button></header><section id="dev" hidden></section><div id="journey">
+<button id="openDev"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7h4m6 0h8M3 17h8m6 0h4"/><circle cx="10" cy="7" r="3"/><circle cx="14" cy="17" r="3"/></svg><span id="devLabel"></span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button><div id="chapters"></div><div id="levels"></div><button id="resume"></button><button id="relearn" hidden></button><footer><button id="rules"></button><button id="lang"></button><button id="sound"></button></footer></div><div id="guide" hidden></div></div></div></main>
 <script>
 const levels=[{"rows":["###.",".##.","....","...#"],"k":2,"sol":[11,12]},{"rows":[".#..",".#.#","..#.","#..."],"k":3,"sol":[2,8,15]},{"rows":[".#...","....#","##.#.","..##.",".##.."],"k":4,"sol":[2,5,15,24]},{"rows":[".#...","...#.","#...#","..#..","...#."],"k":5,"sol":[4,5,11,19,20]},{"rows":[".#...","..#..","#....",".#.#.","..#.."],"k":5,"sol":[3,5,12,20,24]},{"rows":["#.....","#..###","..###.","#.....",".#.##.","...#.."],"k":5,"sol":[2,13,20,30,35]},{"rows":["#....#","..#.#.","...#..",".#.###","..#...","#..#.#"],"k":6,"sol":[3,6,14,17,28,31]},{"rows":["#..###.","..#....","....###",".##....",".#..##.",".#.#.#.",".....#."],"k":6,"sol":[1,13,14,27,30,46]},{"rows":["..#....",".#.##.#","......#","#..#.##","...#.#.",".##.#..","#.....#"],"k":7,"sol":[0,5,18,23,28,41,45]},{"rows":["#....###",".#.##.##","..#.#...","......#.",".###...#","#.#.#.##","..#...#.","#......."],"k":8,"sol":[2,16,23,27,37,49,51,63]},{"rows":[".N.#",".##.",".##.","##N."],"k":2,"sol":[0,15]},{"rows":["#.N..","N.#.#","#...#","...N.","##..#"],"k":3,"sol":[3,6,17]},{"rows":["...#N","#.#..","N#.##","...N#","##..#"],"k":4,"sol":[1,9,15,22]},{"rows":["..#N#.",".N....","...##.","#...N.","....#.",".###.."],"k":5,"sol":[9,12,19,24,35]},{"rows":["###...#","...#.#N","N......","##.#N.#",".#.N...","..#.#.#","#......"],"k":6,"sol":[4,9,20,33,35,45]},{"rows":["#..#","#.##","....","P..."],"k":3,"sol":[1,10,11]},{"rows":["#....",".....",".##P.","#..#.","P..#."],"k":4,"sol":[4,5,16,17]},{"rows":["..N..#","#N....","..P#..",".#..#.","...N..","###..."],"k":5,"sol":[1,10,21,24,35]},{"rows":["#....#","..#...",".#P...",".#..##","......","..P..."],"k":7,"sol":[4,6,11,21,25,28,29]},{"rows":["..##.N","..N...","P.....","#..#.#","#..#..","#....."],"k":5,"sol":[1,9,11,28,32]},{"rows":[".#..#.","......",".##.#.","#..#..","##..##","#....#"],"k":5,"sol":[3,6,20,23,33]},{"rows":["#.\\#","...#","##..","...."],"k":2,"sol":[6,15]},{"rows":["..#...","....##","/..\\..","..#...","#..#.#","###..#"],"k":5,"sol":[3,6,21,25,34]},{"rows":["#.P#.#","#.#..#","P.P..#","...#..","#...##","./#\\.."],"k":4,"sol":[9,19,22,27]},{"rows":["...#...",".#.##..","...#..#",".\\...##",".......","###..#.","###.P#."],"k":6,"sol":[0,6,19,23,34,38]},{"rows":["#.##N","..#..","##..#","##...","#./.."],"k":4,"sol":[6,9,17,23]},{"rows":["....#N",".#.#..","#....\\","...#..","##....","....#."],"k":5,"sol":[0,11,16,20,33]},{"rows":["....#..","#.#....","#....#.",".......","...##..","#.....#","#./..P#"],"k":7,"sol":[1,12,16,21,34,38,39]},{"rows":["#####.P","#####..",".#.#..\\","...#...","#......","###....","##..#.."],"k":5,"sol":[12,18,21,30,45]},{"rows":[".####..","...#..\\",".##....",".##....",".......","#..N#..","#.P.#.#"],"k":5,"sol":[5,7,11,31,36]},{"rows":[".....#.",".#..#..","##...#.","...#.#.",".......","....#..",".#..#.."],"k":7,"sol":[0,9,13,18,21,33,38]},{"rows":["##..","...#",".#D#","#..."],"k":3,"sol":[2,4,14]},{"rows":["#.#D.",".....","D...#","....#","D#..."],"k":5,"sol":[4,5,11,15,23]},{"rows":["#D.##","...##",".....","./.#.",".###D"],"k":4,"sol":[2,14,15,19]},{"rows":["..##..",".D###.","...###","..##..",".\\.##D","#....."],"k":5,"sol":[5,6,13,23,35]},{"rows":[".....","#..#P","....#","#.#D.","...#."],"k":4,"sol":[2,13,19,21]},{"rows":[".#D.##",".....#","..#.#.",".N..#.","..D...","##..##"],"k":5,"sol":[3,8,12,20,29]},{"rows":["..D...","#..P#.","#.....","P..##.","..#...","#.P#.."],"k":4,"sol":[5,14,25,28]},{"rows":["###P.P","......","#NN#N#",".###..","....#P","..#.##"],"k":5,"sol":[7,8,22,27,30]},{"rows":["..#####","...#...","#...#..","......N","....P..",".##..##","..#..##"],"k":7,"sol":[1,9,13,26,38,42,45]},{"rows":["..##..","#.....","....#.","..##..",".#.##.","#....."],"k":5,"sol":[1,10,12,23,32]},{"rows":[".#.D.#","...##.","..#...",".N...#","...D.#",".#...."],"k":6,"sol":[2,4,17,18,25,33]},{"rows":[".D.####",".#/.#..","#..#.#.","##...D.","##.....","....#..","......#"],"k":7,"sol":[0,2,13,16,25,38,47]},{"rows":["####..","###/..","#.....","..##P.","...##.","#....."],"k":4,"sol":[5,15,24,31]},{"rows":[".#..#...","....#.#.",".D#...#.","##\\.....","....#.#.",".#.N..##","#.#.#...","..D##..#"],"k":10,"sol":[3,7,9,16,28,32,45,54,56,57]},{"rows":["...#.","..#..","#..##","...#.",".##.."],"k":5,"sol":[0,9,11,15,24]},{"rows":[".#....","D#./#.",".....#","##.#D#",".#....","\\...D."],"k":6,"sol":[0,5,12,16,28,32]},{"rows":["......","###.#.","#P#.##","....##","..N..#","#..#.P"],"k":4,"sol":[5,21,28,32]},{"rows":["#......","#.###..","###D#..",".......","......#","..#...D",".P#.#.#"],"k":6,"sol":[1,27,31,35,38,40]},{"rows":[".#...#.D","..#.##..",".#....#.",".##..D..","...\\##..","..#.#P..","###.#..#","########"],"k":7,"sol":[3,6,8,21,31,33,54]}],$=x=>document.getElementById(x),main=document.querySelector('main');
 const svg=(s,v='0 0 100 100',a='')=>'<svg viewBox="'+v+'" '+a+'>'+s+'</svg>';
@@ -839,10 +849,47 @@ function useUndo(){
 }
 
 function devPanel(){
- $('dev').hidden=false;
- $('dev').innerHTML='<div><b>'+T('Playtest','开发者设置')+'</b><button id="allDev">'+(uu&&uh?T('Restore limits','恢复限制'):T('Both unlimited','全部无限'))+'</button></div>'+['uu','uh'].map((id,i)=>'<button id="'+id+'" role="switch" aria-checked="'+(i?uh:uu)+'">'+(i?T('Unlimited hints','无限提示'):T('Unlimited undos','无限撤回'))+'<i></i></button>').join('');
- let toggle=(a,b)=>{uu=a;uh=b;keep();counter();message(tip(),!!res.bad.length);devPanel()};
+ $('journey').hidden=true;$('total').hidden=true;$('dev').hidden=false;
+ $('panelTitle').textContent=T('Developer settings','开发者设置');
+ $('dev').innerHTML='<div><b>'+T('Playtest','试玩选项')+'</b><button id="allDev"></button></div>'+['uu','uh'].map((id,i)=>'<button id="'+id+'" role="switch">'+(i?T('Unlimited hints','无限提示'):T('Unlimited undos','无限撤回'))+'<i></i></button>').join('')+
+ '<button id="erase">'+(isolated?T('Restart preview at Level 1','从第 1 关重新试玩'):T('Reset all progress','清空所有通关记录'))+'</button>'+
+ '<button id="devBack">'+T('Back to map','返回星图')+'</button>';
+ function refresh(){
+  $('uu').setAttribute('aria-checked',uu);$('uh').setAttribute('aria-checked',uh);
+  $('allDev').textContent=uu&&uh?T('Restore limits','恢复限制'):T('Both unlimited','全部无限');
+ }
+ let toggle=(a,b)=>{uu=a;uh=b;keep();counter();message(tip(),!!res.bad.length);refresh()};
  $('uu').onclick=()=>toggle(!uu,uh);$('uh').onclick=()=>toggle(uu,!uh);$('allDev').onclick=()=>toggle(!(uu&&uh),!(uu&&uh));
+ $('devBack').onclick=()=>{$('journey').hidden=false;showMap();$('openDev').focus()};
+ $('erase').onclick=confirmReset;
+ refresh();$('panel').scrollTop=0;$('close').focus({preventScroll:true});
+}
+function confirmReset(){
+ $('panelTitle').textContent=isolated?T('Restart preview?','重新试玩？'):T('Reset all progress?','清空所有通关记录？');
+ const info=isolated?T('Only this preview will restart. Your saved game will stay intact.','仅重开当前试玩，正式存档不会改变。'):
+ T('Erase all cleared levels, unfinished boards and tutorial history in this browser? This cannot be undone.','将清空当前浏览器里的全部通关记录、未完成棋盘和教学进度。此操作无法撤销。');
+ $('dev').innerHTML='<p>'+info+'</p><p>'+T('Start the Level 1 tutorial with 3 hints and both unlimited options off.','从第 1 关引导重新开始，提示恢复为 3 次，两个无限选项都会关闭。')+'</p>'+
+ '<button id="confirmReset">'+(isolated?T('Restart preview','重新试玩'):T('Erase & start Level 1','确认清空并从第 1 关开始'))+'</button><button id="cancelReset">'+T('Cancel','取消')+'</button>';
+ $('cancelReset').onclick=devPanel;$('confirmReset').onclick=resetProgress;
+ $('cancelReset').focus();
+}
+function resetProgress(){
+ let persisted=true;
+ if(!isolated){
+  try{
+   localStorage.setItem(key,JSON.stringify({at:0,done:[],zh:ch,muted:mute}));
+   for(const old of ['starfall.dev.1','starfall.journey.1'])localStorage.removeItem(old);
+  }catch{persisted=false}
+ }
+ const url=new URL(location.href);
+ url.searchParams.delete('l');
+ if(isolated)url.searchParams.set('guide','1');
+ if(url.href!==location.href)try{history.replaceState(null,'',url)}catch{}
+ cleared.clear();saved={};taught={};spent={};stacks={};hints=3;uu=false;uh=false;
+ current=levels.map(()=>[]);stages=[];step=-1;
+ $('dev').hidden=true;
+ travel(0,true,true);
+ if(!persisted)window.alert(T('The game restarted, but browser storage is unavailable. Progress may return on reload.','已从第 1 关开始。浏览器存储不可用，刷新后旧进度可能重新出现。'));
 }
 function settleWin(){
  winReward=false;finalWin=false;
@@ -969,11 +1016,14 @@ function travel(i,replay=false,force=false){
  if(prev>=0&&prev!==chapter){$('sky').animate([{opacity:.12},{opacity:1}],{duration:730});$('world').animate([{opacity:0,translate:'0 6px'},{opacity:1,translate:'0 0'}],{duration:520})}
 }
 function showMap(){
- devPanel();let k=selection;
+ $('dev').hidden=true;$('total').hidden=false;
+ $('devLabel').textContent=T('Developer settings','开发者设置');
+ $('openDev').onclick=()=>devPanel();
+ let k=selection;
  $('relearn').hidden=!tutorials.includes(idx+1);
  $('relearn').textContent=T('Restart with tutorial','重开本关并重看引导');
  $('relearn').onclick=()=>travel(idx,true,true);
- $('panelTitle').textContent=T('Star map · DEV','星图 · 开发版');$('total').textContent=cleared.size+' / 50';
+ $('panelTitle').textContent=T('Star map','星图');$('total').textContent=cleared.size+' / 50';
  $('chapters').innerHTML=worlds.map((a,i)=>'<button data-c="'+i+'" style="--sw:'+a[3]+';--night:'+a[9]+'" class="'+(i===k?'chosen':'')+'"><strong>0'+(i+1)+'</strong><span>'+chapterName(i)+'</span><small>'+[...cleared].filter(j=>Math.floor(j/10)===i).length+' / 10</small></button>').join('');
  $('chapters').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{selection=i;showMap()});
  $('levels').innerHTML=many(10,i=>{let j=k*10+i;return '<button data-level="'+(j+1)+'" class="'+(cleared.has(j)?'clear ':'')+(j===idx?'sel':'')+'">'+(j+1)+'</button>'});
@@ -983,7 +1033,7 @@ function showMap(){
  $('resume').textContent=cleared.size===50?T('Replay from Level 1','从第 1 关重玩'):res.win?T('Next unlit level','继续未完成关卡'):T('Resume · ','继续第 ')+(idx+1)+T('',' 关');
  $('total').style.color=worlds[k][3]
 }
-function menu(){selection=chapter;lastFocus=document.activeElement;$('modal').hidden=false;$('guide').hidden=true;$('journey').hidden=false;showMap();$('close').focus({preventScroll:true})}
+function menu(){selection=chapter;lastFocus=document.activeElement;$('modal').hidden=false;$('guide').hidden=true;$('journey').hidden=false;showMap();$('panel').scrollTop=0;$('close').focus({preventScroll:true})}
 function closeMap(){$('modal').hidden=true;if(lastFocus?.isConnected)lastFocus.focus({preventScroll:true})}
 function guide(){
  $('guide').hidden=false;$('journey').hidden=true;$('panelTitle').textContent=T('How to play','玩法说明');
