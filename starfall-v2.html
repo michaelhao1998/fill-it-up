@@ -420,132 +420,96 @@ let musicOn=false,vibration=true,track=null,musicBuffer=null,effectsBus=null;
 function vibrateOnce(pattern){
  if(vibration&&!document.hidden)try{navigator.vibrate?.(pattern)}catch{}
 }
-// Star Skip · 112 BPM · 28 bars · 4/4 · C major. Original 60s loop.
-// Real note tails and delays wrap across the downbeat. All times use the master grid.
+// Orbit · 88 BPM · 22 bars · 4/4 · 60 s. Off-thread, mono, cyclic tails.
 function nightTune(rate){
- const sr=rate,len=60*sr,main=new Float32Array(len),voices=new Map(),beat=60/112,tau=2*Math.PI;
- let seed=34613;
- function rand(){seed=seed*16807%2147483647;return seed/2147483647-.5}
- const sin=Math.sin,exp=Math.exp,round=Math.round;
- function render(id,n){
+ const N=rate*60,beat=60/88,pi=Math.PI,cache=new Map(),dry=new Float32Array(N);
+ const {sin,exp,round,pow}=Math;
+ let seed=261203;
+ function noise(){seed=seed*16807%2147483647;return seed/1073741824-1}
+ function voice(id,n){
   const key=id*128+n;
-  if(voices.has(key))return voices.get(key);
-  const dur=[.74,.48,.85,1.03,1.15,.36,.18,.133,.14,1.84][id],f=440*Math.pow(2,(n-69)/12),a=new Float32Array(round(sr*dur));
-  let noise=0,prev=0;
-  for(let i=0;i<a.length;i++){
-   let t=i/sr,p=tau*f*t,x=0,r=rand()*2,high=r-prev,fast=exp(-t*29);
-   noise+=.32*(r-noise);prev=r;
-   switch(id){
-    case 0: // acoustic bass, thumb, felt mute
-     p+=.34*(1-fast);
-     x=(sin(p)+.5*sin(p*2.001)+.21*sin(3*p)+fast*(.29*sin(4*p)+noise*.34))*exp(-4.35*t);break;
-    case 1: // damped nylon upstroke
-     x=(.67*sin(p)+.28*sin(2*p)+.16*sin(p*3.001)+.12*sin(4*p)*fast+.16*fast*noise)*exp(-12*t);break;
-    case 2: // rounded rosewood mallet
-     x=(sin(p+.32*fast)+.29*sin(2.001*p)*exp(-7*t)+.33*sin(4.025*p)*fast+.22*noise*exp(-94*t))*exp(-6.2*t);break;
-    case 3: // singing pizzicato, a second string rings sympathetically
-     x=(.66*sin(p+.21*fast)+.35*sin(1.004*p)+.36*sin(2*p)*exp(-5*t)+.17*sin(3*p)*exp(-7*t)+.22*fast*noise)*exp(-4.8*t);break;
-    case 4: // small resonating tine
-     x=(sin(p)+.21*sin(2.002*p)+.23*exp(-10*t)*sin(3.53*p)+.14*fast*sin(5.25*p))*exp(-3.6*t);break;
-    case 5: // soft kick
-     p=tau*(67*t+1.97*(1-exp(-64*t)));
-     x=(sin(p)+.22*sin(2*p)+.21*noise*exp(-110*t))*exp(-15*t);break;
-    case 6: // brushed rim
-     x=(.43*sin(1149*t)+.29*sin(2429*t)+.22*sin(3511*t)+noise*.89+r*.24)*exp(-31*t);break;
-    case 7: // seed shaker
-     x=(high*.53+(r-noise)*.39)*exp(-38*t);break;
-    case 8: // quiet clave
-     x=(.5*sin(3910*t)+.36*sin(5407*t)+.31*noise)*exp(-35*t);break;
-    case 9: // soft electric keys
-     x=(.61*sin(p+.45*exp(-5*t)*sin(2*p))+.39*sin(p*.997)+.17*sin(2.001*p))*exp(-2.32*t);break;
+  if(cache.has(key))return cache.get(key);
+  const len=[1.9,2.45,1.12,.19,3.25][id],att=[.047,.026,.018,.025,.4][id];
+  const a=new Float32Array(round(len*rate)),w=2*pi*440*pow(2,(n-69)/12);
+  let air=0,hush=0;
+  for(let j=0;j<a.length;j++){
+   const t=j/rate,p=t*w,k=exp(-9*t);
+   air+=.145*(noise()-air);hush+=.06*(air-hush);
+   let x;
+   if(id===0){ // round bass with a little second harmonic for phone speakers
+    x=(.83*sin(p+.09*k)+.35*sin(2*p)*exp(-.47*t)+.10*sin(3*p)*k)*exp(-2.45*t)
+   }else if(id===1){ // felt keys, two strings; darken the harmonics after contact
+    x=(.56*sin(p+.11*k)+.44*sin(p*1.0024)+.165*sin(2.001*p)*exp(-2*t)+.091*k*sin(3.004*p)+.077*air*k)*exp(-1.95*t)
+   }else if(id===2){ // muted thumb-picked strings
+    x=(sin(p+.13*k)+.25*sin(2*p)*exp(-3*t)+.08*sin(3*p)*k+.13*air*k)*exp(-5.25*t)
+   }else if(id===3){
+    x=(air-hush)*exp(-18*t)
+   }else{ // low, gently beating resonance
+    x=(.6*sin(p-.12*sin(t*3))+.4*sin(p*.996))*exp(-.63*t)
    }
-   const att=[.006,.004,.004,.006,.006,.002,.001,.009,.0015,.042][id];
-   a[i]=x*Math.min(1,t/att,(dur-t)/.064)
+   const u=Math.min(1,t/att,(len-t)/Math.min(.38,len*.45));
+   a[j]=x*u*u*(3-2*u)
   }
-  voices.set(key,a);return a
+  cache.set(key,a);return a
  }
- function layer(buf,at,vol){
-  let j=(round(at*sr)+len)%len;
-  for(let i=0;i<buf.length;i++){main[j]+=buf[i]*vol;if(++j===len)j=0}
+ function add(a,sec,amp){
+  let k=(round(sec*rate)+N)%N;
+  for(let j=0;j<a.length;j++){dry[k]+=amp*a[j];if(++k===N)k=0}
  }
- let bar=0;
- function play(id,n,step,vol,offset=0,send=0){
-  const a=render(id,n),start=(bar*4+step*.25+(step%2?.036:0))*beat+offset;
-  layer(a,start,vol);
-  if(send){layer(a,start+.039,vol*.094);layer(a,start+beat*.75,vol*send);layer(a,start+beat*1.5,vol*send*.39)}
- }
- // bass, fifth, and compact upper voicing
- const C=[36,43,60,64,67,74],A=[33,40,60,64,67,71],F=[41,48,57,60,64,67],G=[43,38,59,62,67,69],
-       E=[40,47,59,62,64,67],D=[38,45,57,60,65,69],B=[35,43,59,62,67,74],H=[40,43,60,64,67,72];
- const chords=[C,B,A,E,F,H,D,G, F,G,E,A,D,G,C,C, C,B,A,E,F,H,D,G, F,G,C,G];
- // Sixteenth position, MIDI. A question, a lower counter-phrase, then a varied return.
- const tune=[
- [0,76,3,79,6,81,10,79,12,76],[2,74,6,71,11,67],
- [0,72,3,76,6,79,10,76,12,72],[2,71,6,67],
- [0,69,3,72,6,76,12,74],[2,72,6,67,10,64],
- [0,65,4,69,7,72,10,74],[2,71,6,67,14,69],
- [0,72,6,69,10,65],[0,67,3,69,6,71,12,74],
- [0,71,6,67,10,64],[2,69,6,72,11,76],
- [0,74,6,72,10,69],[2,67,6,71,10,74],
- [0,76,4,72,10,67],[10,67,12,72,14,74],
- [0,76,3,79,6,81,10,79,12,76],[2,74,6,71,11,74],
- [0,76,4,72,6,69,10,72,12,76],[2,79,6,76],
- [0,77,3,76,6,72,12,69],[2,67,6,64,11,67],
- [0,69,4,72,7,74,10,77],[2,74,6,71,12,67],
- [0,69,4,72,10,76],[0,74,6,71,10,67],
- [0,72,6,67,10,64],[8,67,11,71,14,74]];
- const reply={1:[12,79,14,76],3:[10,71,12,74],5:[12,72,15,76],7:[9,74,11,71],8:[12,76,14,72],10:[12,74,14,71],12:[12,77,14,74],14:[12,76,14,79],17:[12,71,14,67],19:[10,67,12,71],21:[12,76,14,72],23:[9,79,11,74],26:[12,79]};
- for(bar=0;bar<28;bar++){
-  const c=chords[bar],b=bar>=8&&bar<16,turn=bar%8===7,tail=bar>=24,hush=bar===15||bar===27;
-  // rhythmic section
-  play(0,c[0],0,.050);
-  if(!hush){
-   play(0,c[1],b?7:6,.031,.003);
-   play(0,bar%2?c[0]+12:c[0],b?10:9,.041);
-   if(bar%2||tail)play(0,bar%4===3?chords[(bar+1)%28][0]+(bar===27?2:-1):c[1],14,.025);
-  }
-  play(5,0,0,.051);
-  if(!hush){
-   play(5,0,b?10:8,.037);
-   if(bar%4===2)play(5,0,6,.023);
-   for(const s of [4,12]){play(6,0,s,.024,.012);play(8,0,s,.013,.004)}
-   if(turn)for(const s of [11,14,15])play(6,0,s,.012);
-  }
-  for(let s=0;s<(hush?4:16);s+=2){
-   play(7,0,s,(s%4?.018:.009)*(1+rand()*.2),rand()*.012);
-   if((s%8===6||b&&s%4===2)&&!hush)play(7,0,s+1,.006,rand()*.01)
-  }
-  for(const s of (hush?[0]:b?[0,6,12]:tail?[2,8,14]:[2,7,10,14])){
-   const up=s===7||s===14,vol=(s===2||s===10||b?.017:.011);
-   for(let k=0;k<3;k++)play(1,c[2+k+(up?1:0)],s,vol*(1+rand()*.14),.002+(up?2-k:k)*.009)
-  }
-  const t=tune[bar],instrument=b||tail?3:2;
-  for(let i=0;i<t.length;i+=2){
-   const s=t[i],n=t[i+1],v=(i===0?.044:s%4?.032:.036)*(n>76?.84:1);
-   play(instrument,n,s,v*.84,.009,.16);
-   if((bar>=16&&bar<24&&i===0)||bar===26&&i===0)play(4,n+12,s,.008,.01,.15)
-  }
-  const ans=reply[bar]||[];
-  for(let i=0;i<ans.length;i+=2)play(4,ans[i+1],ans[i],.016,.004,.18)
-  if(!hush&&bar>=4)for(let j=0;j<3;j++)play(9,c[j+2],b?2:0,bar>=16?.013:.008,.011*j)
-  if(bar>=16&&bar<24)for(let j=0;j<3;j++)play(3,c[[3,4,5][j]],8+j*2,.012,.022,.094)
- }
- // Short diffuse room, calculated cyclically for clean repeat playback.
- const room=new Float32Array(len);
- for(const delay of [.0437,.0611,.0787,.1019]){
-  const d=round(sr*delay),line=new Float32Array(d);
-  let u=0,y=0;
-  for(let i=-sr;i<len;i++){
-   y=.62*y+.38*line[u];
-   line[u]=main[i<0?len+i:i]+y*.46;
-   if(++u===d)u=0;
-   if(i>=0)room[i]+=y*.091
+ function on(id,n,b,v){
+  const t=b*beat+noise()*.006,a=voice(id,n);
+  add(a,t,v);
+  if(id===1||id===2){
+   add(a,t+.047,v*.087);add(a,t+beat*.75,v*.103);add(a,t+beat*1.5,v*.047)
   }
  }
- for(let i=0;i<len;i++)main[i]=(main[i]+room[i])*1.53
- return main
+ // Bass, inner movement, three-note upper shell. Leave the top octave to the board.
+ const G=[43,50,59,62,69],C=[36,48,55,59,64],E=[40,47,55,62,66],
+       A=[45,52,55,60,64],D=[38,50,57,62,64],B=[47,50,55,62,67],
+       F=[42,50,57,62,64],L=[41,48,55,60,64],H=[40,48,55,60,67];
+ const bars=[G,F,E,C,G,B,A,D, E,B,C,G,A,H,C,D, G,F,E,L,C,D];
+ const shapes=[
+  [[0,1],[1,2],[1.5,3],[2.5,2],[3,1]],
+  [[0,1],[.5,2],[1.5,3],[2,1],[3,2]],
+  [[0,1],[1,2],[2,3],[2.5,2],[3.5,1]],
+  [[0,1],[1.5,2],[2,1],[3,3]]
+ ];
+ for(let m=0;m<bars.length;m++){
+  const c=bars[m],b=4*m,mid=m>=8&&m<16,open=m===7||m===15||m===21;
+  on(0,c[0],b,.028);
+  if(!open)on(0,c[0],b+2,.018);
+  on(1,c[2],b+.015,.019);on(1,c[3],b+.048,.019);
+  if(m%2===0||m===11||m===19)on(1,c[4],b+(mid?.5:1.5),.014);
+  if(m%2===1)on(1,c[3],b+2.52,.013);
+  if(!open){
+   on(4,c[1],b+.02,.010);on(4,c[2],b+.11,.008);
+  }
+  const pat=shapes[(m+(mid?2:0))%4];
+  for(let i=0;i<pat.length;i++){
+   const [s,k]=pat[i];if(open&&s>2)continue;
+   on(2,c[k],b+s+.012,(i===0?.020:i%2?.017:.018)*(mid?.86:1))
+  }
+  if(!open)for(const s of [.5,1.5,2.5,3.5])on(3,0,b+s+.018,(s===1.5||s===3.5)?.009:.005);
+  if(mid&&!open)on(2,c[4]-12,b+3.51,.013);
+  if(!open)on(2,c[3],b+.51,.010);
+  if(!open&&m%2===0)on(2,c[4],b+3.52,.011);
+  if(m%2===1)on(1,c[4],b+1.013,.011)
+ }
+ // A little diffuse late sound, with a cyclic pre-roll rather than silence at bar one.
+ const wet=new Float32Array(N);
+ for(const sec of [.0473,.0707,.0931,.1277]){
+  const d=round(rate*sec),buf=new Float32Array(d);
+  let k=0,low=0;
+  for(let i=-rate*2;i<N;i++){
+   low+=.32*(buf[k]-low);
+   buf[k]=dry[i<0?i+N:i]+low*.54;
+   if(++k===d)k=0;
+   if(i>=0)wet[i]+=.123*low
+  }
+ }
+ for(let i=0;i<N;i++)dry[i]=(dry[i]+wet[i])*1.56
+ return dry
 }
-
 // One finished mono cue for each gameplay event. Keep the chapter pitch and trigger table.
 function starClip(tones,pitch,rate){
  const first=tones[0],count=tones.length,
