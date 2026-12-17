@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
-<title>Starfall · 100 Levels</title><meta name="description" content="Place stars to light up the night sky across 100 puzzles in ten chapters.">
+<title>Starfall · 100 Levels</title><meta name="description" content="Place stars to light up the night sky across 100 puzzles.">
 <style>
 *{box-sizing:border-box;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none}
 body{background:#0d1030;display:grid;place-items:center;height:100dvh;margin:0;font-family:'Trebuchet MS',Arial,sans-serif;font-weight:700;color:#fff}
@@ -59,10 +59,10 @@ main[data-land="3"]{background:linear-gradient(#273479,#23235d 39%,#20184a 61%,#
 main[data-land="4"]{background:radial-gradient(ellipse at 56% 99%,#fff9c9,#ffa691 18%,transparent 40%),linear-gradient(#4e388e,#7453a7 37%,#7757b1 59%,#a96595 80%,#ffc4ac)}
 #head{top:max(env(safe-area-inset-top),3.6cqh)}
 #pick{font-size:6.9cqw;font-family:inherit;text-shadow:0 3px 0 #0a0a3844;letter-spacing:-.12cqw}
-#world{position:absolute;top:9.3%;left:50%;transform:translateX(-50%);font-size:3.6cqw;letter-spacing:.24cqw;color:#f5f6ff;white-space:nowrap;text-shadow:0 2px 4px #12133370;padding:.3cqw 3cqw}
-#pips{display:flex;justify-content:center;gap:1.1cqw;position:absolute;width:100%;top:13.4%;height:1cqw}
-#pips i{width:2.25cqw;height:.95cqw;border-radius:2cqw;background:#d1e4ff54}
-#pips i.done{background:var(--accent)}#pips i.now{width:4.1cqw;background:#ffdf80;box-shadow:0 0 6px #ffe57a70}
+
+
+
+
 #board{top:48.4%}
 #tray{bottom:calc(100% + 3.25cqh);background:#060e36a6}
 #caption{font-weight:700;letter-spacing:.01cqw;font-size:3.96cqw;top:calc(100% + 3.4cqh);text-shadow:0 1px 4px #0d143897}
@@ -95,8 +95,8 @@ main:not([data-land="0"]) #undo{background:linear-gradient(#ffffff38,transparent
 #guide div{display:flex;align-items:center;gap:3cqw;font-size:3.65cqw;line-height:1.55;font-weight:500;padding:2.4cqw 0}
 #guide svg{width:11cqw;height:11cqw;flex:none}
 #back{margin-top:4cqw}
-@container (aspect-ratio > 50/100){#head{top:2.7cqh}#world{top:8.7cqh}#pips{top:12.75cqh}#actions{bottom:10.3%}#tray{bottom:calc(100% + 2.25cqh)}#caption{top:calc(100% + 2.6cqh)}}
-@container (aspect-ratio > 55/100){#head{top:1.85cqh}#world{top:8cqh}#pips{top:12cqh}#tray{bottom:calc(100% + 1.85cqh)}#actions{bottom:8.3%}#caption{font-size:3.83cqw;top:calc(100% + 2.2cqh)}#board{width:89cqw}}
+@container (aspect-ratio > 50/100){#head{top:2.7cqh}#actions{bottom:10.3%}#tray{bottom:calc(100% + 2.25cqh)}#caption{top:calc(100% + 2.6cqh)}}
+@container (aspect-ratio > 55/100){#head{top:1.85cqh}#tray{bottom:calc(100% + 1.85cqh)}#actions{bottom:8.3%}#caption{font-size:3.83cqw;top:calc(100% + 2.2cqh)}#board{width:89cqw}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:0s!important}}
 
 #play{display:contents}
@@ -297,12 +297,42 @@ main[data-land="8"] #head .round, main[data-land="5"] #head .round{background:#2
 @container(aspect-ratio > 50/100){#receipt{top:2.7cqh}}
 @container(aspect-ratio > 55/100){#receipt{top:1.85cqh}}
 @media(prefers-reduced-motion:reduce){#dialog{animation:none}}
+#head{top:max(env(safe-area-inset-top),5.5cqh);grid-template-columns:25cqw 40cqw 25cqw}
+#levelGroup{display:flex;justify-content:center;align-items:center;gap:1.4cqw;white-space:nowrap}
+#head #pick{display:flex;min-height:10cqw;align-items:center;justify-content:center;font-size:6.2cqw;font-weight:900;line-height:1.1;letter-spacing:-.18cqw}
+#head #help{width:8.9cqw;height:10.9cqw;flex:none;position:relative;color:#edf4ff}
+#help:before{content:"";position:absolute;width:7.4cqw;aspect-ratio:1;border-radius:50%;background:linear-gradient(#8593ef70,#515dbc64);box-shadow:inset 0 0 0 1.4px #bbcaff70,inset 0 .45cqw #fff1,0 .6cqw .4cqw #060b372e}
+#help svg{position:relative;width:5.65cqw;height:5.65cqw}
+#wallet{font-size:3.85cqw;max-width:25cqw;gap:.75cqw;padding-right:1.75cqw}
+#wallet.wide{font-size:3.28cqw}
+#wallet.wide svg{width:5.8cqw}
+#dialog .prefRow{display:grid;grid-template-columns:repeat(3,1fr);gap:2.25cqw;margin:6cqw 0 3.3cqw}
+.prefRow button{flex-direction:column;gap:1.8cqw;padding:3cqw 0 2.7cqw;border:1px solid #c8d0ff60;box-shadow:inset 0 .6cqw #ffffff10,0 .72cqw #0a144257;border-radius:4cqw;background:linear-gradient(165deg,#6775cb,#424c94);font-size:3.28cqw;font-weight:800}
+.prefRow svg{width:8.65cqw;height:8.65cqw;filter:drop-shadow(0 .6cqw 0 #25275c66)}
+.prefRow button[aria-checked=false]{background:#222757a6;color:#c5c9ed}
+.prefRow i{display:block;border-radius:5cqw;width:10cqw;height:5.2cqw;background:#7680ad;padding:.6cqw;box-shadow:inset 0 .45cqw .35cqw #141d4e40}
+.prefRow i:after{content:"";display:block;width:4cqw;height:4cqw;border-radius:50%;background:white;box-shadow:0 .4cqw .55cqw #0004;transition:transform .16s ease-out}
+.prefRow [aria-checked=true] i{background:#43dcca}
+.prefRow [aria-checked=true] i:after{transform:translateX(4.8cqw)}
+#card #bonus.earned{font-size:5.4cqw;margin:4.4cqw auto;width:max-content;min-width:32cqw;border-radius:20cqw;background:#15105085;padding:1.9cqw 4.3cqw;box-shadow:inset 0 .45cqw .55cqw #130c3966}
+#panel #lang{border:1px solid #c6cdff66;border-radius:4cqw;padding:1cqw 2.6cqw;color:#fff4bd;background:#494e88;min-height:8cqw;min-width:14cqw;font-size:3.4cqw}
+#panel #close{flex:none}#panel header{gap:1.7cqw}
+#panel #total{margin-left:auto}
+#receipt{top:calc(max(env(safe-area-inset-top),5.5cqh) + 5.45cqw);transform:translateY(-50%)}
+#receipt .purse{min-width:20.3cqw;justify-content:space-between;font-size:3.85cqw}
+main:has(#receipt:not([hidden])) #wallet{visibility:hidden}
+@container (aspect-ratio > 50/100){#receipt{top:calc(max(env(safe-area-inset-top),3.8cqh) + 5.45cqw)}}
+@container (aspect-ratio > 55/100){#receipt{top:calc(max(env(safe-area-inset-top),2.65cqh) + 5.45cqw)}}
+#panel #panelTitle{font-size:5cqw}
+#guide #back{width:100%;border-radius:5cqw;min-height:11cqw;margin-top:4cqw;color:#392770;background:linear-gradient(#fff3a8,#ffbd4e)}
+@container (aspect-ratio > 50/100){#head{top:max(env(safe-area-inset-top),3.8cqh)}}
+@container (aspect-ratio > 55/100){#head{top:max(env(safe-area-inset-top),2.65cqh)}}
 
 </style>
 <main>
 <div id="sky"></div>
-<div id="play"><div id="head"><button id="menu" class="round" aria-label="Settings"></button><button id="pick"></button><div id="wallet" role="status"></div></div>
-<button id="world"></button><div id="pips"></div><div id="modes"></div><div id="board"><div id="tray"></div><div id="pad"></div><div id="ghost"></div>
+<div id="play"><div id="head"><button id="menu" class="round" aria-label="Settings"></button><div id="levelGroup"><button id="pick"></button><button id="help" aria-label="How to play"></button></div><div id="wallet" role="status"></div></div>
+<div id="modes"></div><div id="board"><div id="tray"></div><div id="pad"></div><div id="ghost"></div>
 <button id="veil" hidden></button><div id="coach" hidden><div id="coachLine"><svg viewBox="0 0 100 100"><use href="#source"/></svg><strong id="coachLabel"></strong><button id="dismiss"></button><button id="continue"></button></div><p id="coachText" aria-live="polite"></p></div>
 <div id="caption" aria-live="polite"></div></div>
 <div id="actions"><button id="undo" class="action"></button><button id="hint" class="action gold"></button><button id="next" class="action gold"></button></div>
@@ -310,12 +340,12 @@ main[data-land="8"] #head .round, main[data-land="5"] #head .round{background:#2
 <section id="learn" role="dialog" aria-modal="true" aria-labelledby="lessonName" hidden><div id="lessonCard"><div id="lessonPic"></div><h2 id="lessonName"></h2><p id="lessonText"></p><button id="startLesson" class="action gold"></button><button id="skipCard"></button></div></section>
 <section id="result" role="dialog" aria-modal="true" aria-labelledby="victory" hidden>
 <div id="card"><div id="medal"></div><div id="closing"></div><h1 id="victory"></h1>
-<div id="score"><div id="countLine"><span id="countText"></span><b id="countValue"></b></div><div id="lights"></div></div>
+
 <div id="bonus"></div><button id="go" class="action gold"></button>
 <div id="under"><button id="again"></button><b></b><button id="look"></button></div></div></section>
 <div id="receipt" hidden></div><div id="sheet" hidden><section id="dialog" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"></section></div>
-<div id="modal" hidden><div id="panel" role="dialog" aria-modal="true" aria-labelledby="panelTitle"><header><strong id="panelTitle"></strong><small id="total"></small><button id="close" class="round" aria-label="关闭">×</button></header><section id="dev" hidden></section><div id="journey">
-<button id="openDev"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7h4m6 0h8M3 17h8m6 0h4"/><circle cx="10" cy="7" r="3"/><circle cx="14" cy="17" r="3"/></svg><span id="devLabel"></span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button><div id="chapters"></div><div id="levels"></div><button id="resume"></button><button id="relearn" hidden></button><footer><button id="rules"></button><button id="lang"></button><button id="sound"></button></footer></div><div id="guide" hidden></div></div></div></main>
+<div id="modal" hidden><div id="panel" role="dialog" aria-modal="true" aria-labelledby="panelTitle"><header><strong id="panelTitle"></strong><button id="lang"></button><small id="total"></small><button id="close" class="round" aria-label="关闭">×</button></header><section id="dev" hidden></section><div id="journey">
+<button id="openDev"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7h4m6 0h8M3 17h8m6 0h4"/><circle cx="10" cy="7" r="3"/><circle cx="14" cy="17" r="3"/></svg><span id="devLabel"></span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button><div id="chapters"></div><div id="levels"></div><button id="resume"></button><button id="relearn" hidden></button></div><div id="guide" hidden></div></div></div></main>
 <script>
 const levels=[{"rows":["###.",".##.","....","...#"],"k":2,"sol":[11,12]},{"rows":[".#..",".#.#","..#.","#..."],"k":3,"sol":[8,15,2]},{"rows":[".#...","....#","##.#.","..##.",".##.."],"k":4,"sol":[5,24,15,2]},{"rows":[".#...","...#.","#...#","..#..","...#."],"k":5,"sol":[4,5,19,11,20]},{"rows":[".#...","..#..","#....",".#.#.","..#.."],"k":5,"sol":[24,12,5,20,3]},{"rows":["#.....","#..###","..###.","#.....",".#.##.","...#.."],"k":5,"sol":[13,35,30,2,20]},{"rows":["#.....","..#.#.","...#..",".#.##.","..#...","#..#.#"],"k":6,"sol":[3,17,14,28,31,6]},{"rows":["#..###.","..#....","....###",".##....",".#..##.",".#.#.#.",".....#."],"k":6,"sol":[46,13,1,30,27,14]},{"rows":["..#....",".#.##.#","......#","#..#.##","...#.#.",".##.#..","......#"],"k":7,"sol":[45,0,41,18,5,28,23]},{"rows":["#....###","...##.##","..#.#...","#.....#.","####...#","#.#.#.##","..#...#.","#......."],"k":8,"sol":[63,27,23,49,37,51,8,1]},{"rows":[".N.#",".##.",".##.","##N."],"k":2,"sol":[15,0]},{"rows":["#.N..","N.#.#","#...#","...N.","##..#"],"k":3,"sol":[6,3,17]},{"rows":["....N","#.#..","N#.#.","...N#","##..#"],"k":4,"sol":[15,1,9,22]},{"rows":["..#N#.",".N....","...##.","#...N.","....#.",".###.."],"k":5,"sol":[9,35,24,19,12]},{"rows":["##....#","...#.#N","N......",".#.#N.#",".#.N...","..#.#.#","#......"],"k":6,"sol":[20,45,35,9,4,33]},{"rows":["#..#","#.##","....","P..."],"k":3,"sol":[10,11,1]},{"rows":["#....",".....",".##P.","#..#.","P..#."],"k":4,"sol":[16,17,5,4]},{"rows":["..N..#","#N....","..P#..",".#..#.","...N..","###..."],"k":5,"sol":[1,21,24,35,10]},{"rows":["#....#","..#...",".#P...",".#..##","......","..P..."],"k":7,"sol":[21,25,11,28,29,4,6]},{"rows":["..#..N","..N...","P...#.","#....#","#..#..","#....."],"k":5,"sol":[1,11,3,32,28]},{"rows":[".#..#.","......",".##.#.","#..#..","##..##","#....#"],"k":5,"sol":[23,20,6,33,3]},{"rows":["#.\\#","...#","##..","...."],"k":2,"sol":[6,15]},{"rows":["..#...",".....#","/..\\..","..#...","...#.#","###..#"],"k":5,"sol":[34,3,21,25,6]},{"rows":["#.P#.#","#.#..#","P.P..#","...#..","#....#","./#\\.."],"k":4,"sol":[19,9,22,27]},{"rows":["...#...",".#.##..","...#..#",".\\...##",".......","###..#.","###.P#."],"k":6,"sol":[38,19,34,6,0,23]},{"rows":["#.##N","..#..","##..#","##...","#./.."],"k":4,"sol":[9,6,17,23]},{"rows":["....#N",".#.#..","#....\\","...#..","##....","....#."],"k":5,"sol":[11,0,20,33,16]},{"rows":["....#..","#.#....","#....#.",".......",".#.##..","#.....#","#./..P#"],"k":7,"sol":[34,38,39,21,12,16,1]},{"rows":["##.##.P","##.##..",".#.#..\\","...#...","#......","###....","##..#.."],"k":5,"sol":[12,21,45,30,18]},{"rows":[".####..","...#..\\",".##....",".##....",".......","#..N#..","#.P.#.#"],"k":5,"sol":[36,5,7,31,11]},{"rows":[".....#.",".#..#..","##...#.","...#.#.",".......","....#..",".#..#.."],"k":7,"sol":[13,0,33,18,9,38,21]},{"rows":["##..","...#",".#D#","#..."],"k":3,"sol":[2,4,14]},{"rows":["#.#D.",".....","D...#","....#","D#..."],"k":5,"sol":[5,15,4,11,23]},{"rows":["#D.##","...##",".....","./.#.",".###D"],"k":4,"sol":[14,19,15,2]},{"rows":["..##..",".D###.","...###","..##..",".\\.##D","#....."],"k":5,"sol":[35,23,5,13,6]},{"rows":[".....","#..#P","....#","#.#D.","...#."],"k":4,"sol":[13,19,21,2]},{"rows":[".#D.##",".....#","..#.#.",".N..#.","..D...","##..##"],"k":5,"sol":[3,8,29,20,12]},{"rows":["..D...","#..P#.","#.....","P..##.","..#...","#.P#.."],"k":4,"sol":[14,25,5,28]},{"rows":["###P.P","......","#NN#N#",".##...","....#P","..#.##"],"k":5,"sol":[7,8,22,27,30]},{"rows":["..#####","...#...","#...#..","......N","....P..",".##..##","..#..##"],"k":7,"sol":[38,45,42,13,26,1,9]},{"rows":["..##..","#.....","....#.","..##..",".#.##.","#....."],"k":5,"sol":[23,1,32,12,10]},{"rows":[".#.D.#","...##.","..#...",".N...#","...D..",".#...."],"k":6,"sol":[2,4,17,25,33,18]},{"rows":[".D.####",".#/.#..","#..#.#.","##...D.","##.....","....#..","......#"],"k":7,"sol":[0,2,16,13,25,47,38]},{"rows":["####..","###/..","......",".#.#P.","...##.","#....."],"k":4,"sol":[5,15,24,32]},{"rows":[".#..#...","....#.#.",".D#...#.","#.##....","....#.#.",".#.N..##","#./.#...","..D##..#"],"k":10,"sol":[32,57,51,45,7,9,16,3,54,28]},{"rows":["...#.",".#...","#...#","...#.","..#.."],"k":5,"sol":[0,9,24,15,11]},{"rows":[".#....","D#.##.",".....#","##.#D#",".#....","\\...D."],"k":6,"sol":[16,28,0,12,5,32]},{"rows":["......","###.#.","#P#.##","....##","..N..#","#..#.P"],"k":4,"sol":[28,32,5,21]},{"rows":["#......","#.###..","###D#..",".......","......#","..#...D",".P#.#.#"],"k":6,"sol":[35,1,40,27,31,38]},{"rows":[".#...#.D","..#.##..",".#....#.",".##..D..","...\\##..","..#.#P..",".##....#","###.##.#"],"k":7,"sol":[8,3,33,54,6,31,21]},{"rows":["#......","#...##.","##.###.","##...##",".#..#..","..##.#.",".#....."],"k":6,"sol":[46,35,34,6,9,24]},{"rows":["#.....","...P..",".D#...","....#.",".#.#..","#..#D."],"k":7,"sol":[2,35,28,19,12,16,32]},{"rows":["#N....","#..##D","#...#.","##...#","#..###","......"],"k":5,"sol":[5,17,20,31,13]},{"rows":["....N.","..#.##",".#P...","...N..",".##.#N",".##.##"],"k":4,"sol":[23,22,3,6]},{"rows":["..\\#.##",".....##",".#....#","###....","##.....","#P..#.#","###..##"],"k":5,"sol":[30,45,0,11,26]},{"rows":[".#.#..#","....#..","##...#.","...#...",".#.#.#.","..#.##.","##...#."],"k":7,"sol":[7,35,45,5,23,18,27]},{"rows":[".#...#","..#D..","...##.",".#.##D","..#..#","...D.."],"k":7,"sol":[11,17,3,14,6,31,27]},{"rows":["..##.#","#..#..",".....#",".#.#.#","#...#.","../..."],"k":5,"sol":[12,10,35,1,26]},{"rows":["#.##.#","..P#.D","...#..",".#..##",".D#.##","....##"],"k":6,"sol":[21,24,31,10,17,13]},{"rows":[".#...##",".....P#","...#...","....###","#.....#","##...##","##.####"],"k":5,"sol":[3,18,29,21,37]},{"rows":["..##.#","......","....#.","#...#.","......","..#.#."],"k":5,"sol":[10,29,31,12,21]},{"rows":["..#...","#...#.","......","#.#..#",".....#",".....P"],"k":6,"sol":[24,26,1,16,5,9]},{"rows":["....D#","...#..",".#..#.","...#..",".##DD.","....#."],"k":7,"sol":[29,33,22,14,10,18,1]},{"rows":["#..####","#......","##...#.","#..#.N.","#..P...","#.##..#","...#.##"],"k":5,"sol":[40,43,13,2,18]},{"rows":["...#..","......","#..#..","##..#.","#.##..","....#."],"k":5,"sol":[29,20,31,10,1]},{"rows":[".D...#","#..#.#","#..#.#","#.....","..PP..","......"],"k":5,"sol":[7,30,13,23,4]},{"rows":["##.#..D","#....##","##.D/..","###.##.","#......","....###",".######"],"k":6,"sol":[4,5,35,20,31,9]},{"rows":["##...#","......","#...##","......","...#..","#P#..#"],"k":5,"sol":[34,23,26,15,10]},{"rows":["...#.#","..#.\\.","...#..","..../.","#..#.#","..#..."],"k":5,"sol":[31,11,0,34,20]},{"rows":["..##.##","#.....#","....\\.N","...#.##",".#...##",".#.P..#",".#....#"],"k":5,"sol":[47,1,11,30,14]},{"rows":["..#...","#.....","#.N##.","##N...","...#..","N#.#.#"],"k":5,"sol":[24,1,8,5,22]},{"rows":[".##..#","...#.#","#....#",".P...#",".##...",".....#"],"k":5,"sol":[4,30,6,14,27]},{"rows":["####..","...##D","..#...","#...D#",".#.##.","...#.."],"k":7,"sol":[17,5,30,35,20,19,6]},{"rows":["..#...","#...#P","...#/.",".#...#","....#.","..#..."],"k":6,"sol":[22,1,3,35,30,26]},{"rows":["..#...",".#..##","...#..",".##.D#","....#.","#.##.."],"k":7,"sol":[16,21,0,25,35,3,14]},{"rows":["......","#..#.#",".#..\\.","......","...#..",".#..#."],"k":5,"sol":[32,1,17,22,24]},{"rows":["#.D####","#.....#","###..##","##....#","##N#...","#.D#.##","......."],"k":6,"sol":[9,1,44,36,32,24]},{"rows":["..#...",".#N.#.","....#.","##N###","##.#.N","#..#.#"],"k":5,"sol":[28,32,0,5,15]},{"rows":["..#.#N","......",".....#",".##...","#D....","..##.D"],"k":6,"sol":[11,31,29,34,15,0]},{"rows":[".#D###D","...##..","#......","##...#.","#...###","...#..#",".P.#.##"],"k":7,"sol":[35,7,39,30,20,13,23]},{"rows":["##.#...","...#..#","#.###..","#......",".#....#",".###..#","......."],"k":6,"sol":[9,42,22,19,4,32]},{"rows":["##....","..##P.","#...##",".....#","##..##","###..."],"k":4,"sol":[5,7,33,20]},{"rows":["##....","##.#.#","##.###","#..\\..","P.#..#","....##"],"k":4,"sol":[4,22,20,31]},{"rows":["#.#.#..",".......","###..D.",".....D.",".##...#","...#.##","##.#.N#"],"k":6,"sol":[46,8,37,21,5,17]},{"rows":["##....","....##","......",".#...#","#.N.#.","..#.D."],"k":6,"sol":[33,35,31,2,16,6]},{"rows":["##....","#../.#","##....","......","N##..#","####.."],"k":4,"sol":[18,34,15,3]},{"rows":["...#.P",".#/...","#...##","..#.##",".....#","#.####"],"k":4,"sol":[10,0,19,27]},{"rows":[".#....#","...##..","####...","....#..","..#....",".###.##","##....."],"k":6,"sol":[7,5,20,46,24,28]},{"rows":["....##",".#..P.","...#..",".#....","#..##.",".....#"],"k":5,"sol":[3,17,20,31,12]},{"rows":[".#......","...#D##.",".D#....#",".##..###","#..##..#","#..#..##","..P#...#","...##.##"],"k":10,"sol":[33,56,41,16,9,7,37,52,20,28]},{"rows":["###..#.#",".......#",".#.#.###","....#...","..##..##","........",".#......","..##..##"],"k":7,"sol":[14,56,29,26,4,41,52]},{"rows":["..####","N.#.N.","#.....","...#.N","##.#..","#...#."],"k":5,"sol":[32,19,0,11,16]},{"rows":["...###",".#.#..","..##..","##.D..","D..#..","#.##.."],"k":6,"sol":[25,26,2,12,22,23]},{"rows":["#.N.#.#.","........","##...#..",".....##.","........","..##.#.#","P.#..#.#","#.####.#"],"k":7,"sol":[41,13,52,3,23,38,26]},{"rows":[".#.##...","......#.",".#..#../","#..#....","#..##.#.","#...##..","##.##N##","##....##"],"k":7,"sol":[61,47,8,18,41,7,29]},{"rows":["....#...","P#..#.##","..N###..","....#...","##.#.#..",".......#","#..#...#","##.##..#"],"k":8,"sol":[17,5,26,41,3,52,62,31]},{"rows":[".P.###.","....##.","..#....","#..##..","...##.#",".##...#","\\.....#"],"k":6,"sol":[9,14,23,28,40,20]},{"rows":["##...##","..#.#.#","....#..",".D##D..","..###..",".....N#",".N....P"],"k":8,"sol":[37,38,39,26,27,3,15,21]},{"rows":["....###.","..#.##..","..#...##","..#####.","#.#.....","#.....#.","#.#.#.##","#..#..##"],"k":7,"sol":[57,61,15,39,19,43,0]},{"rows":["####.###","###...##","........","..#.D..#","P....N#.","..D#....","#...#.#.","#..#..#."],"k":7,"sol":[41,25,50,61,47,27,20]}],$=x=>document.getElementById(x),main=document.querySelector('main');
 const svg=(s,v='0 0 100 100',a='')=>'<svg viewBox="'+v+'" '+a+'>'+s+'</svg>';
@@ -367,11 +397,11 @@ const gearIcon=icon('<g fill="none" stroke="#f3f4ff" stroke-width="2.35"><path d
 const coinArt='<circle cx="50" cy="52" r="46" fill="#a3511c"/><circle cx="50" cy="47" r="45" fill="#ffb426" stroke="#ffdb59" stroke-width="3"/><path d="M8 46a42 41 0 0 1 84 0Q54 18 8 46" fill="#fff396"/><circle cx="50" cy="47" r="34" fill="#e9881a" stroke="#ffce40" stroke-width="4"/><circle cx="50" cy="50" r="31" fill="#ffb02d"/><path d="M50 20L59 37L78 40L64 54L67 73L50 64L33 73L36 54L22 40L41 37Z" fill="#b66019" stroke-linejoin="round" stroke="#b66019" stroke-width="3"/><path d="M50 20L59 36L77 38L64 51L67 69L50 61L33 69L36 51L23 38L41 36Z" fill="#fff398" stroke="#ffeb73" stroke-width="2.5" stroke-linejoin="round"/><path d="M19 23Q27 12 42 10" fill="none" stroke="#fffde0" stroke-width="5" stroke-linecap="round"/>';
 const coinIcon=svg(coinArt), shopPrice=rules.shop.hintPriceCoins;
 $('menu').innerHTML=gearIcon;
-const cashLabel=v=>v.toLocaleString('en-US');
+const cashLabel=v=>uc?'∞':v.toLocaleString('en-US');
 function purse(v){return '<span class="purse">'+coinIcon+'<b>'+cashLabel(v)+'</b></span>'}
 function bank(){
  $('wallet').innerHTML=coinIcon+'<b>'+cashLabel(coins)+'</b>';
- $('wallet').setAttribute('aria-label',T('Coins ','金币 ')+coins)
+ $('wallet').classList.toggle('wide',coins>=10000&&!uc);$('wallet').setAttribute('aria-label',uc?T('Unlimited coins','无限金币'):T('Coins ','金币 ')+coins)
 }
 let sheetType='', priorFocus, flight=0;
 const activeSheet=()=>!$('sheet').hidden;
@@ -386,21 +416,93 @@ function dismissSheet(){
  if(had){$('play').inert=false;if(priorFocus?.isConnected)priorFocus.focus({preventScroll:true})}
 }
 function option(id,label,cls='minor'){return '<button id="'+id+'" class="'+cls+'">'+label+'</button>'}
+let musicOn=false,vibration=true,track=null,musicBuffer=null,effectsBus=null;
+function vibrateOnce(pattern){
+ if(vibration&&!document.hidden)try{navigator.vibrate?.(pattern)}catch{}
+}
+// 8 bars, 60 bpm. Wrap the release tails so the first sample joins the last.
+function nightTune(rate){
+ const mix=new Float32Array(32*rate);
+ const chords=[[50,57,61,66],[45,52,59,64],[47,54,57,62],[43,50,57,59],[50,57,61,64],[42,49,57,61],[43,50,54,59],[45,52,59,62]];
+ const lead=[[78,76,73],[71,69],[69,73,74],[71,69],[66,69,76],[73,69],[71,74,78],[76,73]];
+ function tone(note,at,d,volume,pad){
+  const w=2*Math.PI*440*2**((note-69)/12), offset=Math.round(at*rate);
+  for(let i=0;i<d*rate;i++){
+   const t=i/rate, phase=w*t;
+   const env=pad?Math.sin(Math.PI*t/d)**2:(1-Math.exp(-34*t))*Math.exp(-1.9*t)*(1-t/d);
+   mix[(offset+i)%mix.length]+=volume*env*(Math.sin(phase)+.145*Math.sin(2*phase)+.065*Math.sin(3*phase));
+  }
+ }
+ chords.forEach((notes,i)=>{
+  notes.forEach((n,k)=>tone(n,i*4+.05*k,5.8,k===0?.016:.009,true));
+  lead[i].forEach((n,k)=>{const b=i*4+[.35,1.85,2.85][k];tone(n,b,3.15,.031,false);tone(n,b+.48,2.7,.006,false)});
+ });
+ return mix
+}
+function syncMusic(){
+ try{
+  if(!musicOn||document.hidden){
+   if(track){const t=ac.currentTime;track.gain.gain.cancelScheduledValues(t);track.gain.gain.setTargetAtTime(0,t,.02);track.source.stop(t+.14);track=null}
+   return
+  }
+  ac??=new AudioContext();if(ac.state!=='running')ac.resume().catch(()=>{});
+  if(track)return;
+  if(!musicBuffer){const samples=nightTune(22050);musicBuffer=ac.createBuffer(1,samples.length,22050);musicBuffer.copyToChannel(samples,0)}
+  const source=ac.createBufferSource(),gain=ac.createGain();
+  source.buffer=musicBuffer;source.loop=true;source.connect(gain);gain.connect(ac.destination);
+  gain.gain.setValueAtTime(0,ac.currentTime);gain.gain.linearRampToValueAtTime(1,ac.currentTime+.32);source.start();track={source,gain}
+ }catch{}
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){vibrateOnce(0);syncMusic();ac?.suspend().catch(()=>{})}else syncMusic()});
+window.addEventListener('pagehide',()=>{try{ac?.suspend().catch(()=>{})}catch{}});
+window.addEventListener('pageshow',e=>{if(e.persisted)syncMusic()});
+for(const event of ['pointerdown','click','keydown'])document.addEventListener(event,()=>{if(musicOn&&(!track||ac?.state!=='running'))syncMusic()},{capture:true,passive:true});
+const prefSymbols={
+ music:'<path d="M9 17V6l11-2v11M9 9l11-2"/><g stroke="none" fill="currentColor"><ellipse cx="6" cy="17" rx="4.2" ry="3.4" transform="rotate(-20 6 17)"/><ellipse cx="17" cy="15" rx="4.2" ry="3.4" transform="rotate(-20 17 15)"/></g>',
+ sound:'<path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor" stroke-width="1.6"/><path d="M16 8q3 4 0 8M19.2 5q5.7 7 0 14"/>',
+ vibration:'<rect x="7.8" y="3.3" width="8.4" height="17.4" rx="2.5"/><path d="M11.7 17.6h.6M4.6 8q-1.9 4 0 8M19.4 8q1.9 4 0 8M1.4 6q-2.8 6 0 12M22.6 6q2.8 6 0 12"/>',
+ help:'<path d="M7.5 8a4.5 4.3 0 1 1 7.6 3.2C13 13 12 12.5 12 15" stroke-width="3.1"/><circle cx="12" cy="19.4" r="1.7" stroke="none" fill="currentColor"/>'
+};
+function prefIcon(id,on=true){
+ return icon('<g fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round">'+prefSymbols[id]+(on?'':'<path d="M3 21L21 3" stroke="#25294f" stroke-width="5"/><path d="M3 21L21 3" stroke="#ff7b84" stroke-width="3.1"/>')+'</g>')
+}
+$('help').innerHTML=prefIcon('help');
 function prefs(){
  if(locked()||opened||failed()||main.classList.contains('pending'))return;
+ const items=[['music','switchMusic',T('Music','音乐')],['sound','switchAudio',T('Sound','音效')],['vibration','switchVibrate',T('Vibration','震动')]];
  pop('settings',T('Settings','设置'),
- '<div class="actionsRow">'+option('switchLang',ch?'English':'中文')+option('switchAudio',mute?T('Sound off','音效关'):T('Sound on','音效开'))+'</div>'+
- '<div class="actionsRow">'+option('listLevels',T('Star map','星图选关'))+option('seeRules',T('How to play','玩法说明'))+'</div>'+
+ '<div class="prefRow">'+items.map(([k,id,label])=>'<button role="switch" id="'+id+'" aria-label="'+label+'"></button>').join('')+'</div>'+
  option('reset',icon(line('M5 8A8.4 8.4 0 1 1 4.2 15 M4 3V9H10','currentColor',2.6))+T('Restart','重新开始'),'action')+
  option('resumePlay',T('Back to game','继续游戏'),'action gold'),'resumePlay');
  $('reset').disabled=!src.length||res.win;
- $('reset').onclick=confirmRetry;
- $('resumePlay').onclick=dismissSheet;
- $('switchLang').onclick=()=>{ch=!ch;updateLanguage();draw();prefs()};
- $('switchAudio').onclick=()=>{mute=!mute;keep();notes([660]);prefs()};
- $('listLevels').onclick=()=>{dismissSheet();menu()};
- $('seeRules').onclick=()=>{dismissSheet();menu();guide()}
+ $('reset').onclick=confirmRetry;$('resumePlay').onclick=dismissSheet;
+ function refresh(){
+  items.forEach(([k,id,label],i)=>{
+   const enabled=[musicOn,!mute,vibration][i],b=$(id);
+   b.setAttribute('aria-checked',String(enabled));
+   b.innerHTML=prefIcon(k,enabled)+'<span>'+label+'</span><i aria-hidden="true"></i>'
+  })
+ }
+ $('switchMusic').onclick=()=>{musicOn=!musicOn;syncMusic();keep();refresh()};
+ $('switchAudio').onclick=()=>{mute=!mute;if(effectsBus)effectsBus.gain.value=mute?0:1;if(!mute)notes([660]);keep();refresh()};
+ $('switchVibrate').onclick=()=>{if(vibration)vibrateOnce(0);vibration=!vibration;if(vibration)vibrateOnce(16);keep();refresh()};
+ refresh()
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 function confirmRetry(){
  if(!src.length||res.win)return;
  pop('restart',T('Restart level?','重新开始本关？'),'<p>'+T('Clear your stars and restore all undos. Your coin and hint balances stay the same.','清空本局星星，恢复全部撤回次数。当前金币与提示余额不变。')+'</p>'+option('restartOK',T('Restart','重新开始'),'action gold')+option('restartCancel',T('Cancel','取消'),'bar'),'restartCancel');
@@ -418,7 +520,7 @@ function failPanel(){
  $('retry').onclick=()=>restartRun('fail_retry')
 }
 function offer(){
- const ok=coins>=shopPrice;
+ const ok=uc||coins>=shopPrice;
  pop('buy',ok?T('Get a hint','购买提示'):T('Not enough coins','金币不足'),
  '<div class="stamp" style="background:#ffdc75">'+hintI+'</div><p>'+T('One hint includes a clue and the exact move.','1 个提示包含推理方向和具体落点。')+'</p>'+purse(coins)+
  (ok?option('buyHint',T('Buy 1 hint','购买 1 个提示')+'　'+coinIcon+shopPrice,'action gold'):('<p class="money">'+T('You need '+shopPrice+' coins. Earn coins by clearing new levels.','需要 '+shopPrice+' 金币，首次通关可获得金币。')+'</p>'+(src.length?option('buyRestart',T('Restart for free','免费重新开始')):'')))+
@@ -426,8 +528,8 @@ function offer(){
  $('cancelBuy').onclick=dismissSheet;
  if($('buyRestart'))$('buyRestart').onclick=confirmRetry;
  if(ok)$('buyHint').onclick=()=>{
-  if(sheetType!=='buy'||coins<shopPrice||hints!==0||uh||!availableClue())return;
-  coins-=shopPrice;hints++;keep();dismissSheet();counter();notes([659,988]);notice(T('Hint added. Tap Hint to use it.','提示 +1，点击提示使用。'))
+  if(sheetType!=='buy'||(!uc&&coins<shopPrice)||hints!==0||uh||!availableClue())return;
+  if(!uc)coins-=shopPrice;hints++;keep();dismissSheet();counter();notes([659,988]);notice(T('Hint added. Tap Hint to use it.','提示 +1，点击提示使用。'))
  }
 }
 function closeSheet(){if(sheetType==='restart')prefs();else if(sheetType!=='failed')dismissSheet()}
@@ -601,7 +703,7 @@ function setupWorld(c){
  ['aqua','dark'].forEach((id,i)=>{let colors=i?[a[7],a[9],a[9]]:a.slice(2,5);$(id).querySelectorAll('stop').forEach((e,j)=>e.setAttribute('stop-color',colors[j]))});
  $('on').innerHTML=tile(true).replace('#147f9e',a[5]) +circ(50,48,7.4,a[5]+'72')+circ(50,49,5.7,'#ffffff35');
  $('off').innerHTML=tile(false).replace('#233276',a[8]).replace('#4862ae',a[8]).replace('#5872c1',a[9]).replace('#c3d6ff',a[7]);
- $('world').textContent=T(a[1],a[0]);
+
 }
 
 
@@ -628,7 +730,7 @@ let ch=false,mute=false,ac,idx,l,n,f,src=[],hist=[],res,cleared=new Set(),temp=0
 function notes(tones){
 if(mute)return;
 try{ac??=new AudioContext();if(ac.state==='suspended')ac.resume();let time=ac.currentTime;
-tones.forEach((freq,i)=>{let o=ac.createOscillator(),g=ac.createGain(),t=time+i*.068;o.frequency.value=freq*[1,1.122,0.89,0.75,1.26,1.059,0.944,1.189,1.122,1.335][chapter];o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.00001,t);g.gain.exponentialRampToValueAtTime(.068,t+.009);g.gain.exponentialRampToValueAtTime(.00001,t+.46);o.start(t);o.stop(t+.5)})}catch{}
+tones.forEach((freq,i)=>{let o=ac.createOscillator(),g=ac.createGain(),t=time+i*.068;o.frequency.value=freq*[1,1.122,0.89,0.75,1.26,1.059,0.944,1.189,1.122,1.335][chapter];o.connect(g);if(!effectsBus){effectsBus=ac.createGain();effectsBus.connect(ac.destination)}g.connect(effectsBus);g.gain.setValueAtTime(.00001,t);g.gain.exponentialRampToValueAtTime(.068,t+.009);g.gain.exponentialRampToValueAtTime(.00001,t+.46);o.start(t);o.stop(t+.5)})}catch{}
 }
 function message(t,err=false){$('caption').innerHTML=t;$('caption').className=err?'err':''}
 function notice(t,e=false){clearTimeout(temp);message(t,e);temp=setTimeout(()=>message(tip(),!!res.bad.length),2300)}
@@ -638,7 +740,7 @@ let before=res;res=trace(l,src);
 $('pick').textContent=T('Level '+(idx+1),'第 '+(idx+1)+' 关');$('tray').style.setProperty('--k',l.k);
 $('tray').innerHTML=Array.from({length:l.k},(_,i)=>svg(i<l.k-src.length?use('source'):path(starD,'#111953','stroke="#647cbe" stroke-width="5"'))).join('');
 $('tray').setAttribute('aria-label',(l.k-src.length)+' / '+l.k);
-$('undo').innerHTML=undoI+T('Undo','撤回');$('hint').innerHTML=hintI+T('Hint','提示');$('next').textContent=idx<levels.length-1?T('Next level','下一关'):T('All levels','全部关卡');
+$('undo').innerHTML=undoI+T('Undo','撤回');$('hint').innerHTML=hintI+T('Hint','提示');$('next').textContent=nextLabel();
 let g='',wires='',fg='',buttons='',X=i=>(i%n)*100,Y=i=>Math.floor(i/n)*100,point=i=>(X(i)+50)+' '+(Y(i)+48),lag=0;
 for(let i=0;i<f.length;i++){
 let t=f[i],x=X(i),y=Y(i),q=res.hit[i];
@@ -697,7 +799,7 @@ if(res.win||activeSheet()||failed())return;
 if(f[i]!=='.'){notice(describe(f[i]));return}
 if(src.includes(i)){if(!useUndo())return;freeKey='';hist.push(src.slice());src=src.filter(x=>x!==i);notes([587,392]);draw();return}
 if(src.length>=l.k){$('tray').animate([{marginLeft:'0'},{marginLeft:'-5px'},{marginLeft:'5px'},{marginLeft:'0'}],{duration:245});notice(canUndo()?T('Tap a star to take it back.','点一下星星就能收回'):T('Restart in Settings.','请在设置中重新开始'));return}
-freeKey='';hist.push(src.slice());src.push(i);draw(i)
+freeKey='';hist.push(src.slice());src.push(i);draw(i);vibrateOnce(res.win?[18,45,25]:res.bad.length?[12,28,12]:9)
 }
 function load(i,pre=[],past){
 idx=i;l=levels[i];f=l.rows.join('');n=l.rows.length;src=pre.slice();hist=past?past.slice():src.map((_,k)=>src.slice(0,k));res=null;
@@ -763,7 +865,7 @@ function cleanup(){
  for(let b of $('pad').querySelectorAll('button')){b.className='';b.disabled=false;b.replaceChildren()}
  for(let id of ['undo','tray','hint'])$(id).classList.remove('callout');
  $('ghost').innerHTML='';$('coach').hidden=true;$('learn').hidden=true;
- main.classList.remove('lesson','toolsLesson','withClue','study','reading','practice');$('veil').hidden=true;for(const k of ['head','world','modes','pad','actions'])$(k).inert=false;
+ main.classList.remove('lesson','toolsLesson','withClue','study','reading','practice');$('veil').hidden=true;for(const k of ['head','modes','pad','actions'])$(k).inert=false;
  $('hint').classList.remove('second');
  $('hint').removeAttribute('data-cost');
  counter();
@@ -804,7 +906,7 @@ function renderLesson(){
  main.classList.add('lesson');
  if(s.act==='next'){
   main.classList.add('reading');
-  for(const k of ['head','world','modes','pad','actions'])$(k).inert=true;
+  for(const k of ['head','modes','pad','actions'])$(k).inert=true;
   const v=$('veil');v.hidden=false;v.setAttribute('aria-label',T('Tap anywhere to continue','轻点任意位置继续'));
   v.setAttribute('aria-describedby','coachText');
   v.classList.toggle('spotlight',!!s.focus);
@@ -931,7 +1033,7 @@ function renderClue(){
  main.classList.add('withClue');
  let two=clue.layer===2;
  panel(T('Hint ','提示 ')+clue.layer+'/2',two?clue.second:clue.first,two?T('Got it','知道了'):T('Show move · Free','看落点 · 免费'),two?dropClue:hint,dropClue);
- $('hint').disabled=false;$('hint').classList.remove('buying');$('hint').querySelector('strong').textContent=T('Free','免费');
+
  if(!two)showMarks({...clue,at:null});
  else if(clue.wrong!==undefined)placeLabel(clue.wrong,'mark-wrong');
  else{if(clue.reflected)ghostRay(toIdx(clue.at),true);showMarks({at:clue.at})}
@@ -946,8 +1048,8 @@ function hint(){
  const plan=availableClue();
  if(!plan){notice(T('Restart in Settings to try a new path.','请在设置中重新开始，换个思路试试。'));return}
  if(!uh&&freeKey!==boardKey()&&!hints){offer();return}
- clue=plan;clue.layer=1;renderLesson();
- if(!uh&&freeKey!==boardKey()){hints--;freeKey=boardKey();keep()}
+ clue=plan;clue.layer=1;
+ if(!uh&&freeKey!==boardKey()){hints--;freeKey=boardKey();keep()} renderLesson();
  }else{clue.layer=2;renderLesson()}
  notes([660,880])
 }
@@ -983,14 +1085,14 @@ function mist(i){
  return group(50*(1-sc),50*(1-sc)+((i%3)-1)*2,sc,use('puff'+chapter,flip?'transform="translate(100 0) scale(-1 1)"':''),'class="mist" opacity=".75"')
 }
 document.querySelector('#source').parentNode.insertAdjacentHTML('beforeend',many(worlds.length,k=>'<g id="puff'+k+'">'+layerCloud(k)+'</g>'));
-let uu=false,uh=false,coins=rules.wallet.initialCoins,hints=rules.wallet.initialHints,spent={},stacks={},paid={},activeHint=-1,winReward=0,finalWin=false,reachedZero=false;
+let uu=false,uh=false,uc=false,coins=rules.wallet.initialCoins,hints=rules.wallet.initialHints,spent={},stacks={},paid={},activeHint=-1,winReward=0,finalWin=false,reachedZero=false;
 const levelRule=()=>rules.levels[idx], limit=()=>levelRule().undoLimit;
 const remaining=()=>uu||limit()===-1?Infinity:Math.max(0,limit()-(spent[idx]||0));
 const canUndo=()=>remaining()>0;
 
 
 function resumeResources(){
- uu=saved.uu===true;uh=saved.uh===true;
+ uu=saved.uu===true;uh=saved.uh===true;uc=saved.uc===true;
   coins=Number.isSafeInteger(saved.coins)&&saved.coins>=0?saved.coins:rules.wallet.initialCoins;
   hints=Number.isSafeInteger(saved.hints)&&saved.hints>=0?saved.hints:rules.wallet.initialHints;
   paid={};
@@ -1007,15 +1109,15 @@ function resumeResources(){
 function counter(){
  bank();const u=remaining()===Infinity?'∞':remaining(), unlocked=freeKey===boardKey();
  const buying=!uh&&!unlocked&&hints===0;
- let h=uh?'∞':unlocked?T('Free','免费'):buying?coinIcon+shopPrice:hints;
+ let h=uh?'∞':buying?coinIcon+shopPrice:hints;
  $('undo').innerHTML=undoI+T('Undo','撤回')+'<strong>'+u+'</strong>';
  $('hint').innerHTML=hintI+T('Hint','提示')+'<strong>'+h+'</strong>';
  $('hint').classList.toggle('buying',buying);
  $('undo').disabled=res.win||!hist.length||!canUndo();$('hint').disabled=res.win;
  $('undo').setAttribute('aria-label',T('Undos left ','剩余撤回次数 ')+u);
- $('hint').setAttribute('aria-label',buying?T('Buy one hint for 200 coins','200 金币购买 1 个提示'):T('Hint ','提示 ')+h);
+ $('hint').setAttribute('aria-label',buying?T('Buy one hint for 200 coins','200 金币购买 1 个提示'):T('Hints left ','剩余提示 ')+h+(unlocked?T('. Review this clue','，回看当前提示'):''));
  $('undo').title=T('Taking back a star also uses an undo.','收回星星和撤回共用次数。');
- $('hint').title=T('One hint includes both steps.','一个提示包含思路和落点。');
+ $('hint').title=unlocked?T('Review this clue','回看当前提示'):T('One hint includes both steps.','一个提示包含思路和落点。');
 
 
 
@@ -1030,21 +1132,21 @@ function useUndo(){
  if(remaining()!==Infinity){spent[idx]=(spent[idx]||0)+1;reachedZero=remaining()===0}
 
 
- return true
+ vibrateOnce(7);return true
 }
 
 function devPanel(){
- $('journey').hidden=true;$('total').hidden=true;$('dev').hidden=false;
+ $('journey').hidden=true;$('total').hidden=true;$('dev').hidden=false;$('lang').hidden=true;
  $('panelTitle').textContent=T('Developer settings','开发者设置');
- $('dev').innerHTML='<div><b>'+T('Playtest','试玩选项')+'</b><button id="allDev"></button></div>'+['uu','uh'].map((id,i)=>'<button id="'+id+'" role="switch">'+(i?T('Unlimited hints','无限提示'):T('Unlimited undos','无限撤回'))+'<i></i></button>').join('')+
+ $('dev').innerHTML='<div><b>'+T('Playtest','试玩选项')+'</b><button id="allDev"></button></div>'+['uu','uh','uc'].map((id,i)=>'<button id="'+id+'" role="switch">'+(i===2?T('Unlimited coins','无限金币'):i?T('Unlimited hints','无限提示'):T('Unlimited undos','无限撤回'))+'<i></i></button>').join('')+
  '<button id="erase">'+(isolated?T('Restart preview at Level 1','从第 1 关重新试玩'):T('Reset all progress','清空所有通关记录'))+'</button>'+
  '<button id="devBack">'+T('Back to map','返回星图')+'</button>';
  function refresh(){
-  $('uu').setAttribute('aria-checked',uu);$('uh').setAttribute('aria-checked',uh);
-  $('allDev').textContent=uu&&uh?T('Restore limits','恢复限制'):T('Both unlimited','全部无限');
+  $('uu').setAttribute('aria-checked',uu);$('uh').setAttribute('aria-checked',uh);$('uc').setAttribute('aria-checked',uc);
+  $('allDev').textContent=uu&&uh&&uc?T('Restore limits','恢复限制'):T('All unlimited','全部无限');
  }
- let toggle=(a,b)=>{uu=a;uh=b;keep();counter();message(tip(),!!res.bad.length);refresh()};
- $('uu').onclick=()=>toggle(!uu,uh);$('uh').onclick=()=>toggle(uu,!uh);$('allDev').onclick=()=>toggle(!(uu&&uh),!(uu&&uh));
+ let toggle=(a,b,c=uc)=>{uc=c;uu=a;uh=b;keep();counter();message(tip(),!!res.bad.length);refresh()};
+ $('uu').onclick=()=>toggle(!uu,uh);$('uh').onclick=()=>toggle(uu,!uh);$('uc').onclick=()=>toggle(uu,uh,!uc);$('allDev').onclick=()=>{const val=!(uu&&uh&&uc);toggle(val,val,val)};
  $('devBack').onclick=()=>{$('journey').hidden=false;showMap();$('openDev').focus()};
  $('erase').onclick=confirmReset;
  refresh();$('panel').scrollTop=0;$('close').focus({preventScroll:true});
@@ -1053,7 +1155,7 @@ function confirmReset(){
  $('panelTitle').textContent=isolated?T('Restart preview?','重新试玩？'):T('Reset all progress?','清空所有通关记录？');
  const info=isolated?T('Only this preview will restart. Your saved game will stay intact.','仅重开当前试玩，正式存档不会改变。'):
  T('Clear levels, saved boards and tutorials for this 100-level playtest? This cannot be undone.','仅清空当前浏览器中百关版的通关记录、未完成棋盘和教学进度。此操作无法撤销。');
- $('dev').innerHTML='<p>'+info+'</p><p>'+T('Start the Level 1 tutorial with 300 coins, 2 hints and both unlimited options off.','从第 1 关引导重新开始，恢复 300 金币和 2 个提示，两个无限选项都会关闭。')+'</p>'+
+ $('dev').innerHTML='<p>'+info+'</p><p>'+T('Start the Level 1 tutorial with 300 coins, 2 hints and all three unlimited options off.','从第 1 关引导重新开始，恢复 300 金币和 2 个提示，三个无限选项都会关闭。')+'</p>'+
  '<button id="confirmReset">'+(isolated?T('Restart preview','重新试玩'):T('Erase & start Level 1','确认清空并从第 1 关开始'))+'</button><button id="cancelReset">'+T('Cancel','取消')+'</button>';
  $('cancelReset').onclick=devPanel;$('confirmReset').onclick=resetProgress;
  $('cancelReset').focus();
@@ -1062,7 +1164,7 @@ function resetProgress(){
  let persisted=true;
  if(!isolated){
   try{
-   localStorage.setItem(key,JSON.stringify({at:0,done:[],zh:ch,muted:mute}));
+   localStorage.setItem(key,JSON.stringify({at:0,done:[],zh:ch,muted:mute,musicOn,vibration}));
 
   }catch{persisted=false}
  }
@@ -1070,7 +1172,7 @@ function resetProgress(){
  url.searchParams.delete('l');
  if(isolated)url.searchParams.set('guide','1');
  if(url.href!==location.href)try{history.replaceState(null,'',url)}catch{}
- cleared.clear();saved={};taught={};spent={};stacks={};coins=rules.wallet.initialCoins;hints=rules.wallet.initialHints;paid={};uu=false;uh=false;
+ cleared.clear();saved={};taught={};spent={};stacks={};coins=rules.wallet.initialCoins;hints=rules.wallet.initialHints;paid={};uc=false;uu=false;uh=false;
  current=levels.map(()=>[]);stages=[];step=-1;
  $('dev').hidden=true;
  travel(0,true,true);
@@ -1083,9 +1185,9 @@ function settleWin(){
  const prize=levelRule();winReward=prize.clearCoins;coins+=winReward;if(prize.grantHint)hints+=prize.hintCount;
 }
 function endCard(){
- const complete=cleared.size===levels.length,full=chapterCleared(chapter);
- $('closing').textContent=T('Level '+(idx+1)+'  ·  ','第 '+(idx+1)+' 关  ·  ')+chapterName(chapter);
- $('victory').textContent=finalWin?T('All skies lit!','星海全点亮！'):full&&idx%10===9?T('Chapter clear!','章节完成！'):T('Level clear!','通关成功！');
+
+ $('closing').textContent=$('pick').textContent;
+ $('victory').textContent=finalWin?T('All skies lit!','星海全点亮！'):T('Level clear!','通关成功！');
  $('medal').innerHTML=svg(
  '<defs>'+gradient('awardHalo','fffccaed ffc44d00','cx=".5" cy=".5" r=".5"')+gradient('bank','f8fdff b3bcf5 7879d4')+'</defs>'+
  circ(140,87,91,'url(#awardHalo)')+
@@ -1095,12 +1197,12 @@ function endCard(){
  group(79,9,1.22,use('source'),'class="medalStar"')+
  group(53,87,.92,path(cloudBody,'url(#bank)'))+group(126,90,.83,path(cloudBody,'url(#bank)'))+
  group(81,57,.83,shine)+group(201,42,.8,shine),'0 0 280 164');
- $('countText').textContent=T('Chapter progress','本章进度');
- $('countValue').textContent=[...cleared].filter(i=>Math.floor(i/10)===chapter).length+' / 10';
- $('lights').innerHTML=many(10,j=>'<i class="'+(cleared.has(chapter*10+j)?'lit':'')+'"></i>');
+
+
+
  $('bonus').classList.toggle('earned',!!winReward);
  $('bonus').innerHTML=winReward?coinIcon+'+'+winReward:T('Level already cleared','本关已领取首通奖励');
- $('go').textContent=finalWin||idx===levels.length-1?T('Star map','查看星图'):idx%10===9?T('Next · ','前往')+chapterName(chapter+1):T('Next level','下一关');
+ $('go').textContent=nextLabel();
  $('again').textContent=T('Replay','再玩一次');
  $('look').textContent=T('View board','查看棋盘');
  $('result').hidden=false;collect();
@@ -1115,7 +1217,8 @@ function winAfter(ms){
 }
 $('again').onclick=()=>travel(idx,true);
 $('look').onclick=()=>{hideEnd();$('next').focus({preventScroll:true})};
-$('go').onclick=()=>{hideEnd();if(finalWin||idx===levels.length-1)menu();else travel(idx+1)};
+function nextGame(){hideEnd();if(finalWin||idx===levels.length-1)menu();else travel(idx+1)}
+$('go').onclick=nextGame;
 
 
 
@@ -1131,11 +1234,11 @@ let current={},saved={},lastFocus,selection=0,wonTimer=0;
 if(!isolated)saved=readProgress();
 const legalIndex=i=>Number.isInteger(i)&&i>=0&&i<levels.length;
 if(Array.isArray(saved.done))cleared=new Set(saved.done.filter(legalIndex));
-taught=saved.taught||{};if(saved.lessonVersion!==4){for(const j of Object.keys(taught))if(taught[j]!=='done')taught[j]=readBoard(+j).length?'done':0}resumeResources();ch=saved.zh===true;if(!('zh' in saved))ch=new URLSearchParams(location.search).get('lang')==='zh';mute=!!saved.muted;
+taught=saved.taught||{};if(saved.lessonVersion!==4){for(const j of Object.keys(taught))if(taught[j]!=='done')taught[j]=readBoard(+j).length?'done':0}resumeResources();ch=saved.zh===true;if(!('zh' in saved))ch=new URLSearchParams(location.search).get('lang')==='zh';mute=!!saved.muted;musicOn=saved.musicOn===true;vibration=saved.vibration!==false;
 function keep(){
  if(idx==null||isolated)return;
  current[idx]=[...src];stacks[idx]=hist.slice(-48);if(freeKey===boardKey())paid[idx]=freeKey;else delete paid[idx];
- try{localStorage.setItem(key,JSON.stringify({done:[...cleared],boards:current,coins,paid,economy:rules.version,lessonVersion:4,taught,hints,spent,stacks,uu,uh,at:idx,zh:ch,muted:mute}))}catch{}
+ try{localStorage.setItem(key,JSON.stringify({done:[...cleared],boards:current,coins,paid,economy:rules.version,lessonVersion:4,taught,hints,spent,stacks,uu,uh,uc,zh:ch,at:idx,muted:mute,musicOn,vibration}))}catch{}
 }
 function readBoard(i){
  let board=saved.boards?.[i],lv=levels[i];
@@ -1151,7 +1254,7 @@ function describe(c){
  return T('Tap a tile to light its row and column.','点格子放星星，照亮所在行列')
 }
 function tip(){
- if(res.win)return cleared.size===levels.length?T('All 100 skies are glowing!','100 关全部点亮！'):idx%10===9&&chapterCleared(chapter)?T('Chapter complete!','这一章的星星都亮了！'):T('Every tile is glowing!','整片星海都亮了！');
+ if(res.win)return cleared.size===levels.length?T('All 100 skies are glowing!','100 关全部点亮！'):T('Every tile is glowing!','整片星海都亮了！');
  if(!canUndo()&&src.some(k=>!l.sol.includes(k)))return T('No undos left. Restart in Settings.','撤回已用完，可在设置中重新开始。');
  if(res.bad.length)return T('Moon awake! Move the star.','月亮醒了！移走照到它的星星');
  if(l.k===src.length)return T('Tap a star to take it back.','星星用完了，点它就能收回');
@@ -1166,13 +1269,13 @@ function tip(){
  if(f.includes('D'))return describe('D');
  return T('Light up every tile.','照亮所有格子')
 }
-function chapterCleared(j){return Array.from({length:10},(_,i)=>cleared.has(10*j+i)).every(Boolean)}
+function nextLabel(){return finalWin||idx===levels.length-1?T('Star map','查看星图'):T('Next level','下一关')}
 function progress(){
  let prev=cleared.has(idx);settleWin();
- $('pips').innerHTML=many(10,i=>'<i class="'+(cleared.has(chapter*10+i)?'done ':'')+(idx%10===i?'now':'')+'"></i>');
- $('world').textContent=chapterName(chapter);
- $('next').textContent=idx===levels.length-1?T('Star map','查看星图'):idx%10===9?T('Next · ','前往')+chapterName(chapter+1):T('Next level','下一关');
- $('menu').setAttribute('aria-label',T('Settings','设置'));$('pick').title=T('Star map','星图选关');counter();
+
+
+ $('next').textContent=nextLabel();
+ $('menu').setAttribute('aria-label',T('Settings','设置'));$('help').setAttribute('aria-label',T('How to play','玩法说明'));$('pick').title=T('Star map','星图选关');counter();
  $('tray').setAttribute('aria-label',T('Stars left ','剩余星星 ')+(l.k-src.length)+' / '+l.k);
  if(!res.win) $('burst').replaceChildren();
  else if(!prev||hist.length){
@@ -1181,7 +1284,7 @@ function progress(){
 }
 function travel(i,replay=false,force=false){
  if(!legalIndex(i))return;
- dismissSheet();reachedZero=false;releasePreview(false);
+ dismissSheet();$('play').inert=false;winReward=0;finalWin=false;reachedZero=false;releasePreview(false);
  if(stepNow()&&idx===i&&replay){taught[i]='done';keep()}
  stages=[];step=-1;clue=null;opened='';freeKey='';
  hideEnd();let prev=chapter;setupWorld(Math.floor(i/10));
@@ -1192,10 +1295,10 @@ function travel(i,replay=false,force=false){
   if(replay||force||!board.length&&current[i].length)delete paid[i];
   freeKey=paid[i]||'';
   load(i,board,stacks[i]);selection=chapter;setupLesson(force);
- if(prev>=0&&prev!==chapter){$('sky').animate([{opacity:.12},{opacity:1}],{duration:730});$('world').animate([{opacity:0,translate:'0 6px'},{opacity:1,translate:'0 0'}],{duration:520})}
+ if(prev>=0&&prev!==chapter){$('sky').animate([{opacity:.12},{opacity:1}],{duration:730});}
 }
 function showMap(){
- $('dev').hidden=true;$('total').hidden=false;
+ $('dev').hidden=true;$('total').hidden=false;$('lang').hidden=false;
  $('devLabel').textContent=T('Developer settings','开发者设置');
  $('openDev').onclick=()=>devPanel();
  let k=selection;
@@ -1207,28 +1310,29 @@ function showMap(){
  $('chapters').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{selection=i;showMap();$('chapters').children[i].focus({preventScroll:true})});
  $('levels').innerHTML=many(10,i=>{let j=k*10+i;return '<button data-level="'+(j+1)+'" class="'+(cleared.has(j)?'clear ':'')+(j===idx?'sel':'')+'">'+(j+1)+'</button>'});
  $('levels').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{let j=k*10+i;if(j===idx&&!res.win)closeMap();else travel(j,cleared.has(j)&&trace(levels[j],current[j]).win)});
- $('lang').textContent=ch?'English':'中文';$('sound').textContent=mute?T('Sound off','音效关'):T('Sound on','音效开');
- $('rules').textContent=T('How to play','玩法说明');
+ $('lang').textContent=ch?'English':'中文';
+
  $('resume').textContent=cleared.size===levels.length?T('Replay from Level 1','从第 1 关重玩'):res.win?T('Next unlit level','继续未完成关卡'):T('Resume · ','继续第 ')+(idx+1)+T('',' 关');
  $('total').style.color=worlds[k][3];
  $('levels').style.setProperty('--accent',worlds[k][3]);
  Array.from($('chapters').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===k?'true':'false'))
 }
-function menu(){selection=chapter;lastFocus=document.activeElement;$('modal').hidden=false;$('guide').hidden=true;$('journey').hidden=false;showMap();$('panel').scrollTop=0;$('close').focus({preventScroll:true})}
-function closeMap(){$('modal').hidden=true;if(lastFocus?.isConnected)lastFocus.focus({preventScroll:true})}
+function menu(){if(locked()||opened||activeSheet())return;releasePreview(false);$('play').inert=true;selection=chapter;lastFocus=document.activeElement;$('modal').hidden=false;$('guide').hidden=true;$('journey').hidden=false;showMap();$('panel').scrollTop=0;$('close').focus({preventScroll:true})}
+function closeMap(){$('modal').hidden=true;$('play').inert=false;if(lastFocus?.isConnected)lastFocus.focus({preventScroll:true})}
 function guide(){
- $('guide').hidden=false;$('journey').hidden=true;$('panelTitle').textContent=T('How to play','玩法说明');
- $('guide').innerHTML=[['.',T('Place a star on a tile. Tap it again to take it back.','把星星放到普通格上，照亮所在行列。再点星星可以收回。')],['#',T('Clouds stop light. You can’t place stars on them.','云朵会挡住星光，不能放星星。')],['N',T('Crystals cannot hold stars. Shine through them from another tile.','嵌入晶石不能放星星。让星光从别处穿过，晶石就会变成金色。')],['P',T('Keep the moon asleep. Light passing through it wakes it up.','别照到睡着的月亮。星光会穿过去，也会把它吵醒。')],['/',describe('/')],['D',describe('D')]].map(([c,s])=>'<div>'+svg(c==='.'?use('source'):c==='#'?use('puff'+chapter):faces(c,c==='D'?1:0))+'<span>'+s+'</span></div>').join('')+'<div class="ruleText">'+T('Undos vary by level. Taking a star back uses one. Restart for free in Settings.','各关撤回次数不同。收回星星也扣 1 次。可在设置中免费重开。')+'</div><div class="ruleText">'+T('Start with 300 coins and 2 hints. First clears earn coins. One hint costs 200 coins and covers both steps.','初始 300 金币和 2 个提示。首次通关获得金币。200 金币购买 1 个提示，包含思路与落点。')+'</div><button id="back">'+T('Back to map','返回星图')+'</button>';
- $('back').onclick=menu
+ if(locked()||activeSheet()||opened)return;releasePreview(false);lastFocus=document.activeElement;$('modal').hidden=false;$('play').inert=true;$('panel').scrollTop=0;$('total').hidden=true;$('dev').hidden=true;$('lang').hidden=true;$('journey').hidden=true;
+ $('guide').hidden=false;$('panelTitle').textContent=T('How to play','玩法说明');
+ $('guide').innerHTML=[['.',T('Place a star on a tile. Tap it again to take it back.','把星星放到普通格上，照亮所在行列。再点星星可以收回。')],['#',T('Clouds stop light. You can’t place stars on them.','云朵会挡住星光，不能放星星。')],['N',T('Crystals cannot hold stars. Shine through them from another tile.','嵌入晶石不能放星星。让星光从别处穿过，晶石就会变成金色。')],['P',T('Keep the moon asleep. Light passing through it wakes it up.','别照到睡着的月亮。星光会穿过去，也会把它吵醒。')],['/',describe('/')],['D',describe('D')]].map(([c,s])=>'<div>'+svg(c==='.'?use('source'):c==='#'?use('puff'+chapter):faces(c,c==='D'?1:0))+'<span>'+s+'</span></div>').join('')+'<div class="ruleText">'+T('Undos vary by level. Taking a star back uses one. Restart for free in Settings.','各关撤回次数不同。收回星星也扣 1 次。可在设置中免费重开。')+'</div><div class="ruleText">'+T('Start with 300 coins and 2 hints. First clears earn coins. One hint costs 200 coins and covers both steps.','初始 300 金币和 2 个提示。首次通关获得金币。200 金币购买 1 个提示，包含思路与落点。')+'</div><button id="back">'+T('Back to game','继续游戏')+'</button>';
+ $('back').onclick=closeMap;$('close').focus({preventScroll:true})
 }
-$('next').onclick=()=>idx<levels.length-1?travel(idx+1):menu();
- $('menu').onclick=prefs;$('pick').onclick=$('world').onclick=menu;
-$('close').onclick=closeMap;$('rules').onclick=guide;
+$('next').onclick=nextGame;
+$('menu').onclick=prefs;$('help').onclick=guide;$('pick').onclick=menu;
+$('close').onclick=closeMap;
 $('modal').onclick=e=>{if(e.target===$('modal'))closeMap()};
-$('lang').onclick=()=>{ch=!ch;updateLanguage();draw();showMap()};
-$('sound').onclick=()=>{mute=!mute;keep();notes([660]);showMap()};
+$('lang').onclick=()=>{ch=!ch;updateLanguage();progress();message(tip(),!!res.bad.length);renderLesson();showMap()};
+
 $('resume').onclick=()=>{if(cleared.size===levels.length)travel(0,true);else if(!res.win)closeMap();else travel(levels.findIndex((_,i)=>!cleared.has(i)))};
-document.onkeydown=e=>{if(e.key==='Escape'){if(activeSheet()){closeSheet();return}if(!$('veil').hidden){finishLesson();return}if(!$('learn').hidden){if(opened){opened='';renderLesson()}else finishLesson()}else if(!$('result').hidden)$('look').click();else if(!$('modal').hidden)closeMap()}};
+document.onkeydown=e=>{if(e.key==='Escape'){if(!$('modal').hidden){closeMap();return}if(activeSheet()){closeSheet();return}if(!$('veil').hidden){finishLesson();return}if(!$('learn').hidden){if(opened){opened='';renderLesson()}else finishLesson()}else if(!$('result').hidden)$('look').click();else if(!$('modal').hidden)closeMap()}};
 const route=Number(new URLSearchParams(location.search).get('l'))-1;
 let start=isolated?tourLevel-1:legalIndex(route)?route:legalIndex(saved.at)?saved.at:0;
 if(!legalIndex(route)&&cleared.has(start)&&trace(levels[start],current[start]).win&&start<levels.length-1)start++;
