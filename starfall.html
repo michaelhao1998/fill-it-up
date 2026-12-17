@@ -328,6 +328,25 @@ main:has(#receipt:not([hidden])) #wallet{visibility:hidden}
 @container (aspect-ratio > 50/100){#head{top:max(env(safe-area-inset-top),3.8cqh)}}
 @container (aspect-ratio > 55/100){#head{top:max(env(safe-area-inset-top),2.65cqh)}}
 
+
+/* L1 is taught on the live board with exactly two taps. */
+.guided #actions,.guided #caption,.guided #dismiss,.guided #continue{display:none!important}
+.guided #menu,.guided #help{opacity:.55}
+.guided #pad button:disabled{background:#10163b38;pointer-events:none}
+.guided #pad button[data-cloud]:disabled,.guided #pad button.lit:disabled{background:none}
+.guided #pad .mark-at{background:#fff78822;box-shadow:inset 0 0 0 .86cqw #fff497,inset 0 0 0 1.2cqw #261d5377,0 0 4cqw #ffdd765c}
+.guided #coach{top:calc(100% + 3.2cqh);padding:3.7cqw 4.6cqw 4cqw;background:linear-gradient(150deg,#3a407e,#212651 85%);border:2px solid #fff1a7;box-shadow:0 1.25cqw #151636,0 0 4cqw #ffcd623d}
+.guided #coachLabel{font-size:4.55cqw;line-height:1.2;letter-spacing:0;color:#ffe986}
+.guided #coachLine:after{content:attr(data-count);display:block;background:#111940b0;border-radius:5cqw;padding:.6cqw 2.1cqw;color:#a3fff1;font-size:3.45cqw;font-variant-numeric:tabular-nums;white-space:nowrap}
+.guided #coachText{font-size:4.03cqw;line-height:1.4;margin-top:1.65cqw}
+.guided #coachLine>svg{flex:none;width:7cqw;height:7cqw}
+.guided #pad .finger{animation-duration:1.18s}
+@container (aspect-ratio > 49/100){
+ .guided #coach{top:calc(100% + 1.85cqh);padding:2.5cqw 4cqw 3cqw}
+ .guided #coachLabel{font-size:4.35cqw}
+ .guided #coachText{font-size:3.79cqw}
+}
+@media(prefers-reduced-motion:reduce){.guided #pad .finger{animation:none}}
 </style>
 <main>
 <div id="sky"></div>
@@ -979,6 +998,12 @@ else if(last>=0)notes(res.bad.length?[330,247]:[523,659,784,988,1175,1318].slice
 }
 function tap(i){
 if(res.win||activeSheet()||failed())return;
+const teaching=stepNow();
+if(teaching?.act==='place'){
+ if(i!==toIdx(teaching.at)||src.includes(i)||src.length!==step||src.length>=l.k||!$('modal').hidden)return;
+ if(step===0){step=1;taught[0]=1}
+ else{step=-1;taught[0]='done';stages=[]}
+}
 if(f[i]!=='.'){notice(describe(f[i]));return}
 if(src.includes(i)){if(!useUndo())return;freeKey='';hist.push(src.slice());src=src.filter(x=>x!==i);notes([587,392]);draw();return}
 if(src.length>=l.k){$('tray').animate([{marginLeft:'0'},{marginLeft:'-5px'},{marginLeft:'5px'},{marginLeft:'0'}],{duration:245});notice(canUndo()?T('Tap a star to take it back.','点一下星星就能收回'):T('Restart in Settings.','请在设置中重新开始'));return}
@@ -990,7 +1015,7 @@ $('modal').hidden=true;$('pad').className='';void $('pad').offsetWidth;$('pad').
 }
 
 $('hint').onclick=()=>hint();
-$('undo').onclick=()=>{if(!res.win&&hist.length&&useUndo()){freeKey='';src=hist.pop();draw();notes([587,392])}};
+$('undo').onclick=()=>{if(stepNow()?.act==='place')return;if(!res.win&&hist.length&&useUndo()){freeKey='';src=hist.pop();draw();notes([587,392])}};
 
 
 // Script coordinates use the live board, numbered from A1 in the upper left.
@@ -1000,7 +1025,10 @@ function lessonFor(j){
   {act:'free',at,text:T(tryEn,tryCn),...(j===1?{hud:'hint'}:{})}
  ];
  switch(j+1){
- case 1:return quick('点亮星海','Light up the sky','用两颗星点亮全盘，星光遇云就停。','Light every tile with two stars. Clouds block light.','D3','轻点放星，按住可预览光路。','Tap to place a star. Hold to preview.');
+ case 1:return [
+  {act:'place',at:'D3',title:T('Tap here to place a star','点这里，放下第一颗星'),text:T('A star lights its row and column. Light all 10 tiles to win!','星光会照亮这一行和这一列。点亮全部 10 格就能过关！')},
+  {act:'place',at:'A4',title:T('Tap here to finish','再点这里，放下第二颗星'),text:T('Clouds block the light. Use your last star to light the 4 tiles left.','星光遇到云朵就会停。用最后一颗星点亮剩下的 4 格！')}
+ ];
   case 2:return quick('卡住了？','Need a hand?','本关可无限撤回。消耗 1 个提示，先看思路，再看落点。','Unlimited undos here. Use one hint for a clue and the exact move.','A3','点提示消耗 1 个，也可直接放星。','Use one hint or place a star.');
  case 11:return quick('晶石','Crystals','晶石上不能放星。让星光从旁边穿过它。','A crystal needs light but cannot hold a star. Shine through it from another tile.','D4','试试从旁边点亮晶石。','Light the crystal from a nearby tile.','C4','N');
  case 16:return quick('别吵醒月亮','Let the moon sleep','星光会吵醒月亮。放星时避开它。','Keep the moon in the dark. A single ray will wake it up.','C3','按住预览，红色光路会吵醒月亮。','Hold to preview. Red rays wake the moon.','A4','P');
@@ -1044,8 +1072,11 @@ function showMarks(o){
  }
 }
 function cleanup(){
+ main.classList.remove('guided');
+ $('menu').disabled=false;$('help').disabled=false;
+ $('dismiss').hidden=false;$('coachLine').removeAttribute('data-count');$('coach').removeAttribute('aria-live');
  $('coachLine').firstElementChild.innerHTML=use('source');$('dismiss').removeAttribute('aria-label');
- for(let b of $('pad').querySelectorAll('button')){b.className='';b.disabled=false;b.replaceChildren()}
+ for(let b of $('pad').querySelectorAll('button')){b.className='';b.disabled=false;b.removeAttribute('aria-describedby');b.replaceChildren()}
  for(let id of ['undo','tray','hint'])$(id).classList.remove('callout');
  $('ghost').innerHTML='';$('coach').hidden=true;$('learn').hidden=true;
  main.classList.remove('lesson','toolsLesson','withClue','study','reading','practice');$('veil').hidden=true;for(const k of ['head','modes','pad','actions'])$(k).inert=false;
@@ -1087,6 +1118,22 @@ function renderLesson(){
  if(opened){card(opened,true);return}
  if(!s){if(clue){const layer=clue.layer;clue={...findClue(),layer};renderClue()}return}
  main.classList.add('lesson');
+ if(s.act==='place'){
+  main.classList.add('guided');
+  const target=toIdx(s.at);
+  for(const b of $('pad').querySelectorAll('button')){
+   const tile=Number(b.dataset.i);
+   b.disabled=tile!==target;b.classList.toggle('lit',!!res.hit[tile]);
+   if(tile===target)b.setAttribute('aria-describedby','coachLabel coachText');
+  }
+  $('menu').disabled=$('help').disabled=true;
+  $('coach').setAttribute('aria-live','polite');
+  $('coachLine').dataset.count=(10-res.todo.length)+' / 10';
+  panel(s.title,s.text,'',null,null);
+  $('dismiss').hidden=true;
+  showMarks({at:s.at});spot(target)?.querySelector('small')?.remove();
+  return
+ }
  if(s.act==='next'){
   main.classList.add('reading');
   for(const k of ['head','modes','pad','actions'])$(k).inert=true;
@@ -1113,11 +1160,13 @@ function renderLesson(){
 
 
 function nextStep(){
+ if(stepNow()?.act==='place')return;
  if(!stepNow())return;
  step++;if(!stepNow())return finishLesson();
  taught[idx]=step;keep();renderLesson()
 }
 function finishLesson(){
+ if(stepNow()?.act==='place')return;
  if(stages.length)taught[idx]='done';
  step=-1;stages=[];opened='';keep();renderLesson()
 }
@@ -1125,7 +1174,12 @@ function setupLesson(force=false){
  stages=lessonFor(idx);step=-1;opened='';clue=null;freeKey=paid[idx]||'';
  if(stages.length&&!res.win){
  let prior=taught[idx];
- if(force)step=0;
+ if(idx===0&&(force||prior!=='done'&&!cleared.has(idx))){
+  // A resumed board, not a saved step number, determines the only legal move.
+  if(!src.length)step=0;
+  else if(src.length===1&&src[0]===toIdx(stages[0].at))step=1;
+  else taught[0]='done'; // keep legacy non-tutorial boards playable
+ }else if(force)step=0;
  else if(Number.isInteger(prior)&&stages[prior])step=prior;
  else if(prior!=='done'&&!cleared.has(idx)&&!src.length)step=0;
  }
@@ -1136,6 +1190,7 @@ function setupLesson(force=false){
 function clickCell(i){
  if(res.win||opened)return;
  let s=stepNow();
+ if(s?.act==='place'){tap(i);return}
  if(s?.act==='free'){if(f[i]==='.')finishLesson();tap(i);return}
  if(!s)tap(i)
 }
@@ -1178,7 +1233,22 @@ function hookBoard(){
  if(f[i]!=='.'||src.includes(i))continue;
  b.oncontextmenu=e=>e.preventDefault();
  b.onpointerdown=e=>{
- if(e.button!==0||!e.isPrimary||b.disabled||res.win||opened)return;
+   if(e.button!==0||!e.isPrimary||b.disabled||res.win||opened){ignore=true;return}
+  if(stepNow()?.act==='place'){
+   ignore=false;
+   const x=e.clientX,y=e.clientY,id=e.pointerId;
+   b.setPointerCapture?.(id);
+   b.onpointermove=m=>{if(m.pointerId===id&&Math.hypot(m.clientX-x,m.clientY-y)>24)ignore=true};
+   b.onpointerup=m=>{
+    if(m.pointerId!==id)return;
+    const rect=b.getBoundingClientRect();
+    const ok=!ignore&&Math.hypot(m.clientX-x,m.clientY-y)<=24&&m.clientX>=rect.left&&m.clientX<rect.right&&m.clientY>=rect.top&&m.clientY<rect.bottom;
+    ignore=true;
+    if(ok&&b.isConnected&&!b.disabled&&stepNow()?.act==='place')clickCell(i)
+   };
+   b.onpointercancel=()=>{ignore=true};
+   return
+  }
  releasePreview(false);ignore=false;
  const h=pointer={id:e.pointerId,x:e.clientX,y:e.clientY,shown:false};
  b.setPointerCapture?.(e.pointerId);
@@ -1500,7 +1570,7 @@ function showMap(){
  $('levels').style.setProperty('--accent',worlds[k][3]);
  Array.from($('chapters').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===k?'true':'false'))
 }
-function menu(){if(locked()||opened||activeSheet())return;releasePreview(false);$('play').inert=true;selection=chapter;lastFocus=document.activeElement;$('modal').hidden=false;$('guide').hidden=true;$('journey').hidden=false;showMap();$('panel').scrollTop=0;$('close').focus({preventScroll:true})}
+function menu(){if((locked()&&stepNow()?.act!=='place')||opened||activeSheet())return;releasePreview(false);$('play').inert=true;selection=chapter;lastFocus=document.activeElement;$('modal').hidden=false;$('guide').hidden=true;$('journey').hidden=false;showMap();$('panel').scrollTop=0;$('close').focus({preventScroll:true})}
 function closeMap(){$('modal').hidden=true;$('play').inert=false;if(lastFocus?.isConnected)lastFocus.focus({preventScroll:true})}
 function guide(){
  if(locked()||activeSheet()||opened)return;releasePreview(false);lastFocus=document.activeElement;$('modal').hidden=false;$('play').inert=true;$('panel').scrollTop=0;$('total').hidden=true;$('dev').hidden=true;$('lang').hidden=true;$('journey').hidden=true;
